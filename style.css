@@ -144,15 +144,27 @@ header:not(.site-header)::before {
   }
 }
 
-/* KA starts tucked behind the knob's right side, dials out, then merges in */
+.hero-wordmark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow-x: clip;
+}
+
+/* KA starts far right, dials out toward its zone, then settles into place */
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(150px) scale(0.62);
+    transform: translateX(190px) scale(0.62);
+  }
+  28% {
+    opacity: 1;
+    transform: translateX(110px) scale(0.88);
   }
   56% {
     opacity: 1;
-    transform: translateX(18px) scale(1);
+    transform: translateX(56px) scale(1);
   }
   100% {
     opacity: 1;
@@ -160,19 +172,19 @@ header:not(.site-header)::before {
   }
 }
 
-/* RL starts tucked behind the knob's left side, dials out, then merges in */
+/* RL starts far left, dials out toward its zone, then settles into place */
 @keyframes rlDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(-78px) scale(0.62);
+    transform: translateX(-190px) scale(0.62);
   }
-  26% {
+  28% {
     opacity: 1;
-    transform: translateX(-52px) scale(0.88);
+    transform: translateX(-110px) scale(0.88);
   }
   56% {
     opacity: 1;
-    transform: translateX(-18px) scale(1);
+    transform: translateX(-56px) scale(1);
   }
   100% {
     opacity: 1;
