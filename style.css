@@ -70,7 +70,7 @@ header:not(.site-header)::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(48px, 7vw, 76px);
+  width: clamp(76px, 12vw, 132px);
   flex-shrink: 0;
   overflow: visible;
   animation: rotaryCollapseSync 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
@@ -131,7 +131,7 @@ header:not(.site-header)::before {
 
 @keyframes rotaryCollapseSync {
   0%, 56% {
-    width: clamp(48px, 7vw, 76px);
+    width: clamp(76px, 12vw, 132px);
     margin-left: 0;
     margin-right: 0;
     opacity: 1;
