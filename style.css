@@ -129,8 +129,9 @@ header:not(.site-header)::before {
   100%   { opacity: 0; transform: scale(0)    rotate(140deg); }
 }
 
+/* Keep the toggle full-width through the spin, then collapse at the end */
 @keyframes rotaryCollapseSync {
-  0%, 56% {
+  0%, 72% {
     width: clamp(76px, 12vw, 132px);
     margin-left: 0;
     margin-right: 0;
@@ -144,19 +145,19 @@ header:not(.site-header)::before {
   }
 }
 
-/* KA spawns further right, clears the toggle at 56%, then merges in at 100% */
+/* KA stays clear of the knob until 72%, then closes as the knob collapses */
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(clamp(120px, 18vw, 240px)) scale(0.68);
+    transform: translateX(clamp(140px, 20vw, 260px)) scale(0.72);
   }
-  26% {
+  28% {
     opacity: 1;
-    transform: translateX(clamp(96px, 14vw, 190px)) scale(0.88);
+    transform: translateX(clamp(96px, 14vw, 190px)) scale(0.92);
   }
-  56% {
+  72% {
     opacity: 1;
-    transform: translateX(clamp(68px, 10vw, 140px)) scale(1);
+    transform: translateX(clamp(56px, 8vw, 110px)) scale(1);
   }
   100% {
     opacity: 1;
@@ -164,19 +165,19 @@ header:not(.site-header)::before {
   }
 }
 
-/* RL spawns further left, clears the toggle at 56%, then merges in at 100% */
+/* RL stays clear of the knob until 72%, then closes as the knob collapses */
 @keyframes rlDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(calc(-1 * clamp(120px, 18vw, 240px))) scale(0.68);
+    transform: translateX(calc(-1 * clamp(140px, 20vw, 260px))) scale(0.72);
   }
-  26% {
+  28% {
     opacity: 1;
-    transform: translateX(calc(-1 * clamp(96px, 14vw, 190px))) scale(0.88);
+    transform: translateX(calc(-1 * clamp(96px, 14vw, 190px))) scale(0.92);
   }
-  56% {
+  72% {
     opacity: 1;
-    transform: translateX(calc(-1 * clamp(68px, 10vw, 140px))) scale(1);
+    transform: translateX(calc(-1 * clamp(56px, 8vw, 110px))) scale(1);
   }
   100% {
     opacity: 1;
