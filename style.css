@@ -40,7 +40,7 @@ header:not(.site-header)::before {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* ===== TWO-MOVE ROTARY NAME REVEAL ===== */
+/* ===== Rotary Toggle: Two-Step Spawn + Merge ===== */
 
 .hero-wordmark {
   display: flex;
@@ -48,54 +48,38 @@ header:not(.site-header)::before {
   justify-content: center;
   position: relative;
   gap: 0;
-  overflow: visible;
+  overflow-x: clip;
 }
-
-/* ===== LETTERS ===== */
 
 .hero-wordmark .hero-ka,
 .hero-wordmark .hero-rl {
   position: relative;
   z-index: 1;
   opacity: 0;
-  flex-shrink: 0;
   will-change: transform, opacity;
-
-  animation-duration: 5s;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
 }
-
-/* KA emerges from the dial's left side */
 
 .hero-wordmark .hero-ka {
-  animation-name: kaTwoMove;
+  animation: kaSpawnStep 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
-/* RL emerges from the dial's right side */
 
 .hero-wordmark .hero-rl {
-  animation-name: rlTwoMove;
+  animation: rlSpawnStep 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
-
-/* ===== ROTARY WRAPPER ===== */
 
 .rotary-wrap {
   position: relative;
   z-index: 3;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   width: clamp(76px, 12vw, 132px);
   flex-shrink: 0;
-  overflow: visible;
-
-  animation: wrapperTwoMove 5s linear forwards;
+  overflow: hidden;
+  animation: rotaryMergeCollapse 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* ===== ROTARY DIAL ===== */
+/* ===== Rotary Dial ===== */
 
 .rotary-dial {
   position: relative;
@@ -103,142 +87,106 @@ header:not(.site-header)::before {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 4px solid #1a1c1e;
-
   background: radial-gradient(
     circle,
     #444a50 0%,
     #202428 50%,
     #0f1113 100%
   );
-
   box-shadow:
     0 0 0 4px #2a2e32,
     0 10px 24px rgba(0, 0, 0, 0.45),
     inset 0 2px 4px rgba(255, 255, 255, 0.25),
     inset 0 -2px 4px rgba(0, 0, 0, 0.5);
-
   transform-origin: center center;
   will-change: transform, opacity;
-
-  animation: dialTwoMove 5s linear forwards;
+  animation: dialSpawnThenMerge 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Dial indicator */
-
+/* Volume indicator */
 .rotary-dial::after {
   content: "";
   position: absolute;
   top: 15%;
   left: 50%;
-
   width: 5px;
   height: 18px;
-
   background: #f8fafc;
   border-radius: 4px;
-
   transform: translateX(-50%);
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
 }
 
-/* Dial markings */
-
+/* Outer dial markings */
 .rotary-dial::before {
   content: "";
   position: absolute;
   inset: 6px;
-
   border-radius: 50%;
   border: 1px dashed rgba(255, 255, 255, 0.15);
-
   pointer-events: none;
 }
 
-/* ==================================================
-   MOVE 1: CLOCKWISE + LETTERS SPAWN
-   MOVE 2: COUNTERCLOCKWISE + LETTERS MERGE
-================================================== */
+/* ===== STEP 1 -> STEP 2 KEYFRAMES ===== */
 
-/* ===== DIAL ROTATION ===== */
-
-@keyframes dialTwoMove {
-
-  /* Starting position */
+/* Step 1 (0–52%): Clockwise spawn
+   Step 2 (52–100%): Counterclockwise spin, shrink & vanish */
+@keyframes dialSpawnThenMerge {
   0% {
-    transform: rotate(0deg) scale(1);
-    opacity: 1;
-  }
-
-  /* MOVE 1: CLOCKWISE */
-  50% {
-    transform: rotate(240deg) scale(1);
-    opacity: 1;
-  }
-
-  /* MOVE 2: COUNTERCLOCKWISE + SHRINK */
-  100% {
-    transform: rotate(0deg) scale(0);
     opacity: 0;
+    transform: scale(0.65) rotate(0deg);
+  }
+  52% {
+    opacity: 1;
+    transform: scale(1.04) rotate(240deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(-90deg);
   }
 }
 
-/* ===== ROTARY WRAPPER COLLAPSE ===== */
-
-@keyframes wrapperTwoMove {
-
-  /* Keep the dial's original space */
-  0%, 50% {
+@keyframes rotaryMergeCollapse {
+  0%, 52% {
     width: clamp(76px, 12vw, 132px);
+    margin-left: 0;
+    margin-right: 0;
     opacity: 1;
   }
-
-  /* Collapse as letters come together */
   100% {
     width: 0;
+    margin-left: -14px;
+    margin-right: -14px;
     opacity: 0;
   }
 }
 
-/* ===== LEFT LETTERS: KA ===== */
-
-@keyframes kaTwoMove {
-
-  /* Hidden behind the dial */
+/* KA: spawns clear on the right (52%), then merges to 0 (100%) */
+@keyframes kaSpawnStep {
   0% {
     opacity: 0;
-    transform: translateX(75px) scale(0.7);
+    transform: translateX(clamp(120px, 18vw, 220px)) scale(0.75);
   }
-
-  /* MOVE 1: Emerge as dial rotates clockwise */
-  50% {
+  52% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(clamp(48px, 7vw, 96px)) scale(1);
   }
-
-  /* MOVE 2: Move toward RL as dial reverses */
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
 }
 
-/* ===== RIGHT LETTERS: RL ===== */
-
-@keyframes rlTwoMove {
-
-  /* Hidden behind the dial */
+/* RL: spawns clear on the left (52%), then merges to 0 (100%) */
+@keyframes rlSpawnStep {
   0% {
     opacity: 0;
-    transform: translateX(-75px) scale(0.7);
+    transform: translateX(calc(-1 * clamp(120px, 18vw, 220px))) scale(0.75);
   }
-
-  /* MOVE 1: Emerge as dial rotates clockwise */
-  50% {
+  52% {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(calc(-1 * clamp(48px, 7vw, 96px))) scale(1);
   }
-
-  /* MOVE 2: Move toward KA as dial reverses */
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -248,9 +196,10 @@ header:not(.site-header)::before {
 /* ===== ACCESSIBILITY ===== */
 
 @media (prefers-reduced-motion: reduce) {
-
   .rotary-wrap {
-    display: none;
+    width: 0;
+    margin: 0;
+    opacity: 0;
     animation: none;
   }
 
