@@ -40,96 +40,81 @@ header:not(.site-header)::before {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* ===== Rotary Switch Hero Animation ===== */
-.hero-wordmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
+        /* Rotary Switch Hero (Snappy + Overlapping) */
+        .hero-wordmark {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+        }
+        .hero-wordmark .hero-ka,
+        .hero-wordmark .hero-rl {
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+        .hero-wordmark .hero-ka {
+          animation: kaRevealClose 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .hero-wordmark .hero-rl {
+          animation: rlRevealClose 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: clamp(64px, 10vw, 120px);
+          flex-shrink: 0;
+          animation: rotaryCollapseFast 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-dial {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          border-radius: 9999px;
+          border: 3px solid #121212;
+          background: rgba(255, 255, 255, 0.9);
+          transform-origin: center;
+          will-change: transform, opacity;
+          animation: dialSpinExit 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-dial::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 82%;
+          height: 3px;
+          background: #121212;
+          border-radius: 9999px;
+          transform: translate(-15%, -50%);
+        }
 
-.hero-wordmark .hero-ka,
-.hero-wordmark .hero-rl {
-  opacity: 0;
-  will-change: transform, opacity;
-}
+        /* 0-48%: clockwise spin while KA & RL appear
+           48-100%: counterclockwise spin + shrink as KA & RL close */
+        @keyframes dialSpinExit {
+          0%   { opacity: 0; transform: scale(0.7) rotate(-90deg); }
+          18%  { opacity: 1; transform: scale(1) rotate(90deg); }
+          48%  { opacity: 1; transform: scale(1) rotate(180deg); }
+          82%  { opacity: 0.35; transform: scale(0.4) rotate(20deg); }
+          100% { opacity: 0; transform: scale(0) rotate(-60deg); }
+        }
 
-.hero-wordmark .hero-ka {
-  animation: kaRevealMerge 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+        @keyframes rotaryCollapseFast {
+          0%, 48% { width: clamp(64px, 10vw, 120px); opacity: 1; }
+          100%     { width: 0px; opacity: 0; }
+        }
 
-.hero-wordmark .hero-rl {
-  animation: rlRevealMerge 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+        @keyframes kaRevealClose {
+          0%   { opacity: 0; transform: translateX(28px); }
+          48%  { opacity: 1; transform: translateX(0); }
+          100% { opacity: 1; transform: translateX(8px); }
+        }
 
-.rotary-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(72px, 12vw, 136px);
-  flex-shrink: 0;
-  overflow: visible;
-  animation: rotaryCollapse 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.rotary-dial {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 50%;
-  border: 3px solid #121212;
-  background: rgba(255, 255, 255, 0.85);
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
-  transform-origin: center center;
-  will-change: transform, opacity;
-  animation: dialSpinIn 3.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.rotary-dial::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 78%;
-  height: 3px;
-  background: #121212;
-  border-radius: 999px;
-  transform: translate(-18%, -50%);
-}
-
-@keyframes dialSpinIn {
-  0%   { opacity: 0; transform: scale(0.6) rotate(-135deg); }
-  25%  { opacity: 1; transform: scale(1) rotate(135deg); }
-  58%  { opacity: 1; transform: scale(1) rotate(135deg); }
-  88%  { opacity: 0.35; transform: scale(0.35) rotate(-90deg); }
-  100% { opacity: 0; transform: scale(0) rotate(-150deg); }
-}
-
-@keyframes rotaryCollapse {
-  0%, 74% { max-width: 136px; margin-left: 0; margin-right: 0; }
-  100%    { max-width: 0; margin-left: -16px; margin-right: 16px; }
-}
-
-@keyframes kaRevealMerge {
-  0%, 24% { opacity: 0; transform: translateX(28px); }
-  46%     { opacity: 1; transform: translateX(0); }
-  74%     { opacity: 1; transform: translateX(0); }
-  100%    { opacity: 1; transform: translateX(14px); }
-}
-
-@keyframes rlRevealMerge {
-  0%, 24% { opacity: 0; transform: translateX(-28px); }
-  46%     { opacity: 1; transform: translateX(0); }
-  74%     { opacity: 1; transform: translateX(0); }
-  100%    { opacity: 1; transform: translateX(-14px); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .rotary-wrap { max-width: 0; margin: 0; animation: none; }
-  .rotary-dial { display: none; animation: none; }
-  .hero-wordmark .hero-ka,
-  .hero-wordmark .hero-rl { opacity: 1; transform: none; animation: none; }
-}
+        @keyframes rlRevealClose {
+          0%   { opacity: 0; transform: translateX(-28px); }
+          48%  { opacity: 1; transform: translateX(0); }
+          100% { opacity: 1; transform: translateX(-8px); }
+        }
 
 header::before {
   content: "";
