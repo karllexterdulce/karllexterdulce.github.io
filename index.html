@@ -8,6 +8,7 @@
     <meta name="description" content="Professional portfolio of Karl - English Language Studies student, artist, and creative professional with expertise in writing, design, and digital art.">
 
     <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
 
     <!-- Google Fonts -->
@@ -69,25 +70,6 @@
         .typewriter { overflow: hidden; border-right: 2px solid #2d2d2d; white-space: nowrap; animation: typing 3.5s steps(40,end), blink-caret 0.75s step-end infinite; }
         @keyframes typing { from { width:0 } to { width:100% } }
         @keyframes blink-caret { from,to { border-color:transparent } 50% { border-color:#2d2d2d } }
-
-        /* Hero Animations */
-        @keyframes photoFadeTilt {
-          0%   { opacity: 0; transform: rotate(0deg); }
-          50%  { opacity: 1; transform: rotate(0deg); }
-          100% { opacity: 1; transform: rotate(2deg); }
-        }
-        @keyframes slideLeftDelay {
-          0%   { opacity: 0; transform: translateX(-80px); }
-          100% { opacity: 1; transform: translateX(0); }
-        }
-        @keyframes slideRightDelay {
-          0%   { opacity: 0; transform: translateX(80px); }
-          100% { opacity: 1; transform: translateX(0); }
-        }
-
-        .animate-photo-fade-tilt { animation: photoFadeTilt 1.8s ease-out forwards; animation-delay: 0.3s; }
-        .animate-slide-left-delay { animation: slideLeftDelay 1s ease-out forwards; animation-delay: 1.5s; }
-        .animate-slide-right-delay { animation: slideRightDelay 1s ease-out forwards; animation-delay: 1.5s; }
     </style>
 </head>
 
@@ -114,20 +96,20 @@
 
 <!-- HERO -->
 <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative">
-  <div class="relative flex items-center justify-center gap-4">
+  <div class="hero-wordmark relative flex items-center justify-center gap-4">
 
     <!-- KA -->
-    <h1 class="font-bricolage text-[18vw] leading-none font-extrabold opacity-0 animate-slide-right-delay">
+    <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">
       KA
     </h1>
 
-    <!-- Photo -->
-    <div id="photo-wrap" class="w-[22vw] max-w-[260px] opacity-0 animate-photo-fade-tilt transition-transform duration-500 ease-out">
-      <img src="images/karl_pogi1.jpg" alt="Portrait of Karl" class="w-full h-auto object-cover rounded-2xl shadow-2xl" />
+    <!-- Rotary Switch -->
+    <div id="rotary-wrap" class="rotary-wrap">
+      <div class="rotary-dial" aria-hidden="true"></div>
     </div>
 
     <!-- RL -->
-    <h1 class="font-bricolage text-[18vw] leading-none font-extrabold opacity-0 animate-slide-left-delay">
+    <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">
       RL
     </h1>
 
@@ -153,15 +135,6 @@
 
   </div>
 </section>
-
-  <!-- About / Projects / Contact / Footer -->
-  <section id="about"> ... </section>
-  <section id="projects"> ... </section>
-  <section id="contact"> ... </section>
-  <footer> ... </footer>
-
-</body>
-</html>
 
     <!-- About Section -->
     <section id="about" class="py-20 px-6 bg-white">
@@ -523,4 +496,3 @@
     
 </body>
 </html>
-
