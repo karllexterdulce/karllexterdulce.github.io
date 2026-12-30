@@ -150,6 +150,10 @@ header:not(.site-header)::before {
     opacity: 0;
     transform: translateX(clamp(120px, 18vw, 240px)) scale(0.68);
   }
+  26% {
+    opacity: 1;
+    transform: translateX(clamp(96px, 14vw, 190px)) scale(0.88);
+  }
   56% {
     opacity: 1;
     transform: translateX(clamp(68px, 10vw, 140px)) scale(1);
@@ -165,6 +169,10 @@ header:not(.site-header)::before {
   0%, 18% {
     opacity: 0;
     transform: translateX(calc(-1 * clamp(120px, 18vw, 240px))) scale(0.68);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(calc(-1 * clamp(96px, 14vw, 190px))) scale(0.88);
   }
   56% {
     opacity: 1;
