@@ -78,21 +78,6 @@
   </style>
 </head>
 <body class="min-h-screen text-editorial-black font-lexend overflow-x-hidden">
-  <!-- Loading Screen -->
-<div id="loader-screen" class="loader-screen">
-  <div class="loader-content">
-    <div class="loader-dial rotary-dial" aria-hidden="true"></div>
-
-    <div class="loader-progress">
-      <div id="loader-progress-bar" class="loader-progress-bar"></div>
-    </div>
-
-    <div class="loader-info">
-      <span>INITIALIZING</span>
-      <span id="loader-percentage">00%</span>
-    </div>
-  </div>
-</div>
   <!-- Navigation -->
   <header class="site-header fixed top-0 left-0 right-0 z-50">
     <nav class="glass-panel py-4 px-6">
@@ -315,37 +300,5 @@
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
   </script>
-  <script>
-document.addEventListener('DOMContentLoaded', () => {
-  const loader = document.getElementById('loader-screen');
-  const progressBar = document.getElementById('loader-progress-bar');
-  const percentage = document.getElementById('loader-percentage');
-
-  let progress = 0;
-
-  const loadingInterval = setInterval(() => {
-    // Gradually increase loading progress
-    progress += Math.random() * 4 + 1;
-
-    if (progress >= 100) {
-      progress = 100;
-      clearInterval(loadingInterval);
-
-      // Update final loading state
-      progressBar.style.width = '100%';
-      percentage.textContent = '100%';
-
-      // Reveal the hero animation only after loading completes
-      setTimeout(() => {
-        document.body.classList.add('is-loaded');
-        loader.classList.add('is-hidden');
-      }, 350);
-    } else {
-      progressBar.style.width = progress + '%';
-      percentage.textContent = Math.floor(progress) + '%';
-    }
-  }, 50);
-});
-</script>
 </body>
 </html>
