@@ -40,8 +40,7 @@ header:not(.site-header)::before {
   background: rgba(0, 0, 0, 0.45);
 }
 
-
-/* ===== Rotary Toggle: Clockwise Spawn + Counterclockwise Reveal ===== */
+/* ===== TWO-MOVE ROTARY NAME REVEAL ===== */
 
 .hero-wordmark {
   display: flex;
@@ -52,36 +51,51 @@ header:not(.site-header)::before {
   overflow: visible;
 }
 
+/* ===== LETTERS ===== */
+
 .hero-wordmark .hero-ka,
 .hero-wordmark .hero-rl {
   position: relative;
   z-index: 1;
   opacity: 0;
+  flex-shrink: 0;
   will-change: transform, opacity;
+
+  animation-duration: 5s;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
 }
+
+/* KA emerges from the dial's left side */
 
 .hero-wordmark .hero-ka {
-  animation: kaDialSpawnMerge 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-name: kaTwoMove;
 }
 
+/* RL emerges from the dial's right side */
+
 .hero-wordmark .hero-rl {
-  animation: rlDialSpawnMerge 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation-name: rlTwoMove;
 }
+
+/* ===== ROTARY WRAPPER ===== */
 
 .rotary-wrap {
   position: relative;
   z-index: 3;
+
   display: flex;
   align-items: center;
   justify-content: center;
+
   width: clamp(76px, 12vw, 132px);
   flex-shrink: 0;
   overflow: visible;
 
-  animation: rotaryCollapseSync 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: wrapperTwoMove 5s linear forwards;
 }
 
-/* ===== Rotary Dial ===== */
+/* ===== ROTARY DIAL ===== */
 
 .rotary-dial {
   position: relative;
@@ -106,135 +120,103 @@ header:not(.site-header)::before {
   transform-origin: center center;
   will-change: transform, opacity;
 
-  animation: dialClockwiseReverse 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: dialTwoMove 5s linear forwards;
 }
 
-/* Volume indicator */
+/* Dial indicator */
 
 .rotary-dial::after {
   content: "";
   position: absolute;
   top: 15%;
   left: 50%;
+
   width: 5px;
   height: 18px;
+
   background: #f8fafc;
   border-radius: 4px;
+
   transform: translateX(-50%);
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
 }
 
-/* Outer dial markings */
+/* Dial markings */
 
 .rotary-dial::before {
   content: "";
   position: absolute;
   inset: 6px;
+
   border-radius: 50%;
   border: 1px dashed rgba(255, 255, 255, 0.15);
+
   pointer-events: none;
 }
 
-/* ===== DIAL MOVEMENT ===== */
+/* ==================================================
+   MOVE 1: CLOCKWISE + LETTERS SPAWN
+   MOVE 2: COUNTERCLOCKWISE + LETTERS MERGE
+================================================== */
 
-/*
-   0–12%: Dial materializes.
-   12–45%: Clockwise rotation.
-   45–75%: Reverses counterclockwise.
-   75–100%: Shrinks and disappears.
-*/
+/* ===== DIAL ROTATION ===== */
 
-@keyframes dialClockwiseReverse {
+@keyframes dialTwoMove {
 
+  /* Starting position */
   0% {
-    opacity: 0;
-    transform: scale(0.65) rotate(0deg);
-  }
-
-  12% {
+    transform: rotate(0deg) scale(1);
     opacity: 1;
-    transform: scale(1) rotate(0deg);
   }
 
-  /* CLOCKWISE */
-  45% {
+  /* MOVE 1: CLOCKWISE */
+  50% {
+    transform: rotate(240deg) scale(1);
     opacity: 1;
-    transform: scale(1.05) rotate(300deg);
   }
 
-  /* COUNTERCLOCKWISE */
-  65% {
-    opacity: 0.85;
-    transform: scale(0.82) rotate(160deg);
-  }
-
-  82% {
-    opacity: 0.4;
-    transform: scale(0.35) rotate(35deg);
-  }
-
-  /* VANISH */
+  /* MOVE 2: COUNTERCLOCKWISE + SHRINK */
   100% {
+    transform: rotate(0deg) scale(0);
     opacity: 0;
-    transform: scale(0) rotate(0deg);
   }
 }
 
-/* ===== TOGGLE COLLAPSE ===== */
+/* ===== ROTARY WRAPPER COLLAPSE ===== */
 
-@keyframes rotaryCollapseSync {
+@keyframes wrapperTwoMove {
 
-  0%, 70% {
+  /* Keep the dial's original space */
+  0%, 50% {
     width: clamp(76px, 12vw, 132px);
-    margin-left: 0;
-    margin-right: 0;
     opacity: 1;
   }
 
-  85% {
-    width: 20px;
-    margin-left: -10px;
-    margin-right: -10px;
-    opacity: 0;
-  }
-
+  /* Collapse as letters come together */
   100% {
     width: 0;
-    margin-left: 0;
-    margin-right: 0;
     opacity: 0;
   }
 }
 
 /* ===== LEFT LETTERS: KA ===== */
 
-@keyframes kaDialSpawnMerge {
+@keyframes kaTwoMove {
 
-  0%, 32% {
+  /* Hidden behind the dial */
+  0% {
     opacity: 0;
-    transform:
-      translateX(clamp(45px, 7vw, 90px))
-      scale(0.65);
+    transform: translateX(75px) scale(0.7);
   }
 
-  /* Letters begin emerging */
-  45% {
-    opacity: 0.35;
-    transform:
-      translateX(clamp(30px, 5vw, 65px))
-      scale(0.82);
-  }
-
-  /* Letters become visible */
-  65% {
+  /* MOVE 1: Emerge as dial rotates clockwise */
+  50% {
     opacity: 1;
-    transform:
-      translateX(clamp(12px, 2vw, 25px))
-      scale(0.96);
+    transform: translateX(0) scale(1);
   }
 
-  /* Final positioning */
-  82%, 100% {
+  /* MOVE 2: Move toward RL as dial reverses */
+  100% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
@@ -242,33 +224,22 @@ header:not(.site-header)::before {
 
 /* ===== RIGHT LETTERS: RL ===== */
 
-@keyframes rlDialSpawnMerge {
+@keyframes rlTwoMove {
 
-  0%, 32% {
+  /* Hidden behind the dial */
+  0% {
     opacity: 0;
-    transform:
-      translateX(calc(-1 * clamp(45px, 7vw, 90px)))
-      scale(0.65);
+    transform: translateX(-75px) scale(0.7);
   }
 
-  /* Letters begin emerging */
-  45% {
-    opacity: 0.35;
-    transform:
-      translateX(calc(-1 * clamp(30px, 5vw, 65px)))
-      scale(0.82);
-  }
-
-  /* Letters become visible */
-  65% {
+  /* MOVE 1: Emerge as dial rotates clockwise */
+  50% {
     opacity: 1;
-    transform:
-      translateX(calc(-1 * clamp(12px, 2vw, 25px)))
-      scale(0.96);
+    transform: translateX(0) scale(1);
   }
 
-  /* Final positioning */
-  82%, 100% {
+  /* MOVE 2: Move toward KA as dial reverses */
+  100% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
@@ -279,9 +250,7 @@ header:not(.site-header)::before {
 @media (prefers-reduced-motion: reduce) {
 
   .rotary-wrap {
-    width: 0;
-    margin: 0;
-    opacity: 0;
+    display: none;
     animation: none;
   }
 
