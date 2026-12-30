@@ -78,6 +78,18 @@
   </style>
 </head>
 <body class="min-h-screen text-editorial-black font-lexend overflow-x-hidden">
+  <div id="loader-screen" class="loader-screen" role="status" aria-live="polite">
+  <div class="loader-content">
+    <div class="rotary-dial loader-dial" aria-hidden="true"></div>
+    <div class="loader-progress" aria-hidden="true">
+      <div id="loader-progress-bar" class="loader-progress-bar"></div>
+    </div>
+    <div class="loader-info">
+      <span>LOADING</span>
+      <span id="loader-percentage">0%</span>
+    </div>
+  </div>
+</div>
   <!-- Navigation -->
   <header class="site-header fixed top-0 left-0 right-0 z-50">
     <nav class="glass-panel py-4 px-6">
@@ -299,6 +311,37 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
     });
+    (function () {
+  const loader = document.getElementById('loader-screen');
+  const pctEl = document.getElementById('loader-percentage');
+  const barEl = document.getElementById('loader-progress-bar');
+
+  let progress = 0;
+  let windowLoaded = false;
+  window.addEventListener('load', () => { windowLoaded = true; });
+
+  document.documentElement.style.overflow = 'hidden';
+
+  const timer = setInterval(() => {
+    if (progress < 90) {
+      progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
+    } else if (windowLoaded) {
+      progress = Math.min(100, progress + 10);
+    }
+
+    if (pctEl) pctEl.textContent = progress + '%';
+    if (barEl) barEl.style.width = progress + '%';
+
+    if (progress >= 100) {
+      clearInterval(timer);
+      setTimeout(() => {
+        if (loader) loader.classList.add('is-hidden');
+        document.body.classList.add('is-loaded');
+        document.documentElement.style.overflow = '';
+      }, 180);
+    }
+  }, 60);
+})();
   </script>
 </body>
 </html>
