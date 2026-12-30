@@ -1311,3 +1311,86 @@ footer {
     height: auto;
   }
 }
+/* ===== ROTARY LOADING SCREEN ===== */
+
+.loader-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #161819;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+.loader-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  width: 180px;
+}
+
+/* Central rotary dial */
+.loader-dial {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  animation: loaderSpin 1.5s linear infinite !important;
+}
+
+@keyframes loaderSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Progress bar */
+.loader-progress {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.loader-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: #f5f5f5;
+  transition: width 0.1s linear;
+}
+
+/* Loading information */
+.loader-info {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  color: #999;
+  font-family: 'Lexend', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+}
+
+#loader-percentage {
+  color: #f5f5f5;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Prevent hero animations from running prematurely */
+body:not(.is-loaded) .hero-wordmark .hero-ka,
+body:not(.is-loaded) .hero-wordmark .hero-rl,
+body:not(.is-loaded) .hero-wordmark .rotary-wrap {
+  animation-play-state: paused;
+}
