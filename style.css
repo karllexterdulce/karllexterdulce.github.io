@@ -150,14 +150,17 @@ header:not(.site-header)::before {
     opacity: 0;
     transform: translateX(78px) scale(0.62);
   }
+
   26% {
     opacity: 1;
-    transform: translateX(52px) scale(0.88);
+    transform: translateX(-25px) scale(0.88);
   }
+
   56% {
     opacity: 1;
-    transform: translateX(18px) scale(1);
+    transform: translateX(-40px) scale(1);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -170,14 +173,17 @@ header:not(.site-header)::before {
     opacity: 0;
     transform: translateX(-78px) scale(0.62);
   }
+
   26% {
     opacity: 1;
-    transform: translateX(-52px) scale(0.88);
+    transform: translateX(25px) scale(0.88);
   }
+
   56% {
     opacity: 1;
-    transform: translateX(-18px) scale(1);
+    transform: translateX(40px) scale(1);
   }
+
   100% {
     opacity: 1;
     transform: translateX(0) scale(1);
