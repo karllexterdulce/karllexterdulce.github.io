@@ -148,7 +148,11 @@ header:not(.site-header)::before {
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(150px) scale(0.62);
+    transform: translateX(78px) scale(0.62);
+  }
+  26% {
+    opacity: 1;
+    transform: translateX(52px) scale(0.88);
   }
   56% {
     opacity: 1;
