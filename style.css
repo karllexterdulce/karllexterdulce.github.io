@@ -144,19 +144,15 @@ header:not(.site-header)::before {
   }
 }
 
-/* KA starts far right, dials out toward its zone, then settles into place */
+/* KA spawns further right, clears the toggle at 56%, then merges in at 100% */
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(clamp(90px, 14vw, 190px)) scale(0.68);
-  }
-  28% {
-    opacity: 1;
-    transform: translateX(clamp(55px, 8vw, 110px)) scale(0.9);
+    transform: translateX(clamp(120px, 18vw, 240px)) scale(0.68);
   }
   56% {
     opacity: 1;
-    transform: translateX(clamp(24px, 4vw, 56px)) scale(1);
+    transform: translateX(clamp(68px, 10vw, 140px)) scale(1);
   }
   100% {
     opacity: 1;
@@ -164,19 +160,15 @@ header:not(.site-header)::before {
   }
 }
 
-/* RL starts far left, dials out toward its zone, then settles into place */
+/* RL spawns further left, clears the toggle at 56%, then merges in at 100% */
 @keyframes rlDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(calc(-1 * clamp(90px, 14vw, 190px))) scale(0.68);
-  }
-  28% {
-    opacity: 1;
-    transform: translateX(calc(-1 * clamp(55px, 8vw, 110px))) scale(0.9);
+    transform: translateX(calc(-1 * clamp(120px, 18vw, 240px))) scale(0.68);
   }
   56% {
     opacity: 1;
-    transform: translateX(calc(-1 * clamp(24px, 4vw, 56px))) scale(1);
+    transform: translateX(calc(-1 * clamp(68px, 10vw, 140px))) scale(1);
   }
   100% {
     opacity: 1;
