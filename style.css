@@ -56,6 +56,14 @@ header:not(.site-header)::before {
   will-change: transform, opacity;
 }
 
+.hero-wordmark .hero-ka {
+  animation: kaDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-wordmark .hero-rl {
+  animation: rlDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 .rotary-wrap {
   position: relative;
   z-index: 3;
