@@ -46,6 +46,7 @@ header:not(.site-header)::before {
   align-items: center;
   justify-content: center;
   position: relative;
+  overflow-x: clip;
 }
 
 .hero-wordmark .hero-ka,
@@ -119,18 +120,18 @@ header:not(.site-header)::before {
 }
 
 /* 0-18%: appear still (0deg)
-   18-56%: rotate counterclockwise (-165deg) to "dial out" KA & RL
-   56-100%: rotate clockwise (+140deg) while shrinking & fading */
+   18-72%: rotate counterclockwise (-165deg) while letters dial out
+   72-100%: rotate clockwise (+140deg) while shrinking & letters merge */
 @keyframes dialAppearCCWThenCW {
-  0%     { opacity: 0; transform: scale(0.88) rotate(0deg); }
-  18%    { opacity: 1; transform: scale(1)    rotate(0deg); }
-  56%    { opacity: 1; transform: scale(1.04) rotate(-165deg); }
-  84%    { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
-  100%   { opacity: 0; transform: scale(0)    rotate(140deg); }
+  0%     { opacity: 0;    transform: scale(0.88) rotate(0deg); }
+  18%    { opacity: 1;    transform: scale(1)    rotate(0deg); }
+  72%    { opacity: 1;    transform: scale(1.04) rotate(-165deg); }
+  88%    { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
+  100%   { opacity: 0;    transform: scale(0)    rotate(140deg); }
 }
 
 @keyframes rotaryCollapseSync {
-  0%, 56% {
+  0%, 72% {
     width: clamp(76px, 12vw, 132px);
     margin-left: 0;
     margin-right: 0;
@@ -144,27 +145,19 @@ header:not(.site-header)::before {
   }
 }
 
-.hero-wordmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  position: relative;
-  overflow-x: clip;
-}
-
-/* KA starts far right, dials out toward its zone, then settles into place */
+/* KA spawns further right, stays clear of the knob until 72%, then closes */
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(190px) scale(0.62);
+    transform: translateX(clamp(140px, 20vw, 260px)) scale(0.72);
   }
   28% {
     opacity: 1;
-    transform: translateX(110px) scale(0.88);
+    transform: translateX(clamp(96px, 14vw, 190px)) scale(0.92);
   }
-  56% {
+  72% {
     opacity: 1;
-    transform: translateX(56px) scale(1);
+    transform: translateX(clamp(56px, 8vw, 110px)) scale(1);
   }
   100% {
     opacity: 1;
@@ -172,19 +165,19 @@ header:not(.site-header)::before {
   }
 }
 
-/* RL starts far left, dials out toward its zone, then settles into place */
+/* RL spawns further left, stays clear of the knob until 72%, then closes */
 @keyframes rlDialSpawnMerge {
   0%, 18% {
     opacity: 0;
-    transform: translateX(-190px) scale(0.62);
+    transform: translateX(calc(-1 * clamp(140px, 20vw, 260px))) scale(0.72);
   }
   28% {
     opacity: 1;
-    transform: translateX(-110px) scale(0.88);
+    transform: translateX(calc(-1 * clamp(96px, 14vw, 190px))) scale(0.92);
   }
-  56% {
+  72% {
     opacity: 1;
-    transform: translateX(-56px) scale(1);
+    transform: translateX(calc(-1 * clamp(56px, 8vw, 110px))) scale(1);
   }
   100% {
     opacity: 1;
