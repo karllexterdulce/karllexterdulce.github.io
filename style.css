@@ -46,7 +46,6 @@ header:not(.site-header)::before {
   align-items: center;
   justify-content: center;
   position: relative;
-  overflow-x: clip;
 }
 
 .hero-wordmark .hero-ka,
@@ -120,16 +119,17 @@ header:not(.site-header)::before {
 }
 
 /* 0-18%: appear still (0deg)
-   18-72%: rotate counterclockwise (-165deg) while letters dial out
-   72-100%: rotate clockwise (+140deg) while shrinking & letters merge */
+   18-56%: rotate counterclockwise (-165deg) to "dial out" KA & RL
+   56-100%: rotate clockwise (+140deg) while shrinking & fading */
 @keyframes dialAppearCCWThenCW {
-  0%     { opacity: 0;    transform: scale(0.88) rotate(0deg); }
-  18%    { opacity: 1;    transform: scale(1)    rotate(0deg); }
-  72%    { opacity: 1;    transform: scale(1.04) rotate(-165deg); }
-  88%    { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
-  100%   { opacity: 0;    transform: scale(0)    rotate(140deg); }
+  0%     { opacity: 0; transform: scale(0.88) rotate(0deg); }
+  18%    { opacity: 1; transform: scale(1)    rotate(0deg); }
+  56%    { opacity: 1; transform: scale(1.04) rotate(-165deg); }
+  84%    { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
+  100%   { opacity: 0; transform: scale(0)    rotate(140deg); }
 }
 
+/* Keep the toggle full-width through the spin, then collapse at the end */
 @keyframes rotaryCollapseSync {
   0%, 72% {
     width: clamp(76px, 12vw, 132px);
@@ -145,7 +145,7 @@ header:not(.site-header)::before {
   }
 }
 
-/* KA spawns further right, stays clear of the knob until 72%, then closes */
+/* KA stays clear of the knob until 72%, then closes as the knob collapses */
 @keyframes kaDialSpawnMerge {
   0%, 18% {
     opacity: 0;
@@ -165,7 +165,7 @@ header:not(.site-header)::before {
   }
 }
 
-/* RL spawns further left, stays clear of the knob until 72%, then closes */
+/* RL stays clear of the knob until 72%, then closes as the knob collapses */
 @keyframes rlDialSpawnMerge {
   0%, 18% {
     opacity: 0;
