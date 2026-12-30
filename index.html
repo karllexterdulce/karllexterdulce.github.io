@@ -40,8 +40,8 @@
     };
   </script>
   <style>
-    html { scroll-behavior: smooth; }
-    body {
+    /* Keep light editorial surface on index.html while preserving style.css animations */
+    body.home-page {
       background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #f0f0f0 100%);
       background-attachment: fixed;
       color: #121212;
@@ -73,11 +73,25 @@
       transition: width 0.3s ease;
     }
     .nav-link:hover::after { width: 100%; }
-    .project-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-    .project-card:hover { transform: translateY(-10px) scale(1.02); }
+    .home-page .project-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .home-page .project-card:hover { transform: translateY(-10px) scale(1.02); }
   </style>
 </head>
-<body class="min-h-screen text-editorial-black font-lexend overflow-x-hidden">
+<body class="home-page min-h-screen text-editorial-black font-lexend overflow-x-hidden">
+  <!-- Full-Screen Rotary Loading Overlay -->
+  <div id="loader-screen" class="loader-screen" role="status" aria-live="polite">
+    <div class="loader-content">
+      <div class="rotary-dial loader-dial" aria-hidden="true"></div>
+      <div class="loader-progress" aria-hidden="true">
+        <div id="loader-progress-bar" class="loader-progress-bar"></div>
+      </div>
+      <div class="loader-info">
+        <span>LOADING</span>
+        <span id="loader-percentage">0%</span>
+      </div>
+    </div>
+  </div>
+
   <!-- Navigation -->
   <header class="site-header fixed top-0 left-0 right-0 z-50">
     <nav class="glass-panel py-4 px-6">
@@ -283,6 +297,40 @@
   </a>
 
   <script>
+    // Loading screen -> 100% -> hide overlay -> trigger rotary KA/RL spawn
+    (function () {
+      const loader = document.getElementById('loader-screen');
+      const pctEl = document.getElementById('loader-percentage');
+      const barEl = document.getElementById('loader-progress-bar');
+
+      let progress = 0;
+      let windowLoaded = false;
+      window.addEventListener('load', () => { windowLoaded = true; });
+
+      document.body.style.overflow = 'hidden';
+
+      const interval = setInterval(() => {
+        if (progress < 90) {
+          progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
+        } else if (windowLoaded) {
+          progress = Math.min(100, progress + 10);
+        }
+
+        if (pctEl) pctEl.textContent = progress + '%';
+        if (barEl) barEl.style.width = progress + '%';
+
+        if (progress >= 100) {
+          clearInterval(interval);
+          setTimeout(() => {
+            if (loader) loader.classList.add('is-hidden');
+            document.body.classList.add('is-loaded');
+            document.body.style.overflow = '';
+          }, 180);
+        }
+      }, 60);
+    })();
+
+    // Smooth anchor scroll with dynamic header offset
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
@@ -290,7 +338,8 @@
         const targetElement = document.querySelector(targetId);
         if (targetElement) {
           e.preventDefault();
-          window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+          const headerOffset = document.querySelector('.site-header')?.offsetHeight ?? 80;
+          window.scrollTo({ top: targetElement.offsetTop - headerOffset, behavior: 'smooth' });
         }
       });
     });
