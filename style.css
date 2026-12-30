@@ -40,97 +40,96 @@ header:not(.site-header)::before {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* Rotary Switch Hero (Simultaneous Spin, Reveal & Merge) */
-.hero-wordmark {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
+        /* Rotary Switch Hero (Snappy + Overlapping) */
+        .hero-wordmark {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 16px;
+        }
+        .hero-wordmark .hero-ka,
+        .hero-wordmark .hero-rl {
+          opacity: 0;
+          will-change: transform, opacity;
+        }
+        .hero-wordmark .hero-ka {
+          animation: kaRevealClose 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .hero-wordmark .hero-rl {
+          animation: rlRevealClose 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-wrap {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          width: clamp(64px, 10vw, 120px);
+          flex-shrink: 0;
+          animation: rotaryCollapseFast 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-dial {
+          position: relative;
+          width: 100%;
+          aspect-ratio: 1 / 1;
+          border-radius: 9999px;
+          border: 3px solid #121212;
+          background: rgba(255, 255, 255, 0.9);
+          transform-origin: center;
+          will-change: transform, opacity;
+          animation: dialSpinExit 1.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        .rotary-dial::after {
+          content: "";
+          position: absolute;
+          top: 50%;
+          left: 50%;
+          width: 82%;
+          height: 3px;
+          background: #121212;
+          border-radius: 9999px;
+          transform: translate(-15%, -50%);
+        }
 
-.hero-wordmark .hero-ka,
-.hero-wordmark .hero-rl {
-  opacity: 0;
-  will-change: transform, opacity;
-}
+        /* 0-48%: clockwise spin while KA & RL appear
+           48-100%: counterclockwise spin + shrink as KA & RL close */
+        @keyframes dialSpinExit {
+          0%   { opacity: 0; transform: scale(0.7) rotate(-90deg); }
+          18%  { opacity: 1; transform: scale(1) rotate(90deg); }
+          48%  { opacity: 1; transform: scale(1) rotate(180deg); }
+          82%  { opacity: 0.35; transform: scale(0.4) rotate(20deg); }
+          100% { opacity: 0; transform: scale(0) rotate(-60deg); }
+        }
 
-.hero-wordmark .hero-ka {
-  animation: kaRevealClose 1.65s cubic-bezier(0.25, 0.9, 0.25, 1) forwards;
-}
+        @keyframes rotaryCollapseFast {
+          0%, 48% { width: clamp(64px, 10vw, 120px); opacity: 1; }
+          100%     { width: 0px; opacity: 0; }
+        }
 
-.hero-wordmark .hero-rl {
-  animation: rlRevealClose 1.65s cubic-bezier(0.25, 0.9, 0.25, 1) forwards;
-}
+        @keyframes kaRevealClose {
+          0%   { opacity: 0; transform: translateX(28px); }
+          48%  { opacity: 1; transform: translateX(0); }
+          100% { opacity: 1; transform: translateX(8px); }
+        }
 
-.rotary-wrap {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: clamp(64px, 10vw, 120px);
-  flex-shrink: 0;
-  overflow: hidden;
-  animation: rotaryCollapseFast 1.65s cubic-bezier(0.25, 0.9, 0.25, 1) forwards;
-}
+        @keyframes rlRevealClose {
+          0%   { opacity: 0; transform: translateX(-28px); }
+          48%  { opacity: 1; transform: translateX(0); }
+          100% { opacity: 1; transform: translateX(-8px); }
+        }
 
-.rotary-dial {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1 / 1;
-  border-radius: 9999px;
-  border: 3px solid #121212;
-  background: rgba(255, 255, 255, 0.9);
-  transform-origin: center;
-  will-change: transform, opacity;
-  animation: dialSpinExit 1.65s cubic-bezier(0.25, 0.9, 0.25, 1) forwards;
-}
-
-.rotary-dial::after {
+header::before {
   content: "";
   position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 82%;
-  height: 3px;
-  background: #121212;
-  border-radius: 9999px;
-  transform: translate(-15%, -50%);
-}
-
-/* Continuous spin: enters while letters fade in, then reverses & shrinks
-   at the exact same time KA and RL pull together */
-@keyframes dialSpinExit {
-  0%   { opacity: 0;   transform: scale(0.65) rotate(-110deg); }
-  25%  { opacity: 1;   transform: scale(1)    rotate(135deg);  }
-  55%  { opacity: 0.9; transform: scale(0.85) rotate(165deg);  }
-  85%  { opacity: 0.35;transform: scale(0.35) rotate(25deg);   }
-  100% { opacity: 0;   transform: scale(0)    rotate(-60deg);  }
-}
-
-@keyframes rotaryCollapseFast {
-  0%   { width: clamp(64px, 10vw, 120px); opacity: 1; }
-  35%  { width: clamp(64px, 10vw, 120px); opacity: 1; }
-  100% { width: 0px;                      opacity: 0; }
-}
-
-@keyframes kaRevealClose {
-  0%   { opacity: 0; transform: translateX(32px); }
-  45%  { opacity: 1; transform: translateX(18px); }
-  100% { opacity: 1; transform: translateX(0);    }
-}
-
-@keyframes rlRevealClose {
-  0%   { opacity: 0; transform: translateX(-32px); }
-  45%  { opacity: 1; transform: translateX(-18px); }
-  100% { opacity: 1; transform: translateX(0);     }
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
 }
 
 .banner-text {
   position: relative;
   z-index: 1;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
+  flex-direction: column; /* force vertical stack */
+  align-items: center;    /* center horizontally */
+  text-align: center;     /* make text centered */
 }
 
 .banner-text h1 {
