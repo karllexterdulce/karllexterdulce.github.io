@@ -40,12 +40,16 @@ header:not(.site-header)::before {
   background: rgba(0, 0, 0, 0.45);
 }
 
-/* ===== Volume Toggle Rotary Hero (Spawn From Knob + Reverse Merge) ===== */
+
+/* ===== Rotary Toggle: Clockwise Spawn + Counterclockwise Reveal ===== */
+
 .hero-wordmark {
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  gap: 0;
+  overflow: visible;
 }
 
 .hero-wordmark .hero-ka,
@@ -57,11 +61,11 @@ header:not(.site-header)::before {
 }
 
 .hero-wordmark .hero-ka {
-  animation: kaDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: kaDialSpawnMerge 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .hero-wordmark .hero-rl {
-  animation: rlDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  animation: rlDialSpawnMerge 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .rotary-wrap {
@@ -73,28 +77,40 @@ header:not(.site-header)::before {
   width: clamp(76px, 12vw, 132px);
   flex-shrink: 0;
   overflow: visible;
-  animation: rotaryCollapseSync 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  animation: rotaryCollapseSync 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Volume Toggle Knob Design */
+/* ===== Rotary Dial ===== */
+
 .rotary-dial {
   position: relative;
   width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   border: 4px solid #1a1c1e;
-  background: radial-gradient(circle, #444a50 0%, #202428 50%, #0f1113 100%);
+
+  background: radial-gradient(
+    circle,
+    #444a50 0%,
+    #202428 50%,
+    #0f1113 100%
+  );
+
   box-shadow:
     0 0 0 4px #2a2e32,
     0 10px 24px rgba(0, 0, 0, 0.45),
     inset 0 2px 4px rgba(255, 255, 255, 0.25),
     inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+
   transform-origin: center center;
   will-change: transform, opacity;
-  animation: dialAppearCCWThenCW 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+
+  animation: dialClockwiseReverse 4.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
-/* Volume Indicator Notch */
+/* Volume indicator */
+
 .rotary-dial::after {
   content: "";
   position: absolute;
@@ -108,7 +124,8 @@ header:not(.site-header)::before {
   box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
 }
 
-/* Tactile outer ring markings */
+/* Outer dial markings */
+
 .rotary-dial::before {
   content: "";
   position: absolute;
@@ -118,78 +135,167 @@ header:not(.site-header)::before {
   pointer-events: none;
 }
 
-/* 0-18%: appear still (0deg)
-   18-56%: rotate counterclockwise (-165deg) to "dial out" KA & RL
-   56-100%: rotate clockwise (+140deg) while shrinking & fading */
-@keyframes dialAppearCCWThenCW {
-  0%     { opacity: 0; transform: scale(0.88) rotate(0deg); }
-  18%    { opacity: 1; transform: scale(1)    rotate(0deg); }
-  56%    { opacity: 1; transform: scale(1.04) rotate(-165deg); }
-  84%    { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
-  100%   { opacity: 0; transform: scale(0)    rotate(140deg); }
+/* ===== DIAL MOVEMENT ===== */
+
+/*
+   0–12%: Dial materializes.
+   12–45%: Clockwise rotation.
+   45–75%: Reverses counterclockwise.
+   75–100%: Shrinks and disappears.
+*/
+
+@keyframes dialClockwiseReverse {
+
+  0% {
+    opacity: 0;
+    transform: scale(0.65) rotate(0deg);
+  }
+
+  12% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+
+  /* CLOCKWISE */
+  45% {
+    opacity: 1;
+    transform: scale(1.05) rotate(300deg);
+  }
+
+  /* COUNTERCLOCKWISE */
+  65% {
+    opacity: 0.85;
+    transform: scale(0.82) rotate(160deg);
+  }
+
+  82% {
+    opacity: 0.4;
+    transform: scale(0.35) rotate(35deg);
+  }
+
+  /* VANISH */
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
 }
 
-/* Keep the toggle full-width through the spin, then collapse at the end */
+/* ===== TOGGLE COLLAPSE ===== */
+
 @keyframes rotaryCollapseSync {
-  0%, 72% {
+
+  0%, 70% {
     width: clamp(76px, 12vw, 132px);
     margin-left: 0;
     margin-right: 0;
     opacity: 1;
   }
+
+  85% {
+    width: 20px;
+    margin-left: -10px;
+    margin-right: -10px;
+    opacity: 0;
+  }
+
   100% {
-    width: 0px;
-    margin-left: -18px;
-    margin-right: -18px;
+    width: 0;
+    margin-left: 0;
+    margin-right: 0;
     opacity: 0;
   }
 }
 
-/* KA stays clear of the knob until 72%, then closes as the knob collapses */
+/* ===== LEFT LETTERS: KA ===== */
+
 @keyframes kaDialSpawnMerge {
-  0%, 18% {
+
+  0%, 32% {
     opacity: 0;
-    transform: translateX(clamp(140px, 20vw, 260px)) scale(0.72);
+    transform:
+      translateX(clamp(45px, 7vw, 90px))
+      scale(0.65);
   }
-  28% {
+
+  /* Letters begin emerging */
+  45% {
+    opacity: 0.35;
+    transform:
+      translateX(clamp(30px, 5vw, 65px))
+      scale(0.82);
+  }
+
+  /* Letters become visible */
+  65% {
     opacity: 1;
-    transform: translateX(clamp(96px, 14vw, 190px)) scale(0.92);
+    transform:
+      translateX(clamp(12px, 2vw, 25px))
+      scale(0.96);
   }
-  72% {
-    opacity: 1;
-    transform: translateX(clamp(56px, 8vw, 110px)) scale(1);
-  }
-  100% {
+
+  /* Final positioning */
+  82%, 100% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
 }
 
-/* RL stays clear of the knob until 72%, then closes as the knob collapses */
+/* ===== RIGHT LETTERS: RL ===== */
+
 @keyframes rlDialSpawnMerge {
-  0%, 18% {
+
+  0%, 32% {
     opacity: 0;
-    transform: translateX(calc(-1 * clamp(140px, 20vw, 260px))) scale(0.72);
+    transform:
+      translateX(calc(-1 * clamp(45px, 7vw, 90px)))
+      scale(0.65);
   }
-  28% {
+
+  /* Letters begin emerging */
+  45% {
+    opacity: 0.35;
+    transform:
+      translateX(calc(-1 * clamp(30px, 5vw, 65px)))
+      scale(0.82);
+  }
+
+  /* Letters become visible */
+  65% {
     opacity: 1;
-    transform: translateX(calc(-1 * clamp(96px, 14vw, 190px))) scale(0.92);
+    transform:
+      translateX(calc(-1 * clamp(12px, 2vw, 25px)))
+      scale(0.96);
   }
-  72% {
-    opacity: 1;
-    transform: translateX(calc(-1 * clamp(56px, 8vw, 110px))) scale(1);
-  }
-  100% {
+
+  /* Final positioning */
+  82%, 100% {
     opacity: 1;
     transform: translateX(0) scale(1);
   }
 }
+
+/* ===== ACCESSIBILITY ===== */
 
 @media (prefers-reduced-motion: reduce) {
-  .rotary-wrap { width: 0; margin: 0; opacity: 0; animation: none; }
-  .rotary-dial { display: none; animation: none; }
+
+  .rotary-wrap {
+    width: 0;
+    margin: 0;
+    opacity: 0;
+    animation: none;
+  }
+
+  .rotary-dial {
+    display: none;
+    animation: none;
+  }
+
   .hero-wordmark .hero-ka,
-  .hero-wordmark .hero-rl { opacity: 1; transform: none; animation: none; }
+  .hero-wordmark .hero-rl {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
 }
 
 .banner-text {
