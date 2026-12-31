@@ -16,20 +16,20 @@
       theme: {
         extend: {
           colors: {
-            'editorial-black': '#121212',
-            'editorial-gray': '#2d2d2d',
-            'editorial-light': '#f8f8f8',
-            'accent-black': '#121212',
-            'accent-gray': '#525252',
-            'accent-blue': '#3a86ff',
-            'accent-cyan': '#00bbf9',
+            'editorial-black': '#071024',
+            'editorial-gray': '#93c5fd',
+            'editorial-light': '#0b1936',
+            'accent-black': '#071024',
+            'accent-gray': '#3b82f6',
+            'accent-blue': '#60a5fa',
+            'accent-cyan': '#93c5fd',
           },
           fontFamily: {
             lexend: ['Lexend', 'sans-serif'],
             bricolage: ['Bricolage Grotesque', 'sans-serif'],
           },
           animation: {
-            'pulse-subtle': 'pulseSubtle 2.4s ease-in-out infinite',
+            'pulse-subtle': 'pulseSubtle 2.2s ease-in-out infinite',
           },
           keyframes: {
             pulseSubtle: {
@@ -43,25 +43,36 @@
   </script>
   <style>
     :root {
-      --euphoria-dark-grad: linear-gradient(
-        120deg,
-        #0b0d14 0%,
-        #24163d 22%,
-        #4a1936 45%,
-        #162a4a 68%,
-        #0e3b47 86%,
-        #0b0d14 100%
+      --frosted-cobalt-grad: linear-gradient(
+        118deg,
+        #050b18 0%,
+        #0c2454 24%,
+        #1d4ed8 46%,
+        #0b1d42 68%,
+        #172554 85%,
+        #050b18 100%
       );
-      --euphoria-dark-rim: linear-gradient(
-        115deg,
-        rgba(167, 139, 250, 0.55) 0%,
-        rgba(244, 114, 182, 0.42) 28%,
-        rgba(99, 102, 241, 0.52) 56%,
-        rgba(45, 212, 191, 0.42) 82%,
-        rgba(196, 181, 253, 0.55) 100%
+      --chromatic-rim: linear-gradient(
+        112deg,
+        rgba(147, 197, 253, 0.72) 0%,
+        rgba(96, 165, 250, 0.45) 26%,
+        rgba(251, 191, 36, 0.36) 49%,
+        rgba(196, 181, 253, 0.52) 72%,
+        rgba(219, 234, 254, 0.78) 100%
       );
-      /* Fine monochrome grain texture for matte UI/UX glass */
-      --noise-tile: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.92' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      /* Coarse frosted-glass / ice-grain texture inspired by the posters */
+      --frosted-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)'/%3E%3C/svg%3E");
+      --refraction-stripes: repeating-linear-gradient(
+        90deg,
+        rgba(255, 255, 255, 0.045) 0px,
+        rgba(255, 255, 255, 0.045) 2px,
+        rgba(30, 64, 175, 0.08) 2px,
+        rgba(30, 64, 175, 0.08) 28px,
+        rgba(251, 191, 36, 0.025) 28px,
+        rgba(251, 191, 36, 0.025) 31px,
+        transparent 31px,
+        transparent 96px
+      );
     }
 
     html { scroll-behavior: smooth; }
@@ -69,71 +80,83 @@
     body {
       position: relative;
       background:
-        radial-gradient(circle at 14% 18%, rgba(88, 28, 135, 0.34), transparent 46%),
-        radial-gradient(circle at 86% 24%, rgba(15, 118, 110, 0.28), transparent 48%),
-        radial-gradient(circle at 52% 86%, rgba(131, 24, 67, 0.3), transparent 54%),
-        linear-gradient(135deg, #090b10 0%, #10131d 52%, #0b1219 100%);
+        radial-gradient(circle at 18% 16%, rgba(59, 130, 246, 0.42), transparent 46%),
+        radial-gradient(circle at 82% 26%, rgba(29, 78, 216, 0.48), transparent 52%),
+        radial-gradient(circle at 52% 84%, rgba(245, 158, 11, 0.14), transparent 48%),
+        linear-gradient(155deg, #061026 0%, #0d2558 52%, #071533 100%);
       background-attachment: fixed;
-      color: #f4f4f6;
+      color: #eff6ff;
     }
 
-    /* Faster drifting dark Euphoria aura */
+    /* Moving cobalt & light-bleed blur wash */
     body::before {
       content: "";
       position: fixed;
       inset: -25%;
-      z-index: -2;
+      z-index: -3;
       pointer-events: none;
-      background: var(--euphoria-dark-grad);
+      background: var(--frosted-cobalt-grad);
       background-size: 320% 320%;
-      opacity: 0.65;
-      filter: blur(64px) saturate(1.15);
-      animation: euphoriaDarkDrift 9.5s ease-in-out infinite alternate;
+      opacity: 0.85;
+      filter: blur(56px) contrast(1.12);
+      animation: cobaltBlurDrift 8.5s ease-in-out infinite alternate;
     }
 
-    /* Global subtle film/sensor noise over the background */
+    /* Vertical editorial refraction strips across the page */
     body::after {
       content: "";
       position: fixed;
       inset: 0;
-      z-index: -1;
+      z-index: -2;
       pointer-events: none;
-      background-image: var(--noise-tile);
-      background-size: 160px 160px;
-      opacity: 0.055;
+      background-image: var(--refraction-stripes), var(--frosted-noise);
+      background-size: 100% 100%, 190px 190px;
+      opacity: 0.45;
+      mix-blend-mode: screen;
+    }
+
+    /* Top frosted grain overlay for tactile poster texture */
+    .frosted-grain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 30;
+      pointer-events: none;
+      background-image: var(--frosted-noise);
+      background-size: 150px 150px;
+      opacity: 0.12;
       mix-blend-mode: overlay;
     }
 
-    @keyframes euphoriaDarkDrift {
+    @keyframes cobaltBlurDrift {
       0% {
         background-position: 0% 45%;
-        transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+        transform: translate3d(-2%, -1.5%, 0) scale(1);
       }
       50% {
-        background-position: 72% 28%;
-        transform: translate3d(2.5%, 2%, 0) scale(1.05);
+        background-position: 70% 30%;
+        transform: translate3d(2.5%, 1.5%, 0) scale(1.05);
       }
       100% {
-        background-position: 100% 72%;
-        transform: translate3d(-1.5%, 1.5%, 0) scale(1.02);
+        background-position: 100% 70%;
+        transform: translate3d(-1.5%, 2%, 0) scale(1.02);
       }
     }
 
-    /* Mature dark UI/UX glass panel with moving rim & noise */
+    /* Frosted blue-blur glass panel */
     .glass-panel {
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(140deg, rgba(20, 23, 34, 0.84), rgba(13, 15, 24, 0.74)) padding-box,
-        var(--euphoria-dark-rim) border-box;
+        linear-gradient(135deg, rgba(16, 42, 98, 0.78), rgba(7, 18, 44, 0.72)) padding-box,
+        var(--chromatic-rim) border-box;
       background-size: 100% 100%, 300% 300%;
-      backdrop-filter: blur(18px) saturate(135%);
-      -webkit-backdrop-filter: blur(18px) saturate(135%);
-      border: 1px solid transparent;
+      backdrop-filter: blur(20px) contrast(1.12) saturate(135%);
+      -webkit-backdrop-filter: blur(20px) contrast(1.12) saturate(135%);
+      border: 1.5px solid transparent;
       box-shadow:
-        0 18px 44px rgba(0, 0, 0, 0.45),
-        inset 0 1px 0 rgba(255, 255, 255, 0.08);
-      animation: euphoriaBorderFlow 5.5s linear infinite;
+        0 20px 50px rgba(3, 10, 28, 0.65),
+        inset 0 1px 0 rgba(219, 234, 254, 0.25);
+      animation: chromaticFlow 5s linear infinite;
     }
 
     .glass-panel::before {
@@ -142,10 +165,10 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background-image: var(--noise-tile);
-      background-size: 140px 140px;
-      opacity: 0.07;
-      mix-blend-mode: soft-light;
+      background-image: var(--frosted-noise), var(--refraction-stripes);
+      background-size: 135px 135px, 100% 100%;
+      opacity: 0.24;
+      mix-blend-mode: overlay;
       z-index: 0;
     }
 
@@ -155,27 +178,32 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background: var(--euphoria-dark-grad);
-      background-size: 280% 280%;
-      opacity: 0.34;
-      mix-blend-mode: color-dodge;
-      animation: euphoriaSheenShift 6.5s ease-in-out infinite alternate;
+      background: linear-gradient(
+        115deg,
+        transparent 15%,
+        rgba(147, 197, 253, 0.16) 38%,
+        rgba(251, 191, 36, 0.12) 52%,
+        rgba(196, 181, 253, 0.15) 68%,
+        transparent 88%
+      );
+      background-size: 260% 260%;
+      animation: blurSweep 5.5s ease-in-out infinite alternate;
       z-index: 0;
     }
 
-    /* Dark glass cards with subtle grain & moving gradient edge */
+    /* Frosted glass cards */
     .glass-card {
       position: relative;
       overflow: hidden;
       background:
-        linear-gradient(150deg, rgba(24, 27, 40, 0.78), rgba(14, 17, 27, 0.68)) padding-box,
-        linear-gradient(120deg, rgba(167, 139, 250, 0.38), rgba(244, 114, 182, 0.28), rgba(45, 212, 191, 0.36)) border-box;
+        linear-gradient(155deg, rgba(20, 52, 118, 0.72), rgba(7, 19, 46, 0.74)) padding-box,
+        linear-gradient(120deg, rgba(191, 219, 254, 0.55), rgba(251, 191, 36, 0.28), rgba(147, 197, 253, 0.55)) border-box;
       background-size: 100% 100%, 260% 260%;
-      backdrop-filter: blur(14px) saturate(125%);
-      -webkit-backdrop-filter: blur(14px) saturate(125%);
+      backdrop-filter: blur(16px) contrast(1.1);
+      -webkit-backdrop-filter: blur(16px) contrast(1.1);
       border: 1px solid transparent;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
-      animation: euphoriaBorderFlow 7s linear infinite;
+      box-shadow: inset 0 1px 0 rgba(219, 234, 254, 0.18);
+      animation: chromaticFlow 6.5s linear infinite;
     }
 
     .glass-card::after {
@@ -184,49 +212,46 @@
       inset: 0;
       border-radius: inherit;
       pointer-events: none;
-      background-image: var(--noise-tile);
-      background-size: 140px 140px;
-      opacity: 0.065;
+      background-image: var(--frosted-noise);
+      background-size: 130px 130px;
+      opacity: 0.2;
       mix-blend-mode: overlay;
       z-index: 0;
     }
 
-    @keyframes euphoriaBorderFlow {
+    @keyframes chromaticFlow {
       0% { background-position: 0% 0%, 0% 50%; }
       50% { background-position: 0% 0%, 100% 50%; }
       100% { background-position: 0% 0%, 0% 50%; }
     }
 
-    @keyframes euphoriaSheenShift {
-      0% { background-position: 0% 15%; }
-      100% { background-position: 100% 85%; }
+    @keyframes blurSweep {
+      0% { background-position: 0% 30%; }
+      100% { background-position: 100% 70%; }
     }
 
+    /* Editorial blur-bleed display text */
     .gradient-text {
       background: linear-gradient(
-        115deg,
-        #f8fafc 0%,
-        #c4b5fd 28%,
-        #f9a8d4 54%,
-        #5eead4 80%,
-        #f8fafc 100%
+        112deg,
+        #eff6ff 0%,
+        #93c5fd 32%,
+        #fde68a 52%,
+        #c4b5fd 76%,
+        #ffffff 100%
       );
       background-size: 240% 240%;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      animation: euphoriaTextFlow 4.8s ease-in-out infinite alternate;
+      text-shadow: 0 0 28px rgba(96, 165, 250, 0.28);
+      animation: blurSweep 4.4s ease-in-out infinite alternate;
     }
 
-    @keyframes euphoriaTextFlow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 100% 50%; }
-    }
-
-    .euphoria-bar {
-      background: var(--euphoria-dark-rim);
+    .frosted-bar {
+      background: var(--chromatic-rim);
       background-size: 240% 240%;
-      animation: euphoriaTextFlow 3.8s ease-in-out infinite alternate;
+      animation: blurSweep 3.6s ease-in-out infinite alternate;
     }
 
     .nav-link::after {
@@ -236,62 +261,65 @@
       height: 2px;
       bottom: -5px;
       left: 0;
-      background: var(--euphoria-dark-rim);
+      background: var(--chromatic-rim);
       background-size: 200% 200%;
       transition: width 0.25s ease;
     }
     .nav-link:hover::after { width: 100%; }
 
-    /* Hero CTA buttons: fast dark-euphoria gradient sweep + noise on hover */
-    .euphoria-btn {
+    /* Hero buttons: frosted cobalt + chromatic motion-blur sweep on hover */
+    .frosted-btn {
       position: relative;
       overflow: hidden;
-      color: #f4f4f6;
-      background: rgba(18, 21, 32, 0.72);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      transition: color 0.28s ease, border-color 0.28s ease, transform 0.25s ease, box-shadow 0.28s ease;
+      color: #eff6ff;
+      background: rgba(12, 34, 84, 0.65);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(191, 219, 254, 0.52);
+      transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
       isolation: isolate;
     }
 
-    .euphoria-btn::before {
+    .frosted-btn::before {
       content: "";
       position: absolute;
       inset: -2px;
       z-index: -1;
       background:
-        var(--noise-tile) repeat,
-        linear-gradient(115deg, #4c1d95 0%, #831843 34%, #1e3a8a 66%, #0f766e 100%);
-      background-size: 130px 130px, 260% 260%;
+        var(--frosted-noise) repeat,
+        linear-gradient(110deg, #1d4ed8 0%, #60a5fa 38%, #f59e0b 62%, #818cf8 100%);
+      background-size: 120px 120px, 260% 260%;
       background-blend-mode: overlay;
       opacity: 0;
-      transform: translateX(-100%) skewX(-18deg);
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      transform: translateX(-105%) skewX(-20deg);
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
     }
 
-    .euphoria-btn:hover,
-    .euphoria-btn:focus-visible {
-      color: #ffffff;
-      border-color: rgba(196, 181, 253, 0.65);
+    .frosted-btn:hover,
+    .frosted-btn:focus-visible {
+      color: #050b18;
+      border-color: #dbeafe;
       transform: translateY(-2px);
-      box-shadow: 0 12px 28px rgba(76, 29, 149, 0.45), 0 0 18px rgba(20, 184, 166, 0.22);
-      animation: euphoriaBtnSweep 1.9s ease-in-out infinite alternate;
+      box-shadow:
+        0 12px 28px rgba(37, 99, 235, 0.45),
+        -4px 0 14px rgba(96, 165, 250, 0.35),
+        4px 0 14px rgba(251, 191, 36, 0.28);
+      animation: btnBlurGlide 1.6s ease-in-out infinite alternate;
     }
 
-    .euphoria-btn:hover::before,
-    .euphoria-btn:focus-visible::before {
+    .frosted-btn:hover::before,
+    .frosted-btn:focus-visible::before {
       opacity: 0.96;
       transform: translateX(0%) skewX(0deg);
     }
 
-    @keyframes euphoriaBtnSweep {
+    @keyframes btnBlurGlide {
       0% { background-position: 0% 0%, 0% 50%; }
-      100% { background-position: 130px 130px, 100% 50%; }
+      100% { background-position: 120px 120px, 100% 50%; }
     }
 
-    /* Project cards: dark Euphoria wash + lift */
+    /* Project cards: motion-blur & frosted cobalt sheen on hover */
     .project-card {
-      transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      transition: all 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     }
 
     .project-card::before {
@@ -300,49 +328,58 @@
       inset: 0;
       z-index: 0;
       background:
-        var(--noise-tile) repeat,
-        var(--euphoria-dark-grad);
-      background-size: 140px 140px, 280% 280%;
+        var(--frosted-noise) repeat,
+        var(--refraction-stripes),
+        linear-gradient(125deg, rgba(59, 130, 246, 0.42), rgba(251, 191, 36, 0.16), rgba(129, 140, 248, 0.38));
+      background-size: 130px 130px, 100% 100%, 260% 260%;
       background-blend-mode: overlay;
       opacity: 0;
-      transition: opacity 0.35s ease;
-      animation: euphoriaSheenShift 4.2s ease-in-out infinite alternate;
+      transition: opacity 0.32s ease;
+      animation: blurSweep 3.8s ease-in-out infinite alternate;
     }
 
     .project-card:hover {
       transform: translateY(-10px) scale(1.02);
-      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.55), 0 0 24px rgba(139, 92, 246, 0.22);
+      box-shadow:
+        0 24px 48px rgba(3, 10, 28, 0.72),
+        0 0 26px rgba(96, 165, 250, 0.28);
     }
 
     .project-card:hover::before {
-      opacity: 0.78;
+      opacity: 0.92;
     }
 
-    /* Mature dark section washes */
-    .section-euphoria-soft {
+    .section-cobalt-a {
       background:
-        radial-gradient(circle at 16% 28%, rgba(88, 28, 135, 0.24), transparent 52%),
-        radial-gradient(circle at 85% 76%, rgba(15, 118, 110, 0.2), transparent 55%),
-        rgba(10, 12, 19, 0.72);
+        radial-gradient(circle at 18% 28%, rgba(59, 130, 246, 0.24), transparent 52%),
+        radial-gradient(circle at 84% 76%, rgba(14, 165, 233, 0.16), transparent 55%),
+        rgba(7, 19, 46, 0.68);
       backdrop-filter: blur(12px);
     }
 
-    .section-euphoria-alt {
+    .section-cobalt-b {
       background:
-        radial-gradient(circle at 82% 20%, rgba(131, 24, 67, 0.24), transparent 50%),
-        radial-gradient(circle at 20% 80%, rgba(30, 58, 138, 0.24), transparent 52%),
-        rgba(13, 16, 25, 0.76);
+        radial-gradient(circle at 80% 20%, rgba(129, 140, 248, 0.2), transparent 52%),
+        radial-gradient(circle at 22% 82%, rgba(251, 191, 36, 0.1), transparent 54%),
+        rgba(10, 26, 62, 0.72);
       backdrop-filter: blur(12px);
     }
 
-    /* Invert monochrome hero text/stars slightly for dark UI contrast */
+    .portrait-frosted {
+      filter: contrast(1.16) saturate(0.75) hue-rotate(8deg) brightness(0.96);
+    }
+
     #top .hero-wordmark h1 {
-      color: #f8fafc;
-      text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+      color: #eff6ff;
+      letter-spacing: -0.03em;
+      text-shadow:
+        -3px 0 18px rgba(59, 130, 246, 0.45),
+        3px 0 18px rgba(251, 191, 36, 0.22),
+        0 14px 36px rgba(3, 10, 28, 0.75);
     }
 
     #top .text-editorial-gray {
-      color: rgba(226, 232, 240, 0.78);
+      color: rgba(219, 234, 254, 0.84);
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -351,9 +388,9 @@
       .glass-panel::after,
       .glass-card,
       .gradient-text,
-      .euphoria-bar,
-      .euphoria-btn,
-      .euphoria-btn::before,
+      .frosted-bar,
+      .frosted-btn,
+      .frosted-btn::before,
       .project-card::before {
         animation: none !important;
       }
@@ -361,15 +398,17 @@
   </style>
 </head>
 <body class="min-h-screen font-lexend overflow-x-hidden">
+  <div class="frosted-grain-overlay" aria-hidden="true"></div>
+
   <!-- Navigation -->
   <header class="site-header fixed top-0 left-0 right-0 z-50">
     <nav class="glass-panel py-4 px-6">
       <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-0 relative z-10">
         <div class="flex items-center space-x-2 shrink-0">
-          <div class="w-3 h-3 rounded-full euphoria-bar animate-pulse-subtle"></div>
+          <div class="w-3 h-3 rounded-full frosted-bar animate-pulse-subtle"></div>
           <span class="font-lexend text-xl font-bold text-white tracking-tight whitespace-nowrap">KARL DULCE</span>
         </div>
-        <div class="flex flex-wrap justify-center gap-6 md:gap-8 text-slate-200">
+        <div class="flex flex-wrap justify-center gap-6 md:gap-8 text-blue-100">
           <a href="#top" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">HOME</a>
           <a href="#about" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">ABOUT</a>
           <a href="#projects" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">PROJECTS</a>
@@ -394,7 +433,7 @@
       </defs>
     </svg>
 
-    <!-- Monochrome Side Jelly Gradient Warps -->
+    <!-- Side Jelly Gradient Warps -->
     <div class="jelly-edge jelly-left" aria-hidden="true"></div>
     <div class="jelly-edge jelly-right" aria-hidden="true"></div>
 
@@ -417,10 +456,10 @@
         English &amp; Linguistics &bull; Visual Design
       </p>
       <div class="flex gap-4">
-        <a href="#projects" class="euphoria-btn text-xs uppercase tracking-widest px-5 py-2">
+        <a href="#projects" class="frosted-btn text-xs uppercase tracking-widest px-5 py-2">
           Explore Works
         </a>
-        <a href="#contact" class="euphoria-btn text-xs uppercase tracking-widest px-5 py-2">
+        <a href="#contact" class="frosted-btn text-xs uppercase tracking-widest px-5 py-2">
           Connect With Me
         </a>
       </div>
@@ -428,40 +467,40 @@
   </section>
 
   <!-- About Section -->
-  <section id="about" class="py-20 px-6 section-euphoria-soft">
+  <section id="about" class="py-20 px-6 section-cobalt-a">
     <div class="container mx-auto">
       <div class="text-center mb-16">
         <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">ABOUT ME</h2>
-        <div class="w-24 h-1 euphoria-bar mx-auto rounded-full"></div>
+        <div class="w-24 h-1 frosted-bar mx-auto rounded-full"></div>
       </div>
       <div class="glass-panel rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
         <div class="flex flex-col lg:flex-row items-center gap-12 relative z-10">
           <div class="lg:w-2/5 w-full">
             <div class="relative">
-              <div class="absolute -inset-4 euphoria-bar rounded-2xl blur-xl opacity-35"></div>
-              <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="relative w-full h-auto rounded-2xl object-cover shadow-2xl">
+              <div class="absolute -inset-4 frosted-bar rounded-2xl blur-xl opacity-40"></div>
+              <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="portrait-frosted relative w-full h-auto rounded-2xl object-cover shadow-2xl">
             </div>
           </div>
           <div class="lg:w-3/5 w-full">
             <div class="space-y-6">
-              <p class="text-slate-300 leading-relaxed">
+              <p class="text-blue-100/90 leading-relaxed">
                 Art has always been a personal interest of mine. I work across traditional mediums, including charcoal sketching and oil painting, as well as digital art. With an appreciation for both traditional and digital approaches, I enjoy bringing ideas to life through visual expression.
               </p>
-              <p class="text-slate-300 leading-relaxed">
+              <p class="text-blue-100/90 leading-relaxed">
                 I am currently a senior pursuing a <span class="text-white font-medium">Bachelor of Arts in English Language Studies</span>, where I have gained valuable knowledge and skills in writing, the arts, and particularly education. I also completed an on-campus teaching internship, during which I had the opportunity to teach and facilitate <span class="text-white font-medium">introductory French language classes.</span>
               </p>
-              <p class="text-slate-300 leading-relaxed">
+              <p class="text-blue-100/90 leading-relaxed">
                 Looking ahead, I am eager to grow within the field of education and contribute to the classrooms and communities I serve. I remain committed to lifelong learning and look forward to developing my skills and experience as an educator.
               </p>
               <div class="glass-card rounded-xl p-6 mt-8">
                 <div class="flex items-start relative z-10">
-                  <div class="text-violet-300 text-2xl mr-4">
+                  <div class="text-blue-300 text-2xl mr-4">
                     <i class="fas fa-file-alt"></i>
                   </div>
                   <div>
                     <h4 class="text-xl font-bold text-white mb-2">Complete Profile</h4>
-                    <p class="text-slate-300 mb-4">To see my full experiences and achievements, check out my Curriculum Vitae.</p>
-                    <a href="cv.html" class="inline-flex items-center text-teal-300 font-medium hover:text-pink-300 transition-colors">
+                    <p class="text-blue-100/85 mb-4">To see my full experiences and achievements, check out my Curriculum Vitae.</p>
+                    <a href="cv.html" class="inline-flex items-center text-amber-200 font-medium hover:text-white transition-colors">
                       View Full CV
                     </a>
                   </div>
@@ -475,20 +514,20 @@
   </section>
 
   <!-- Projects Section -->
-  <section id="projects" class="py-20 px-6 section-euphoria-alt">
+  <section id="projects" class="py-20 px-6 section-cobalt-b">
     <div class="container mx-auto">
       <div class="text-center mb-16">
         <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">MY PROJECTS</h2>
-        <p class="text-slate-400 max-w-2xl mx-auto">Explore my creative works across different disciplines</p>
-        <div class="w-24 h-1 euphoria-bar mx-auto rounded-full mt-6"></div>
+        <p class="text-blue-200/80 max-w-2xl mx-auto">Explore my creative works across different disciplines</p>
+        <div class="w-24 h-1 frosted-bar mx-auto rounded-full mt-6"></div>
       </div>
       <div class="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
         <a href="artworks.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-sm">
           <div class="relative z-10">
-            <div class="text-4xl text-pink-300 mb-6"><i class="fas fa-palette"></i></div>
+            <div class="text-4xl text-blue-200 mb-6"><i class="fas fa-palette"></i></div>
             <h3 class="text-2xl font-bold text-white mb-4">ARTWORK</h3>
-            <p class="text-slate-300 mb-6">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
-            <div class="flex items-center text-teal-300 font-medium">
+            <p class="text-blue-100/85 mb-6">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
+            <div class="flex items-center text-amber-200 font-medium">
               <span>View Gallery</span>
               <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
             </div>
@@ -496,10 +535,10 @@
         </a>
         <a href="design.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-sm">
           <div class="relative z-10">
-            <div class="text-4xl text-violet-300 mb-6"><i class="fas fa-object-group"></i></div>
+            <div class="text-4xl text-indigo-200 mb-6"><i class="fas fa-object-group"></i></div>
             <h3 class="text-2xl font-bold text-white mb-4">DESIGNS</h3>
-            <p class="text-slate-300 mb-6">Publication materials and creative presentations demonstrating design thinking.</p>
-            <div class="flex items-center text-teal-300 font-medium">
+            <p class="text-blue-100/85 mb-6">Publication materials and creative presentations demonstrating design thinking.</p>
+            <div class="flex items-center text-amber-200 font-medium">
               <span>See Projects</span>
               <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
             </div>
@@ -510,26 +549,26 @@
   </section>
 
   <!-- Contact Section -->
-  <section id="contact" class="py-20 px-6 section-euphoria-soft">
+  <section id="contact" class="py-20 px-6 section-cobalt-a">
     <div class="container mx-auto max-w-4xl">
       <div class="text-center mb-16">
         <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">GET IN TOUCH</h2>
-        <p class="text-slate-400">Let's connect and discuss creative opportunities</p>
-        <div class="w-24 h-1 euphoria-bar mx-auto rounded-full mt-6"></div>
+        <p class="text-blue-200/80">Let's connect and discuss creative opportunities</p>
+        <div class="w-24 h-1 frosted-bar mx-auto rounded-full mt-6"></div>
       </div>
       <div class="glass-panel rounded-2xl p-8 md:p-12">
         <div class="flex flex-col items-center text-center max-w-xl mx-auto space-y-8 relative z-10">
           <h3 class="text-2xl font-bold text-white">CONTACT DETAILS</h3>
           <div class="flex flex-col sm:flex-row justify-center items-center gap-10 w-full">
             <div class="flex flex-col items-center">
-              <div class="text-violet-300 text-2xl mb-2"><i class="fas fa-envelope"></i></div>
+              <div class="text-blue-300 text-2xl mb-2"><i class="fas fa-envelope"></i></div>
               <h4 class="font-bold text-white mb-1">EMAIL</h4>
-              <a href="mailto:karllexterdulce@gmail.com" class="text-slate-300 hover:text-teal-300 transition-colors">karllexterdulce@gmail.com</a>
+              <a href="mailto:karllexterdulce@gmail.com" class="text-blue-100/90 hover:text-amber-200 transition-colors">karllexterdulce@gmail.com</a>
             </div>
             <div class="flex flex-col items-center">
-              <div class="text-teal-300 text-2xl mb-2"><i class="fab fa-linkedin"></i></div>
+              <div class="text-amber-200 text-2xl mb-2"><i class="fab fa-linkedin"></i></div>
               <h4 class="font-bold text-white mb-1">LINKEDIN</h4>
-              <a href="https://www.linkedin.com/in/karl-dulce-276a59287/" target="_blank" rel="noopener" class="text-slate-300 hover:text-pink-300 transition-colors">linkedin.com/in/karl-dulce</a>
+              <a href="https://www.linkedin.com/in/karl-dulce-276a59287/" target="_blank" rel="noopener" class="text-blue-100/90 hover:text-blue-300 transition-colors">linkedin.com/in/karl-dulce</a>
             </div>
           </div>
         </div>
@@ -538,12 +577,12 @@
   </section>
 
   <!-- Footer -->
-  <footer class="py-12 px-6 border-t border-white/10 section-euphoria-alt text-center">
-    <p id="copyright" class="text-slate-400 text-sm">&copy; <span id="year">2026</span> Karl Dulce. All rights reserved.</p>
+  <footer class="py-12 px-6 border-t border-blue-200/20 section-cobalt-b text-center">
+    <p id="copyright" class="text-blue-200/75 text-sm">&copy; <span id="year">2026</span> Karl Dulce. All rights reserved.</p>
   </footer>
 
   <!-- Back to Top -->
-  <a href="#top" class="euphoria-btn fixed bottom-8 right-8 w-12 h-12 rounded-full flex items-center justify-center z-40">
+  <a href="#top" class="frosted-btn fixed bottom-8 right-8 w-12 h-12 rounded-full flex items-center justify-center z-40">
     <i class="fas fa-chevron-up"></i>
   </a>
 
@@ -564,11 +603,11 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Generate 200 shimmering monochrome 4-point stars with heavy outer-edge density
+      // Generate 200 shimmering frosted stars with heavy outer-edge density
       const starOrbit = document.getElementById('starfield-orbit');
       if (starOrbit) {
         starOrbit.innerHTML = '';
-        const shades = ['#e2e8f0', '#cbd5e1', '#94a3b8', '#f8fafc', '#64748b'];
+        const shades = ['#eff6ff', '#bfdbfe', '#93c5fd', '#fde68a', '#c4b5fd'];
 
         const createStar = (top, left, sizeMin, sizeMax, index) => {
           const star = document.createElement('span');
