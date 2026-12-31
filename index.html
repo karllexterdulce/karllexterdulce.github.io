@@ -485,7 +485,7 @@
           <a href="#top" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">HOME</a>
           <a href="#about" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">ABOUT</a>
           <a href="#projects" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">PROJECTS</a>
-          <a href="cv.html" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">CV</a>
+          <a href="cv.html" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300" data-replace-nav>CV</a>
           <a href="#contact" class="nav-link relative font-lexend text-sm font-medium hover:text-white transition-colors duration-300">CONTACT</a>
         </div>
       </div>
@@ -569,7 +569,7 @@
                   <div>
                     <h4 class="text-xl font-bold text-white mb-2">Complete Profile</h4>
                     <p class="text-blue-100/85 mb-4">To see my full experiences and achievements, check out my Curriculum Vitae.</p>
-                    <a href="cv.html" class="inline-flex items-center text-amber-200 font-medium hover:text-white transition-colors">
+                    <a href="cv.html" class="inline-flex items-center text-amber-200 font-medium hover:text-white transition-colors" data-replace-nav>
                       View Full CV
                     </a>
                   </div>
@@ -593,7 +593,7 @@
 
       <div class="flex flex-wrap justify-center gap-12 max-w-5xl mx-auto">
         <!-- Artwork Stacked Fade Deck -->
-        <a href="artworks.html" class="project-deck-card group" data-deck="artwork" aria-label="Artwork: Digital and traditional drawings showcasing artistic vision and technical skill. View Gallery">
+        <a href="artworks.html" class="project-deck-card group" data-deck="artwork" data-replace-nav aria-label="Artwork: Digital and traditional drawings showcasing artistic vision and technical skill. View Gallery">
           <div class="deck-stack">
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
@@ -614,7 +614,7 @@
         </a>
 
         <!-- Designs Stacked Fade Deck -->
-        <a href="design.html" class="project-deck-card group" data-deck="design" aria-label="Designs: Publication materials and creative presentations demonstrating design thinking. See Projects">
+        <a href="design.html" class="project-deck-card group" data-deck="design" data-replace-nav aria-label="Designs: Publication materials and creative presentations demonstrating design thinking. See Projects">
           <div class="deck-stack">
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
@@ -676,6 +676,7 @@
   </a>
 
   <script>
+    // Smooth-scroll anchors without adding extra #hash history entries
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         const targetId = this.getAttribute('href');
@@ -684,7 +685,20 @@
         if (targetElement) {
           e.preventDefault();
           window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
         }
+      });
+    });
+
+    // Replace history when jumping to subpages so Back doesn't ping-pong back into them
+    document.querySelectorAll('a[data-replace-nav]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        window.location.replace(href);
       });
     });
 
