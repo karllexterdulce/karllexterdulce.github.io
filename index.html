@@ -84,7 +84,9 @@ student, artist, and creative professional with expertise in writing, design, an
 <body class="portfolio-home min-h-screen text-editorial-black font-lexend overflow-x-hidden">
  <div id="loader-screen" class="loader-screen" role="status" aria-live="polite">
  <div class="loader-content">
-  <div class="rotary-dial loader-dial" aria-hidden="true"></div>
+  <div id="loader-dial-slot" class="loader-dial-slot">
+    <div id="rotary-dial" class="rotary-dial" aria-hidden="true"></div>
+  </div>
   <div class="loader-progress" aria-hidden="true">
     <div id="loader-progress-bar" class="loader-progress-bar"></div>
   </div>
@@ -119,9 +121,7 @@ md:gap-0">
 px-4">
   <div class="hero-wordmark relative flex items-center justify-center gap-4">
     <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
-    <div id="rotary-wrap" class="rotary-wrap">
-      <div class="rotary-dial" aria-hidden="true"></div>
-    </div>
+    <div id="rotary-wrap" class="rotary-wrap"></div>
     <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">RL</h1>
   </div>
 
@@ -339,46 +339,104 @@ Dulce. All rights reserved.</p>
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Loader
+    // Loader: one dial node travels from the loader into the hero
+    const root = document.documentElement;
     const loader = document.getElementById('loader-screen');
     const pctEl = document.getElementById('loader-percentage');
     const barEl = document.getElementById('loader-progress-bar');
+    const dial = document.getElementById('rotary-dial');
+    const wrap = document.getElementById('rotary-wrap');
     let progress = 0;
     let windowLoaded = document.readyState === 'complete';
-    let revealed = false;
+    let handoffStarted = false;
+    let done = false;
+    let flight = null;
+    let timer = 0;
+    let slowTimer = 0;
+    let flightTimer = 0;
 
-    window.addEventListener('load', () => { windowLoaded = true; });
-    setTimeout(() => { windowLoaded = true; }, 8000); // never hang on a slow asset
-    document.documentElement.style.overflow = 'hidden';
+    const onLoad = () => { windowLoaded = true; };
 
-    function reveal() {
-      if (revealed) return; // runs once only
-      revealed = true;
-      if (loader) loader.remove();
-      document.documentElement.style.overflow = '';
-      document.body.classList.add('is-loaded'); // starts the hero animation
+    function finish() {
+      if (done) return;
+      done = true;
+      clearInterval(timer);
+      clearTimeout(slowTimer);
+      clearTimeout(flightTimer);
+      window.removeEventListener('load', onLoad);
+      window.removeEventListener('resize', onResize);
+      reduced.removeEventListener('change', onMotionChange);
+      wrap.appendChild(dial);        // same node, now in its final home
+      dial.classList.remove('is-flying');
+      dial.removeAttribute('style');
+      if (flight) flight.cancel();
+      loader.remove();
+      root.style.overflow = '';
+      document.body.style.overflow = '';
+      document.body.classList.add('is-loaded'); // KA / RL start now
     }
 
-    const timer = setInterval(() => {
-      if (progress < 90) {
-        progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
-      } else if (windowLoaded) {
-        progress = Math.min(100, progress + 10);
-      }
-      if (pctEl) pctEl.textContent = progress + '%';
-      if (barEl) barEl.style.width = progress + '%';
-      if (progress < 100) return;
+    const onResize = () => { if (flight) finish(); }; // target moved: snap
+    const onMotionChange = () => { if (reduced.matches) finish(); };
 
-      clearInterval(timer);
-      setTimeout(() => {
-        if (!loader) return reveal();
-        loader.addEventListener('transitionend', e => {
-          if (e.target === loader && e.propertyName === 'opacity') reveal();
-        });
-        loader.classList.add('is-hidden');
-        setTimeout(reveal, 800); // fallback if transitionend never fires
-      }, 180);
-    }, 60);
+    function handoff() {
+      if (handoffStarted || done) return;
+      handoffStarted = true;
+      if (reduced.matches) return finish();
+
+      const from = dial.getBoundingClientRect();
+      const to = wrap.getBoundingClientRect();
+      const offscreen = to.bottom < 0 || to.top > window.innerHeight;
+      if (!dial.animate || !to.width || offscreen) return finish();
+
+      // Read the spin angle before moving the node (moving stops the CSS spin)
+      const t = getComputedStyle(dial).transform;
+      const m = t.match(/matrix\(([^,]+),\s*([^,]+)/);
+      const angle = m ? (Math.atan2(+m[2], +m[1]) * 180 / Math.PI + 360) % 360 : 0;
+
+      dial.classList.add('is-flying');
+      Object.assign(dial.style, {
+        left: from.left + (from.width - wrap.offsetWidth) / 2 + 'px',
+        top: from.top + (from.height - wrap.offsetWidth) / 2 + 'px',
+        width: wrap.offsetWidth + 'px'
+      });
+      document.body.appendChild(dial);
+      const start = dial.getBoundingClientRect();
+      const dx = to.left + to.width / 2 - (start.left + start.width / 2);
+      const dy = to.top + to.height / 2 - (start.top + start.height / 2);
+
+      loader.classList.add('is-hidden');
+      flight = dial.animate([
+        { transform: `translate(0px, 0px) scale(1) rotate(${angle}deg)` },
+        { transform: `translate(${dx}px, ${dy}px) scale(${to.width / start.width}) rotate(${angle > 270 ? 720 : 360}deg)` }
+      ], { duration: 900, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', fill: 'forwards' });
+      flight.onfinish = finish;
+      flightTimer = setTimeout(finish, 1300); // fallback
+    }
+
+    if (reduced.matches) {
+      finish();
+    } else {
+      root.style.overflow = 'hidden';
+      window.addEventListener('load', onLoad);
+      window.addEventListener('resize', onResize);
+      reduced.addEventListener('change', onMotionChange);
+      slowTimer = setTimeout(onLoad, 8000);
+      timer = setInterval(() => {
+        if (progress < 90) {
+          progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
+        } else if (windowLoaded) {
+          progress = Math.min(100, progress + 10);
+        }
+        pctEl.textContent = progress + '%';
+        barEl.style.width = progress + '%';
+        if (progress < 100) return;
+        clearInterval(timer);
+        // wait for web fonts so the destination is measured in its final place
+        const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
+        Promise.race([fonts, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(handoff, 180));
+      }, 60);
+    }
   })();
 </script>
 </body>
