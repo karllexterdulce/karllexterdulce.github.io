@@ -300,13 +300,12 @@
       100% { background-position: 120px 120px, 100% 50%; }
     }
 
-    /* ===== Stacked 3D Flip-Deck Project Cards ===== */
+    /* ===== Stacked Fade-Deck Project Cards (No Flip) ===== */
     .project-deck-card {
       position: relative;
       display: block;
       text-decoration: none;
       color: #eff6ff;
-      perspective: 1200px;
       width: 100%;
       max-width: 360px;
       outline: none;
@@ -340,33 +339,20 @@
       transform: translate(23px, 19px) rotate(6.4deg);
     }
 
-    .deck-flipper {
+    .deck-frame {
       position: relative;
       z-index: 2;
       aspect-ratio: 4 / 5;
-      transform-style: preserve-3d;
-      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
-      border-radius: 20px;
-    }
-
-    .project-deck-card.is-flipped .deck-flipper {
-      transform: rotateY(180deg);
-    }
-
-    .deck-face {
-      position: absolute;
-      inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid rgba(191, 219, 254, 0.34);
+      background: #07132d;
       box-shadow: 0 18px 40px rgba(3, 10, 28, 0.62);
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
-    .project-deck-card:hover .deck-face,
-    .project-deck-card:focus-visible .deck-face {
+    .project-deck-card:hover .deck-frame,
+    .project-deck-card:focus-visible .deck-frame {
       border-color: rgba(253, 230, 138, 0.8);
       box-shadow:
         0 22px 48px rgba(3, 10, 28, 0.78),
@@ -374,36 +360,30 @@
     }
 
     .deck-img {
+      position: absolute;
+      inset: 0;
       width: 100%;
       height: 100%;
       object-fit: cover;
-      display: block;
-      transition: opacity 0.32s ease, transform 0.45s ease;
+      opacity: 0;
+      transform: scale(1);
+      transition: opacity 0.9s ease, transform 4.5s ease;
     }
 
-    .project-deck-card:hover .deck-img {
-      transform: scale(1.03);
+    .deck-img.is-active {
+      opacity: 1;
+    }
+
+    .project-deck-card:hover .deck-img.is-active {
+      transform: scale(1.04);
     }
 
     .deck-overlay {
       position: absolute;
       inset: auto 0 0;
-      padding: 36px 20px 20px;
-      background: linear-gradient(to top, rgba(5, 13, 32, 0.95), rgba(7, 19, 46, 0.68) 65%, transparent);
-    }
-
-    .deck-back {
-      transform: rotateY(180deg);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 26px;
-      background:
-        radial-gradient(circle at 22% 18%, rgba(59, 130, 246, 0.42), transparent 55%),
-        radial-gradient(circle at 82% 80%, rgba(251, 191, 36, 0.16), transparent 52%),
-        linear-gradient(155deg, #071636 0%, #0e2c6b 60%, #06132d 100%);
+      z-index: 3;
+      padding: 44px 22px 22px;
+      background: linear-gradient(to top, rgba(5, 13, 32, 0.96), rgba(7, 19, 46, 0.72) 65%, transparent);
     }
 
     .deck-kicker {
@@ -416,7 +396,7 @@
     }
 
     .deck-title {
-      font-size: 1.5rem;
+      font-size: 1.55rem;
       font-weight: 700;
       color: #ffffff;
       margin: 0 0 6px;
@@ -426,20 +406,7 @@
       margin: 0 0 12px;
       font-size: 13px;
       line-height: 1.48;
-      color: rgba(219, 234, 254, 0.9);
-    }
-
-    .deck-art-title {
-      margin: 4px 0 8px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #ffffff;
-    }
-
-    .deck-art-sub {
-      margin: 0 0 16px;
-      font-size: 12px;
-      color: rgba(191, 219, 254, 0.78);
+      color: rgba(219, 234, 254, 0.92);
     }
 
     .deck-cta {
@@ -448,7 +415,7 @@
       gap: 8px;
       font-size: 12px;
       font-weight: 600;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #fde68a;
     }
@@ -495,7 +462,6 @@
       .frosted-bar,
       .frosted-btn,
       .frosted-btn::before,
-      .deck-flipper,
       .deck-layer,
       .deck-img {
         animation: none !important;
@@ -626,51 +592,43 @@
       </div>
 
       <div class="flex flex-wrap justify-center gap-12 max-w-5xl mx-auto">
-        <!-- Artwork Stacked Flip Deck -->
+        <!-- Artwork Stacked Fade Deck -->
         <a href="artworks.html" class="project-deck-card group" data-deck="artwork" aria-label="Artwork: Digital and traditional drawings showcasing artistic vision and technical skill. View Gallery">
           <div class="deck-stack">
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
-            <div class="deck-flipper">
-              <div class="deck-face deck-front">
-                <img src="images/pearl.jpg" alt="Digital painting: Pearl" class="deck-img">
-                <div class="deck-overlay">
-                  <span class="deck-kicker"><i class="fas fa-palette mr-1.5"></i>Artwork</span>
-                  <h3 class="deck-title">ARTWORK</h3>
-                  <p class="deck-copy">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
-                  <span class="deck-cta">View Gallery <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
-                </div>
-              </div>
-              <div class="deck-face deck-back">
-                <span class="deck-kicker">Featured Piece</span>
-                <h3 class="deck-art-title">Digital painting: Pearl</h3>
-                <p class="deck-art-sub">Click anywhere on the stack to open the full gallery</p>
-                <span class="deck-cta">View Gallery <i class="fas fa-arrow-right"></i></span>
+            <div class="deck-frame">
+              <img src="images/pearl.jpg" alt="Digital painting: Pearl" class="deck-img is-active">
+              <img src="images/marymagdalene.jpg" alt="Traditional sketch in pencil" class="deck-img">
+              <img src="images/theboyismine.jpg" alt="Traditional watercolor piece" class="deck-img">
+              <img src="images/ariana1.jpg" alt="Ariana for Swarovski" class="deck-img">
+              <img src="images/thecreationofadam.jpg" alt="The Creation of Adam" class="deck-img">
+              <div class="deck-overlay">
+                <span class="deck-kicker"><i class="fas fa-palette mr-1.5"></i>Featured Preview</span>
+                <h3 class="deck-title">ARTWORK</h3>
+                <p class="deck-copy">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
+                <span class="deck-cta">VIEW GALLERY <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
               </div>
             </div>
           </div>
         </a>
 
-        <!-- Designs Stacked Flip Deck -->
+        <!-- Designs Stacked Fade Deck -->
         <a href="design.html" class="project-deck-card group" data-deck="design" aria-label="Designs: Publication materials and creative presentations demonstrating design thinking. See Projects">
           <div class="deck-stack">
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
-            <div class="deck-flipper">
-              <div class="deck-face deck-front">
-                <img src="images/project1-thumb.jpg" alt="Project 1: Publication &amp; Layout" class="deck-img">
-                <div class="deck-overlay">
-                  <span class="deck-kicker"><i class="fas fa-object-group mr-1.5"></i>Designs</span>
-                  <h3 class="deck-title">DESIGNS</h3>
-                  <p class="deck-copy">Publication materials and creative presentations demonstrating design thinking.</p>
-                  <span class="deck-cta">See Projects <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
-                </div>
-              </div>
-              <div class="deck-face deck-back">
-                <span class="deck-kicker">Featured Project</span>
-                <h3 class="deck-art-title">Project 1: Publication &amp; Layout</h3>
-                <p class="deck-art-sub">Click anywhere on the stack to browse all design decks</p>
-                <span class="deck-cta">See Projects <i class="fas fa-arrow-right"></i></span>
+            <div class="deck-frame">
+              <img src="images/project1-thumb.jpg" alt="Project 1: Publication &amp; Layout" class="deck-img is-active">
+              <img src="images/project2-thumb.jpg" alt="Project 2: Editorial Deck" class="deck-img">
+              <img src="images/project3-thumb.jpg" alt="Project 3: Campaign Posts" class="deck-img">
+              <img src="images/project4-thumb.jpg" alt="Project 4: Multi-Page Spread" class="deck-img">
+              <img src="images/project5-thumb.jpg" alt="Project 5: Creative Posters" class="deck-img">
+              <div class="deck-overlay">
+                <span class="deck-kicker"><i class="fas fa-object-group mr-1.5"></i>Featured Preview</span>
+                <h3 class="deck-title">DESIGNS</h3>
+                <p class="deck-copy">Publication materials and creative presentations demonstrating design thinking.</p>
+                <span class="deck-cta">SEE PROJECTS <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
               </div>
             </div>
           </div>
@@ -774,62 +732,28 @@
         }
       }
 
-      // Stacked 3D Flip-Deck Animation for Artwork & Designs
+      // Cross-Fade Slide Cycler for Artwork & Designs Decks
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        const deckSets = {
-          artwork: [
-            { src: 'images/pearl.jpg', alt: 'Digital painting: Pearl' },
-            { src: 'images/marymagdalene.jpg', alt: 'Traditional sketch in pencil' },
-            { src: 'images/theboyismine.jpg', alt: 'Traditional watercolor piece' },
-            { src: 'images/ariana1.jpg', alt: 'Ariana for Swarovski' },
-            { src: 'images/thecreationofadam.jpg', alt: 'The Creation of Adam' }
-          ],
-          design: [
-            { src: 'images/project1-thumb.jpg', alt: 'Project 1: Publication & Layout' },
-            { src: 'images/project2-thumb.jpg', alt: 'Project 2: Editorial Deck' },
-            { src: 'images/project3-thumb.jpg', alt: 'Project 3: Campaign Posts' },
-            { src: 'images/project4-thumb.jpg', alt: 'Project 4: Multi-Page Spread' },
-            { src: 'images/project5-thumb.jpg', alt: 'Project 5: Creative Posters' }
-          ]
-        };
-
         document.querySelectorAll('.project-deck-card').forEach((card, deckIndex) => {
-          const key = card.dataset.deck;
-          const slides = deckSets[key];
-          if (!slides || slides.length < 2) return;
+          const imgs = Array.from(card.querySelectorAll('.deck-img'));
+          if (imgs.length < 2) return;
 
-          const imgEl = card.querySelector('.deck-img');
-          const titleEl = card.querySelector('.deck-art-title');
           let idx = 0;
           let paused = false;
 
           card.addEventListener('pointerenter', () => { paused = true; });
           card.addEventListener('pointerleave', () => { paused = false; });
 
-          const runCycle = () => {
+          const stepFade = () => {
             if (paused) return;
-            card.classList.add('is-flipped');
-
-            setTimeout(() => {
-              idx = (idx + 1) % slides.length;
-              const next = slides[idx];
-              imgEl.style.opacity = '0';
-              imgEl.src = next.src;
-              imgEl.alt = next.alt;
-              titleEl.textContent = next.alt;
-              imgEl.onload = () => { imgEl.style.opacity = '1'; };
-            }, 390);
-
-            setTimeout(() => {
-              card.classList.remove('is-flipped');
-            }, 2400);
+            imgs[idx].classList.remove('is-active');
+            idx = (idx + 1) % imgs.length;
+            imgs[idx].classList.add('is-active');
           };
 
-          // Slight stagger so the two cards don't flip in lockstep
           setTimeout(() => {
-            runCycle();
-            setInterval(runCycle, 4800);
-          }, deckIndex * 1800);
+            setInterval(stepFade, 3600);
+          }, deckIndex * 1600);
         });
       }
     });
