@@ -131,7 +131,7 @@
 
     <div class="relative z-10 mt-12 flex flex-col items-center gap-6">
       <p class="text-[11px] tracking-widest uppercase text-center text-editorial-gray">
-        English Language Studies &bull; Creative Artist &bull; Digital Designer
+        English & Linguistics &bull; Visual Design
       </p>
       <div class="flex gap-4">
         <a href="#projects" class="text-xs uppercase tracking-widest border border-editorial-black px-5 py-2 hover:bg-editorial-black hover:text-white transition">
@@ -149,7 +149,7 @@
     <div class="container mx-auto">
       <div class="text-center mb-16">
         <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">ABOUT ME</h2>
-        <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full"></div>
+        <div class="w-24 h-1 bg-gradient-to-r from-accent-black to-accent-gray mx-auto rounded-full"></div>
       </div>
       <div class="glass-panel rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
         <div class="flex flex-col lg:flex-row items-center gap-12">
@@ -157,19 +157,6 @@
             <div class="relative">
               <div class="absolute -inset-4 bg-gradient-to-r from-accent-black to-accent-gray rounded-2xl blur-lg opacity-30"></div>
               <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="relative w-full h-auto rounded-2xl object-cover shadow-2xl">
-            </div>
-            <div class="mt-8 grid grid-cols-3 gap-4">
-              <div class="glass-card rounded-lg p-4 text-center">
-                <div class="text-2xl font-bold text-blue-900">4th</div>
-                <div class="text-sm text-gray-600">Year College</div>
-              </div>
-              <div class="glass-card rounded-lg p-4 text-center">
-                <div class="text-2xl font-bold text-blue-900">1.11</div>
-                <div class="text-sm text-gray-600">GWA</div>
-              </div>
-              <div class="glass-card rounded-lg p-4 text-center">
-                <div class="text-2xl font-bold text-blue-900">English</div>
-                <div class="text-sm text-gray-600">Major</div>
               </div>
             </div>
           </div>
@@ -317,13 +304,14 @@
       });
     });
 
-    document.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', () => {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Generate shimmering monochrome 4-point stars with extra outer-edge density
+      // Generate 200 shimmering monochrome 4-point stars with heavy outer-edge density
       const starOrbit = document.getElementById('starfield-orbit');
       if (starOrbit) {
+        starOrbit.innerHTML = '';
         const shades = ['#121212', '#2d2d2d', '#525252', '#737373', '#a3a3a3'];
 
         const createStar = (top, left, sizeMin, sizeMax, index) => {
@@ -345,38 +333,34 @@
           starOrbit.appendChild(star);
         };
 
-        // 1. General field stars across the rotating canvas
-        for (let i = 0; i < 52; i++) {
-          const top = Math.random() * 84 + 8;
-          const left = Math.random() * 84 + 8;
-          createStar(top, left, 9, 22, i);
+        // 1. 110 general field stars across the rotating canvas
+        for (let i = 0; i < 110; i++) {
+          const top = Math.random() * 86 + 7;
+          const left = Math.random() * 86 + 7;
+          createStar(top, left, 8, 20, i);
         }
 
-        // 2. Heavy outer-side clusters (far left, far right, top & bottom margins)
-        for (let i = 0; i < 36; i++) {
+        // 2. 90 outer-edge stars (far left, far right, top & bottom margins)
+        for (let i = 0; i < 90; i++) {
           const band = i % 4;
           let top;
           let left;
 
           if (band === 0) {
-            // Far left edge
-            left = Math.random() * 18 + 3;
-            top = Math.random() * 90 + 5;
+            left = Math.random() * 19 + 2;
+            top = Math.random() * 92 + 4;
           } else if (band === 1) {
-            // Far right edge
-            left = Math.random() * 18 + 79;
-            top = Math.random() * 90 + 5;
+            left = Math.random() * 19 + 79;
+            top = Math.random() * 92 + 4;
           } else if (band === 2) {
-            // Far top margin
-            top = Math.random() * 16 + 4;
-            left = Math.random() * 90 + 5;
+            top = Math.random() * 17 + 3;
+            left = Math.random() * 92 + 4;
           } else {
-            // Far bottom margin
-            top = Math.random() * 16 + 80;
-            left = Math.random() * 90 + 5;
+            top = Math.random() * 17 + 80;
+            left = Math.random() * 92 + 4;
           }
 
-          createStar(top, left, 11, 26, i + 52);
+          createStar(top, left, 10, 25, i + 110);
         }
       }
     });
