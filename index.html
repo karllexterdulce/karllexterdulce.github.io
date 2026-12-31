@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home-root">
 <head>
  <base target="_self">
  <meta charset="UTF-8">
@@ -77,23 +77,14 @@ student, artist, and creative professional with expertise in writing, design, an
   .project-card:hover { transform: translateY(-10px) scale(1.02); }
  </style>
 <noscript><style>
-  .loader-screen, .hero-wordmark .rotary-wrap { display: none !important; }
+  .loader-screen, .loader-ui { display: none !important; }
+  .hero-wordmark .rotary-wrap { width: 0 !important; margin: 0 !important; visibility: hidden; }
   .hero-wordmark .hero-ka, .hero-wordmark .hero-rl { opacity: 1 !important; }
 </style></noscript>
 </head>
-<body class="portfolio-home min-h-screen text-editorial-black font-lexend overflow-x-hidden">
- <div id="loader-screen" class="loader-screen" role="status" aria-live="polite">
- <div class="loader-content">
-  <div class="rotary-dial loader-dial" aria-hidden="true"></div>
-  <div class="loader-progress" aria-hidden="true">
-    <div id="loader-progress-bar" class="loader-progress-bar"></div>
-  </div>
-  <div class="loader-info">
-    <span>LOADING</span>
-    <span id="loader-percentage">0%</span>
-  </div>
- </div>
-</div>
+<body class="portfolio-home is-booting min-h-screen text-editorial-black font-lexend">
+ <div id="loader-screen" class="loader-screen" aria-hidden="true"></div>
+
  <!-- Navigation -->
  <header class="site-header fixed top-0 left-0 right-0 z-50">
   <nav class="glass-panel py-4 px-6">
@@ -115,17 +106,20 @@ md:gap-0">
  </header>
 
  <!-- HERO -->
- <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative
-px-4">
-  <div class="hero-wordmark relative flex items-center justify-center gap-4">
+ <section id="top" class="hero-section relative px-4">
+  <div class="hero-wordmark">
     <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
     <div id="rotary-wrap" class="rotary-wrap">
-      <div class="rotary-dial" aria-hidden="true"></div>
+      <div id="rotary-dial" class="rotary-dial" aria-hidden="true"></div>
+      <div class="loader-ui" role="status">
+        <div class="loader-progress" aria-hidden="true"><div id="loader-progress-bar" class="loader-progress-bar"></div></div>
+        <div class="loader-info"><span>LOADING</span><span id="loader-percentage">0%</span></div>
+      </div>
     </div>
     <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">RL</h1>
   </div>
 
-  <div class="mt-12 flex flex-col items-center gap-6">
+  <div class="self-start mt-12 flex flex-col items-center gap-6">
    <p class="text-[11px] tracking-widest uppercase text-center text-editorial-gray">
      Writer &bull; Creative Designer
    </p>
@@ -339,46 +333,67 @@ Dulce. All rights reserved.</p>
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-    // Loader
+    // Loader: the dial stays put; only the backdrop and progress UI fade
+    const body = document.body;
     const loader = document.getElementById('loader-screen');
     const pctEl = document.getElementById('loader-percentage');
     const barEl = document.getElementById('loader-progress-bar');
+    const dial = document.getElementById('rotary-dial');
+    const ui = document.querySelector('.loader-ui');
+    const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowUp', 'ArrowDown'];
+    const LOCK_EVENTS = ['wheel', 'touchmove', 'keydown'];
+    const blockScroll = e => { if (e.type !== 'keydown' || SCROLL_KEYS.includes(e.key)) e.preventDefault(); };
     let progress = 0;
     let windowLoaded = document.readyState === 'complete';
     let revealed = false;
+    let done = false;
+    let timer = 0;
 
-    window.addEventListener('load', () => { windowLoaded = true; });
-    setTimeout(() => { windowLoaded = true; }, 8000); // never hang on a slow asset
-    document.documentElement.style.overflow = 'hidden';
+    const onLoad = () => { windowLoaded = true; };
 
-    function reveal() {
-      if (revealed) return; // runs once only
-      revealed = true;
-      if (loader) loader.remove();
-      document.documentElement.style.overflow = '';
-      document.body.classList.add('is-loaded'); // starts the hero animation
+    function finish() { // remove everything temporary, once
+      if (done) return;
+      done = true;
+      reveal();
+      body.classList.remove('is-booting');
+      loader.remove();
+      ui.remove();
     }
 
-    const timer = setInterval(() => {
-      if (progress < 90) {
-        progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
-      } else if (windowLoaded) {
-        progress = Math.min(100, progress + 10);
-      }
-      if (pctEl) pctEl.textContent = progress + '%';
-      if (barEl) barEl.style.width = progress + '%';
-      if (progress < 100) return;
-
+    function reveal() { // start the hero animation, once
+      if (revealed) return;
+      revealed = true;
       clearInterval(timer);
-      setTimeout(() => {
-        if (!loader) return reveal();
-        loader.addEventListener('transitionend', e => {
-          if (e.target === loader && e.propertyName === 'opacity') reveal();
-        });
-        loader.classList.add('is-hidden');
-        setTimeout(reveal, 800); // fallback if transitionend never fires
-      }, 180);
-    }, 60);
+      window.removeEventListener('load', onLoad);
+      dial.removeEventListener('animationiteration', reveal);
+      LOCK_EVENTS.forEach(type => window.removeEventListener(type, blockScroll));
+      body.classList.add('is-loaded');
+      loader.classList.add('is-hidden');
+      setTimeout(finish, 700); // after the 0.6s fade
+    }
+
+    const deepLink = location.hash && location.hash !== '#top';
+    if (reduced.matches || deepLink || window.scrollY > 0) {
+      finish();
+    } else {
+      LOCK_EVENTS.forEach(type => window.addEventListener(type, blockScroll, { passive: false }));
+      window.addEventListener('load', onLoad);
+      setTimeout(onLoad, 8000);
+      timer = setInterval(() => {
+        if (progress < 90) {
+          progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
+        } else if (windowLoaded) {
+          progress = Math.min(100, progress + 10);
+        }
+        pctEl.textContent = progress + '%';
+        barEl.style.width = progress + '%';
+        if (progress < 100) return;
+        clearInterval(timer);
+        // finish the current turn so the dial is upright when the hero takes over
+        dial.addEventListener('animationiteration', reveal);
+        setTimeout(reveal, 1600);
+      }, 60);
+    }
   })();
 </script>
 </body>
