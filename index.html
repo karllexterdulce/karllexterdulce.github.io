@@ -111,12 +111,14 @@
       </defs>
     </svg>
 
-    <!-- Side Jelly Gradient Warps -->
+    <!-- Monochrome Black & White Side Jelly Gradient Warps -->
     <div class="jelly-edge jelly-left" aria-hidden="true"></div>
     <div class="jelly-edge jelly-right" aria-hidden="true"></div>
 
-    <!-- Shimmering Stars Container (Triggers when KA & RL lock together) -->
-    <div id="starfield-layer" class="starfield-layer" aria-hidden="true"></div>
+    <!-- Shimmering & Slowly Rotating Monochrome Starfield -->
+    <div id="starfield-layer" class="starfield-layer" aria-hidden="true">
+      <div id="starfield-orbit" class="starfield-orbit"></div>
+    </div>
 
     <!-- Wordmark + Rotary Toggle -->
     <div class="hero-wordmark relative z-10 flex items-center justify-center gap-4">
@@ -319,31 +321,32 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Generate shimmering 4-point stars for the post-merge hero state
-      const starfield = document.getElementById('starfield-layer');
-      if (starfield) {
-        const starCount = 26;
-        const tints = ['#cdb4db', '#ffc8dd', '#bde0fe', '#ffdab9', '#3a86ff'];
+      // Generate shimmering monochrome 4-point stars inside the rotating orbit layer
+      const starOrbit = document.getElementById('starfield-orbit');
+      if (starOrbit) {
+        const starCount = 32;
+        const shades = ['#121212', '#2d2d2d', '#525252', '#737373', '#a3a3a3'];
 
         for (let i = 0; i < starCount; i++) {
           const star = document.createElement('span');
           star.className = 'shimmer-star';
 
-          const top = Math.random() * 88 + 6;
-          const left = Math.random() * 92 + 4;
+          // Distribute across the square rotating canvas (10% to 90%) so corners stay smooth during 360deg rotation
+          const top = Math.random() * 80 + 10;
+          const left = Math.random() * 80 + 10;
           const size = Math.floor(Math.random() * 14) + 10;
-          const duration = (Math.random() * 2.2 + 2.4).toFixed(2);
+          const duration = (Math.random() * 2.2 + 2.2).toFixed(2);
           const delay = (Math.random() * 2.0).toFixed(2);
-          const tint = tints[i % tints.length];
+          const shade = shades[i % shades.length];
 
           star.style.top = `${top}%`;
           star.style.left = `${left}%`;
           star.style.setProperty('--star-size', `${size}px`);
           star.style.setProperty('--twinkle-dur', `${duration}s`);
           star.style.setProperty('--twinkle-delay', `${delay}s`);
-          star.style.setProperty('--star-tint', tint);
+          star.style.setProperty('--star-shade', shade);
 
-          starfield.appendChild(star);
+          starOrbit.appendChild(star);
         }
       }
     });
