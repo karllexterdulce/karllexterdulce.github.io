@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="home-root">
 <head>
  <base target="_self">
  <meta charset="UTF-8">
@@ -81,7 +81,7 @@ student, artist, and creative professional with expertise in writing, design, an
   .hero-wordmark .hero-ka, .hero-wordmark .hero-rl { opacity: 1 !important; }
 </style></noscript>
 </head>
-<body class="portfolio-home min-h-screen text-editorial-black font-lexend overflow-x-hidden">
+<body class="portfolio-home min-h-screen text-editorial-black font-lexend">
  <div id="loader-screen" class="loader-screen" role="status" aria-live="polite">
  <div class="loader-content">
   <div id="loader-dial-slot" class="loader-dial-slot">
@@ -355,6 +355,12 @@ Dulce. All rights reserved.</p>
     let slowTimer = 0;
     let flightTimer = 0;
 
+    const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowUp', 'ArrowDown'];
+    const blockScroll = e => { if (e.type !== 'keydown' || SCROLL_KEYS.includes(e.key)) e.preventDefault(); };
+    const LOCK_EVENTS = ['wheel', 'touchmove', 'keydown'];
+    // Scrollbar drags can't be blocked, so snap to the end if the page moves mid-flight
+    const onScroll = () => { if (flight) finish(); };
+
     const onLoad = () => { windowLoaded = true; };
 
     function finish() {
@@ -365,14 +371,14 @@ Dulce. All rights reserved.</p>
       clearTimeout(flightTimer);
       window.removeEventListener('load', onLoad);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('scroll', onScroll);
+      LOCK_EVENTS.forEach(type => window.removeEventListener(type, blockScroll));
       reduced.removeEventListener('change', onMotionChange);
       wrap.appendChild(dial);        // same node, now in its final home
       dial.classList.remove('is-flying');
       dial.removeAttribute('style');
       if (flight) flight.cancel();
       loader.remove();
-      root.style.overflow = '';
-      document.body.style.overflow = '';
       document.body.classList.add('is-loaded'); // KA / RL start now
     }
 
@@ -417,7 +423,8 @@ Dulce. All rights reserved.</p>
     if (reduced.matches) {
       finish();
     } else {
-      root.style.overflow = 'hidden';
+      LOCK_EVENTS.forEach(type => window.addEventListener(type, blockScroll, { passive: false }));
+      window.addEventListener('scroll', onScroll, { passive: true });
       window.addEventListener('load', onLoad);
       window.addEventListener('resize', onResize);
       reduced.addEventListener('change', onMotionChange);
@@ -434,7 +441,9 @@ Dulce. All rights reserved.</p>
         clearInterval(timer);
         // wait for web fonts so the destination is measured in its final place
         const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
-        Promise.race([fonts, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(handoff, 180));
+        Promise.race([fonts, new Promise(r => setTimeout(r, 1500))]).then(() => setTimeout(() => {
+          requestAnimationFrame(() => requestAnimationFrame(handoff));
+        }, 180));
       }, 60);
     }
   })();
