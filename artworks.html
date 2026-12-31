@@ -154,8 +154,18 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Compact header with moving cobalt/euphoria gradient */
+    /* Compact header with cursor-reactive slime gradient */
+    .slime-svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+    }
+
     .artworks-header {
+      --mx: 50%;
+      --my: 50%;
+      --slime-stretch: 0;
       position: relative;
       z-index: 10;
       max-width: 1200px;
@@ -167,12 +177,64 @@
       justify-content: flex-end;
       gap: 16px;
       overflow: hidden;
-      background: var(--header-grad);
-      background-size: 280% 280%;
-      border: 1px solid rgba(191, 219, 254, 0.28);
-      backdrop-filter: blur(16px) saturate(130%);
-      box-shadow: 0 14px 36px rgba(3, 10, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      background:
+        radial-gradient(
+          260px 130px at var(--mx) var(--my),
+          rgba(56, 189, 248, 0.55),
+          rgba(168, 85, 247, 0.36) 45%,
+          transparent 74%
+        ),
+        var(--header-grad);
+      background-size: 100% 100%, 280% 280%;
+      border: 1px solid rgba(191, 219, 254, 0.32);
+      backdrop-filter: blur(16px) saturate(135%);
+      box-shadow:
+        0 14px 36px rgba(3, 10, 28, 0.45),
+        0 0 calc(16px + var(--slime-stretch) * 18px) rgba(96, 165, 250, calc(0.18 + var(--slime-stretch) * 0.25)),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
       animation: headerGradFlow 7.5s ease-in-out infinite alternate;
+    }
+
+    .slime-field {
+      position: absolute;
+      inset: -12px;
+      pointer-events: none;
+      z-index: 0;
+      filter: url(#slime-goo);
+      opacity: calc(0.55 + var(--slime-stretch) * 0.38);
+      transition: opacity 0.25s ease;
+    }
+
+    .slime-blob {
+      position: absolute;
+      border-radius: 999px;
+      transform: translate(-50%, -50%);
+      will-change: left, top, transform;
+    }
+
+    .slime-blob-a {
+      left: var(--mx);
+      top: var(--my);
+      width: calc(130px + var(--slime-stretch) * 70px);
+      height: calc(56px + var(--slime-stretch) * 24px);
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.92) 0%, rgba(37, 99, 235, 0.65) 60%, transparent 75%);
+      transition: width 0.25s ease, height 0.25s ease;
+    }
+
+    .slime-blob-b {
+      left: calc(var(--mx) + (50% - var(--mx)) * 0.28);
+      top: calc(var(--my) + (50% - var(--my)) * 0.35);
+      width: calc(105px + var(--slime-stretch) * 45px);
+      height: calc(46px + var(--slime-stretch) * 18px);
+      background: radial-gradient(circle, rgba(244, 114, 182, 0.85) 0%, rgba(126, 34, 206, 0.55) 62%, transparent 76%);
+    }
+
+    .slime-blob-c {
+      left: calc(var(--mx) - (50% - var(--mx)) * 0.22);
+      top: 56%;
+      width: calc(150px + var(--slime-stretch) * 55px);
+      height: 36px;
+      background: radial-gradient(circle, rgba(45, 212, 191, 0.72) 0%, rgba(14, 116, 144, 0.35) 65%, transparent 78%);
     }
 
     .artworks-header::before {
@@ -184,6 +246,7 @@
       background-size: 140px 140px;
       opacity: 0.16;
       mix-blend-mode: overlay;
+      z-index: 1;
     }
 
     .artworks-header::after {
@@ -200,6 +263,7 @@
       );
       background-size: 240% 240%;
       animation: headerSheen 5s ease-in-out infinite alternate;
+      z-index: 1;
     }
 
     @keyframes headerGradFlow {
@@ -214,7 +278,7 @@
 
     .banner-text {
       position: relative;
-      z-index: 1;
+      z-index: 2;
       text-align: right;
     }
 
@@ -440,6 +504,12 @@
       border-top: 1px solid rgba(191, 219, 254, 0.16);
     }
 
+    @media (prefers-reduced-motion: reduce) {
+      .slime-field { filter: none; }
+      .artworks-header,
+      .artworks-header::after { animation: none; }
+    }
+
     @media (max-width: 640px) {
       .zine-margin-note { display: none; }
       .back-button { position: static; margin: 14px 16px 0; }
@@ -461,6 +531,31 @@
 
   <!-- Banner -->
   <header class="artworks-header">
+    <svg class="slime-svg-defs" width="0" height="0" aria-hidden="true">
+      <defs>
+        <filter id="slime-goo" x="-20%" y="-40%" width="140%" height="180%">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="10" result="blur" />
+          <feColorMatrix
+            in="blur"
+            mode="matrix"
+            values="1 0 0 0 0
+                    0 1 0 0 0
+                    0 0 1 0 0
+                    0 0 0 18 -7"
+            result="goo"
+          />
+          <feTurbulence type="fractalNoise" baseFrequency="0.012 0.04" numOctaves="2" seed="7" result="ripple">
+            <animate attributeName="baseFrequency" dur="6s" values="0.01 0.03;0.022 0.06;0.012 0.04" repeatCount="indefinite" />
+          </feTurbulence>
+          <feDisplacementMap in="goo" in2="ripple" scale="14" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+    <div class="slime-field" aria-hidden="true">
+      <span class="slime-blob slime-blob-a"></span>
+      <span class="slime-blob slime-blob-b"></span>
+      <span class="slime-blob slime-blob-c"></span>
+    </div>
     <div class="banner-text">
       <h1>Artwork</h1>
       <h2>This is my gallery of artworks</h2>
@@ -566,6 +661,58 @@
 
   <script>
     document.getElementById('art-year').textContent = new Date().getFullYear();
+
+    // Cursor-reactive slime gradient on the header
+    const headerEl = document.querySelector('.artworks-header');
+    if (headerEl && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      let targetX = 50;
+      let targetY = 50;
+      let currentX = 50;
+      let currentY = 50;
+      let targetStretch = 0;
+      let currentStretch = 0;
+      let rafId = null;
+
+      const tickSlime = () => {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+        currentStretch += (targetStretch - currentStretch) * 0.12;
+
+        headerEl.style.setProperty('--mx', `${currentX.toFixed(2)}%`);
+        headerEl.style.setProperty('--my', `${currentY.toFixed(2)}%`);
+        headerEl.style.setProperty('--slime-stretch', currentStretch.toFixed(3));
+
+        const settled =
+          Math.abs(targetX - currentX) < 0.08 &&
+          Math.abs(targetY - currentY) < 0.08 &&
+          Math.abs(targetStretch - currentStretch) < 0.005;
+
+        if (!settled) {
+          rafId = requestAnimationFrame(tickSlime);
+        } else {
+          rafId = null;
+        }
+      };
+
+      const scheduleTick = () => {
+        if (!rafId) rafId = requestAnimationFrame(tickSlime);
+      };
+
+      headerEl.addEventListener('pointermove', (e) => {
+        const rect = headerEl.getBoundingClientRect();
+        targetX = Math.max(0, Math.min(100, ((e.clientX - rect.left) / rect.width) * 100));
+        targetY = Math.max(0, Math.min(100, ((e.clientY - rect.top) / rect.height) * 100));
+        targetStretch = 1;
+        scheduleTick();
+      });
+
+      headerEl.addEventListener('pointerleave', () => {
+        targetX = 50;
+        targetY = 50;
+        targetStretch = 0;
+        scheduleTick();
+      });
+    }
 
     const galleryCards = Array.from(document.querySelectorAll('.gallery-grid .art-card'));
     const galleryImages = galleryCards.map(card => card.querySelector('img'));
