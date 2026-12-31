@@ -1,400 +1,304 @@
 <!DOCTYPE html>
-<html lang="en" class="home-root">
+<html lang="en">
 <head>
- <base target="_self">
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Karl's Portfolio</title>
- <meta name="description" content="Professional portfolio of Karl - English Language Studies
-student, artist, and creative professional with expertise in writing, design, and digital art.">
- <script src="https://cdn.tailwindcss.com"></script>
- <link rel="stylesheet" href="style.css">
- <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
- <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
- <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
- <script>
-   tailwind.config = {
-    theme: {
-      extend: {
-        colors: {
-          'editorial-black': '#121212',
-          'editorial-gray': '#2d2d2d',
-          'editorial-light': '#f8f8f8',
-          'accent-blue': '#3a86ff',
-          'accent-cyan': '#00bbf9',
-        },
-        fontFamily: {
-          lexend: ['Lexend', 'sans-serif'],
-          bricolage: ['Bricolage Grotesque', 'sans-serif'],
-        },
-        animation: {
-          'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
-        },
-        keyframes: {
-          pulseSubtle: {
-            '0%, 100%': { opacity: '0.7' },
-            '50%': { opacity: '1' },
+  <base target="_self">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karl's Portfolio</title>
+  <meta name="description" content="Professional portfolio of Karl - English Language Studies student, artist, and creative professional with expertise in writing, design, and digital art.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'editorial-black': '#121212',
+            'editorial-gray': '#2d2d2d',
+            'editorial-light': '#f8f8f8',
+            'accent-blue': '#3a86ff',
+            'accent-cyan': '#00bbf9',
+          },
+          fontFamily: {
+            lexend: ['Lexend', 'sans-serif'],
+            bricolage: ['Bricolage Grotesque', 'sans-serif'],
+          },
+          animation: {
+            'pulse-subtle': 'pulseSubtle 3s ease-in-out infinite',
+          },
+          keyframes: {
+            pulseSubtle: {
+              '0%, 100%': { opacity: '0.7' },
+              '50%': { opacity: '1' },
+            },
           },
         },
       },
-    },
-  };
- </script>
- <style>
-  body {
-    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #f0f0f0 100%);
-    background-attachment: fixed;
-    color: #121212;
-  }
-  .glass-panel {
-    background: rgba(255, 255, 255, 0.78);
-    backdrop-filter: blur(12px);
-    border: 1px solid rgba(0, 0, 0, 0.1);
-  }
-  .glass-card {
-    background: rgba(255, 255, 255, 0.6);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(0, 0, 0, 0.08);
-  }
-  .gradient-text {
-    background: linear-gradient(90deg, #121212, #2d2d2d);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .nav-link::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: -5px;
-    left: 0;
-    background: linear-gradient(90deg, #121212, #2d2d2d);
-    transition: width 0.3s ease;
-  }
-  .nav-link:hover::after { width: 100%; }
-  .project-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
-  .project-card:hover { transform: translateY(-10px) scale(1.02); }
- </style>
-<noscript><style>
-  .loader-screen, .loader-ui { display: none !important; }
-  .hero-wordmark .rotary-wrap { width: 0 !important; margin: 0 !important; visibility: hidden; }
-  .hero-wordmark .hero-ka, .hero-wordmark .hero-rl { opacity: 1 !important; }
-</style></noscript>
+    };
+  </script>
+  <style>
+    html { scroll-behavior: smooth; }
+    body {
+      background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 50%, #f0f0f0 100%);
+      background-attachment: fixed;
+      color: #121212;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.6);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+    .gradient-text {
+      background: linear-gradient(90deg, #121212, #2d2d2d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .nav-link::after {
+      content: "";
+      position: absolute;
+      width: 0;
+      height: 2px;
+      bottom: -5px;
+      left: 0;
+      background: linear-gradient(90deg, #121212, #2d2d2d);
+      transition: width 0.3s ease;
+    }
+    .nav-link:hover::after { width: 100%; }
+    .project-card { transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+    .project-card:hover { transform: translateY(-10px) scale(1.02); }
+  </style>
 </head>
-<body class="portfolio-home is-booting min-h-screen text-editorial-black font-lexend">
- <div id="loader-screen" class="loader-screen" aria-hidden="true"></div>
-
- <!-- Navigation -->
- <header class="site-header fixed top-0 left-0 right-0 z-50">
-  <nav class="glass-panel py-4 px-6">
-    <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-3
-md:gap-0">
-      <div class="flex items-center space-x-2 shrink-0">
-       <div class="w-3 h-3 rounded-full bg-editorial-black animate-pulse-subtle"></div>
-       <span class="font-lexend text-xl font-bold text-editorial-black tracking-tight whitespace-nowrap">KARL DULCE</span>
+<body class="min-h-screen text-editorial-black font-lexend overflow-x-hidden">
+  <!-- Navigation -->
+  <header class="site-header fixed top-0 left-0 right-0 z-50">
+    <nav class="glass-panel py-4 px-6">
+      <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-0">
+        <div class="flex items-center space-x-2 shrink-0">
+          <div class="w-3 h-3 rounded-full bg-editorial-black animate-pulse-subtle"></div>
+          <span class="font-lexend text-xl font-bold text-editorial-black tracking-tight whitespace-nowrap">KARL DULCE</span>
+        </div>
+        <div class="flex flex-wrap justify-center gap-6 md:gap-8">
+          <a href="#top" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">HOME</a>
+          <a href="#about" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">ABOUT</a>
+          <a href="#projects" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">PROJECTS</a>
+          <a href="cv.html" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">CV</a>
+          <a href="#contact" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">CONTACT</a>
+        </div>
       </div>
-      <div class="flex flex-wrap justify-center gap-6 md:gap-8">
-       <a href="#top" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">HOME</a>
-       <a href="#about" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">ABOUT</a>
-       <a href="#projects" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">PROJECTS</a>
-       <a href="cv.html" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">CV</a>
-       <a href="#contact" class="nav-link relative font-lexend text-sm font-medium hover:text-editorial-gray transition-colors duration-300">CONTACT</a>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative px-4">
+    <div class="hero-wordmark relative flex items-center justify-center gap-4">
+      <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
+      <div id="rotary-wrap" class="rotary-wrap">
+        <div class="rotary-dial" aria-hidden="true"></div>
+      </div>
+      <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">RL</h1>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center gap-6">
+      <p class="text-[11px] tracking-widest uppercase text-center text-editorial-gray">
+        English Language Studies &bull; Creative Artist &bull; Digital Designer
+      </p>
+      <div class="flex gap-4">
+        <a href="#projects" class="text-xs uppercase tracking-widest border border-editorial-black px-5 py-2 hover:bg-editorial-black hover:text-white transition">
+          Explore Works
+        </a>
+        <a href="#contact" class="text-xs uppercase tracking-widest border border-editorial-black px-5 py-2 hover:bg-editorial-black hover:text-white transition">
+          Connect With Me
+        </a>
       </div>
     </div>
-  </nav>
- </header>
+  </section>
 
- <!-- HERO -->
- <section id="top" class="hero-section relative px-4">
-  <div class="hero-wordmark">
-    <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
-    <div id="rotary-wrap" class="rotary-wrap">
-      <div id="rotary-dial" class="rotary-dial" aria-hidden="true"></div>
-      <div class="loader-ui" role="status">
-        <div class="loader-progress" aria-hidden="true"><div id="loader-progress-bar" class="loader-progress-bar"></div></div>
-        <div class="loader-info"><span>LOADING</span><span id="loader-percentage">0%</span></div>
+  <!-- About Section -->
+  <section id="about" class="py-20 px-6 bg-white">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">ABOUT ME</h2>
+        <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full"></div>
       </div>
-    </div>
-    <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">RL</h1>
-  </div>
-
-  <div class="self-start mt-12 flex flex-col items-center gap-6">
-   <p class="text-[11px] tracking-widest uppercase text-center text-editorial-gray">
-     Writer &bull; Creative Designer
-   </p>
-   <div class="flex gap-4">
-     <a href="#projects" class="text-xs uppercase tracking-widest border border-editorial-black
-px-5 py-2 hover:bg-editorial-black hover:text-white transition">
-      Explore Works
-     </a>
-     <a href="#contact" class="text-xs uppercase tracking-widest border border-editorial-black
-px-5 py-2 hover:bg-editorial-black hover:text-white transition">
-      Connect With Me
-     </a>
-   </div>
-  </div>
- </section>
-
- <!-- About Section -->
- <section id="about" class="py-20 px-6 bg-white">
-   <div class="container mx-auto">
-     <div class="text-center mb-16">
-      <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">ABOUT ME</h2>
-      <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full"></div>
-     </div>
-     <div class="glass-panel rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
-      <div class="flex flex-col lg:flex-row items-center gap-12">
-       <div class="lg:w-2/5 w-full">
-         <div class="relative">
-          <div class="absolute -inset-4 bg-gradient-to-r from-accent-blue to-accent-cyan
-rounded-2xl blur-lg opacity-30"></div>
-          <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="relative w-full h-auto
-rounded-2xl object-cover shadow-2xl">
-         </div>
-         <div class="mt-8 grid grid-cols-3 gap-4">
-          <div class="glass-card rounded-lg p-4 text-center">
-            <div class="text-2xl font-bold text-blue-900">4th</div>
-            <div class="text-sm text-gray-600">Year College</div>
-          </div>
-          <div class="glass-card rounded-lg p-4 text-center">
-            <div class="text-2xl font-bold text-blue-900">1.11</div>
-            <div class="text-sm text-gray-600">GWA</div>
-          </div>
-          <div class="glass-card rounded-lg p-4 text-center">
-            <div class="text-2xl font-bold text-blue-900">English</div>
-            <div class="text-sm text-gray-600">Major</div>
-          </div>
-         </div>
-       </div>
-       <div class="lg:w-3/5 w-full">
-         <h3 class="font-bricolage text-2xl md:text-3xl font-bold mb-6 text-editorial-black">
-          Creative Mind &bull; Analytical Thinker &bull; Team Leader
-         </h3>
-         <div class="space-y-6">
-          <p class="text-gray-700 leading-relaxed">
-            I am a college student majoring in <span class="text-accent-cyan font-medium">English Language Studies</span>. Ever since grade school, I've had a deep passion
-for the arts, whether it's writing, drawing (digital or traditional), or editing photos and videos.
-          </p>
-          <p class="text-gray-700 leading-relaxed">
-            My strengths include <span class="text-accent-cyan font-medium">brainstorming,
-analyzing, and collaborating</span> with a team, alongside academic consistency as a
-President's Lister.
-          </p>
-          <div class="glass-card rounded-xl p-6 mt-8">
-            <div class="flex items-start">
-              <div class="text-accent-blue text-2xl mr-4">
-               <i class="fas fa-file-alt"></i>
+      <div class="glass-panel rounded-2xl p-8 md:p-12 max-w-6xl mx-auto">
+        <div class="flex flex-col lg:flex-row items-center gap-12">
+          <div class="lg:w-2/5 w-full">
+            <div class="relative">
+              <div class="absolute -inset-4 bg-gradient-to-r from-accent-blue to-accent-cyan rounded-2xl blur-lg opacity-30"></div>
+              <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="relative w-full h-auto rounded-2xl object-cover shadow-2xl">
+            </div>
+            <div class="mt-8 grid grid-cols-3 gap-4">
+              <div class="glass-card rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-blue-900">4th</div>
+                <div class="text-sm text-gray-600">Year College</div>
               </div>
-              <div>
-               <h4 class="text-xl font-bold mb-2">Complete Profile</h4>
-               <p class="text-gray-700 mb-4">To see my full experiences and achievements,
-check out my Curriculum Vitae.</p>
-               <a href="cv.html" class="inline-flex items-center text-accent-cyan font-medium
-hover:text-accent-blue transition-colors">
-                View Full CV <i class="fas fa-arrow-right ml-2"></i>
-               </a>
+              <div class="glass-card rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-blue-900">1.11</div>
+                <div class="text-sm text-gray-600">GWA</div>
+              </div>
+              <div class="glass-card rounded-lg p-4 text-center">
+                <div class="text-2xl font-bold text-blue-900">English</div>
+                <div class="text-sm text-gray-600">Major</div>
               </div>
             </div>
           </div>
-         </div>
-       </div>
-      </div>
-     </div>
-   </div>
- </section>
-
- <!-- Projects Section -->
- <section id="projects" class="py-20 px-6 bg-editorial-light">
-   <div class="container mx-auto">
-     <div class="text-center mb-16">
-      <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">MY
-PROJECTS</h2>
-      <p class="text-gray-600 max-w-2xl mx-auto">Explore my creative works across different
-disciplines</p>
-      <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full mt-6"></div>
-     </div>
-     <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-      <a href="writing.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
-       <div class="relative z-10">
-         <div class="text-4xl text-accent-blue mb-6"><i class="fas fa-pen-nib"></i></div>
-         <h3 class="text-2xl font-bold mb-4">WRITING</h3>
-         <p class="text-gray-700 mb-6">Essays and poems that explore language, emotion, and
-human experience.</p>
-         <div class="flex items-center text-accent-cyan font-medium">
-          <span>Explore Collection</span>
-          <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
-         </div>
-       </div>
-      </a>
-      <a href="artworks.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
-       <div class="relative z-10">
-         <div class="text-4xl text-accent-cyan mb-6"><i class="fas fa-palette"></i></div>
-         <h3 class="text-2xl font-bold mb-4">ARTWORK</h3>
-         <p class="text-gray-700 mb-6">Digital and traditional drawings showcasing artistic vision
-and technical skill.</p>
-         <div class="flex items-center text-accent-cyan font-medium">
-          <span>View Gallery</span>
-          <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
-         </div>
-       </div>
-      </a>
-      <a href="design.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
-       <div class="relative z-10">
-         <div class="text-4xl text-accent-blue mb-6"><i class="fas fa-object-group"></i></div>
-       <h3 class="text-2xl font-bold mb-4">DESIGNS</h3>
-       <p class="text-gray-700 mb-6">Publication materials and creative presentations
-demonstrating design thinking.</p>
-       <div class="flex items-center text-accent-cyan font-medium">
-         <span>See Projects</span>
-         <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
-       </div>
-      </div>
-     </a>
-   </div>
-  </div>
- </section>
-
- <!-- Contact Section -->
- <section id="contact" class="py-20 px-6 bg-white">
-   <div class="container mx-auto max-w-4xl">
-     <div class="text-center mb-16">
-      <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">GET IN
-TOUCH</h2>
-      <p class="text-gray-600">Let's connect and discuss creative opportunities</p>
-      <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full mt-6"></div>
-     </div>
-     <div class="glass-panel rounded-2xl p-8 md:p-12">
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
-       <div class="space-y-8">
-         <h3 class="text-2xl font-bold text-editorial-black">CONTACT DETAILS</h3>
-         <div class="flex items-start">
-          <div class="text-accent-blue text-2xl mr-4 mt-1"><i class="fas fa-envelope"></i></div>
-          <div>
-            <h4 class="font-bold mb-1">EMAIL</h4>
-            <a href="mailto:karllexterdulce@gmail.com" class="text-gray-700 hover:text-accent-cyan">karllexterdulce@gmail.com</a>
+          <div class="lg:w-3/5 w-full">
+            <h3 class="font-bricolage text-2xl md:text-3xl font-bold mb-6 text-editorial-black">
+              Creative Mind &bull; Analytical Thinker &bull; Team Leader
+            </h3>
+            <div class="space-y-6">
+              <p class="text-gray-700 leading-relaxed">
+                I am a college student majoring in <span class="text-accent-cyan font-medium">English Language Studies</span>. Ever since grade school, I've had a deep passion for the arts, whether it's writing, drawing (digital or traditional), or editing photos and videos.
+              </p>
+              <p class="text-gray-700 leading-relaxed">
+                My strengths include <span class="text-accent-cyan font-medium">brainstorming, analyzing, and collaborating</span> with a team, alongside academic consistency as a President's Lister.
+              </p>
+              <div class="glass-card rounded-xl p-6 mt-8">
+                <div class="flex items-start">
+                  <div class="text-accent-blue text-2xl mr-4">
+                    <i class="fas fa-file-alt"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-xl font-bold mb-2">Complete Profile</h4>
+                    <p class="text-gray-700 mb-4">To see my full experiences and achievements, check out my Curriculum Vitae.</p>
+                    <a href="cv.html" class="inline-flex items-center text-accent-cyan font-medium hover:text-accent-blue transition-colors">
+                      View Full CV <i class="fas fa-arrow-right ml-2"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-         </div>
-         <div class="flex items-start">
-          <div class="text-accent-cyan text-2xl mr-4 mt-1"><i class="fab fa-linkedin"></i></div>
-          <div>
-            <h4 class="font-bold mb-1">LINKEDIN</h4>
-            <a href="https://www.linkedin.com/in/karl-dulce-276a59287/" target="_blank"
-rel="noopener" class="text-gray-700 hover:text-accent-cyan">linkedin.com/in/karl-dulce</a>
-          </div>
-         </div>
-       </div>
-      <div>
-       <h3 class="text-2xl font-bold mb-6 text-editorial-black">AVAILABILITY</h3>
-       <div class="glass-card rounded-xl p-6">
-         <ul class="space-y-3 text-gray-700">
-          <li><i class="fas fa-check text-accent-cyan mr-2"></i>Creative Writing Projects</li>
-          <li><i class="fas fa-check text-accent-cyan mr-2"></i>Digital Art Commissions</li>
-          <li><i class="fas fa-check text-accent-cyan mr-2"></i>Design Collaborations</li>
-          <li><i class="fas fa-check text-accent-cyan mr-2"></i>Academic Research</li>
-         </ul>
-       </div>
+        </div>
       </div>
-     </div>
-   </div>
-  </div>
- </section>
+    </div>
+  </section>
 
- <!-- Footer -->
- <footer class="py-12 px-6 border-t border-gray-300/50 bg-editorial-light text-center">
-  <p id="copyright" class="text-gray-500 text-sm">&copy; <span id="year">2026</span> Karl
-Dulce. All rights reserved.</p>
- </footer>
+  <!-- Projects Section -->
+  <section id="projects" class="py-20 px-6 bg-editorial-light">
+    <div class="container mx-auto">
+      <div class="text-center mb-16">
+        <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">MY PROJECTS</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">Explore my creative works across different disciplines</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full mt-6"></div>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <a href="writing.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
+          <div class="relative z-10">
+            <div class="text-4xl text-accent-blue mb-6"><i class="fas fa-pen-nib"></i></div>
+            <h3 class="text-2xl font-bold mb-4">WRITING</h3>
+            <p class="text-gray-700 mb-6">Essays and poems that explore language, emotion, and human experience.</p>
+            <div class="flex items-center text-accent-cyan font-medium">
+              <span>Explore Collection</span>
+              <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+            </div>
+          </div>
+        </a>
+        <a href="artworks.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
+          <div class="relative z-10">
+            <div class="text-4xl text-accent-cyan mb-6"><i class="fas fa-palette"></i></div>
+            <h3 class="text-2xl font-bold mb-4">ARTWORK</h3>
+            <p class="text-gray-700 mb-6">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
+            <div class="flex items-center text-accent-cyan font-medium">
+              <span>View Gallery</span>
+              <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+            </div>
+          </div>
+        </a>
+        <a href="design.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group">
+          <div class="relative z-10">
+            <div class="text-4xl text-accent-blue mb-6"><i class="fas fa-object-group"></i></div>
+            <h3 class="text-2xl font-bold mb-4">DESIGNS</h3>
+            <p class="text-gray-700 mb-6">Publication materials and creative presentations demonstrating design thinking.</p>
+            <div class="flex items-center text-accent-cyan font-medium">
+              <span>See Projects</span>
+              <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
 
- <!-- Back to Top -->
- <a href="#top" class="fixed bottom-8 right-8 w-12 h-12 glass-card rounded-full flex items-center justify-center text-editorial-black hover:text-accent-blue transition-all duration-300 z-40">
-  <i class="fas fa-chevron-up"></i>
- </a>
+  <!-- Contact Section -->
+  <section id="contact" class="py-20 px-6 bg-white">
+    <div class="container mx-auto max-w-4xl">
+      <div class="text-center mb-16">
+        <h2 class="font-bricolage text-4xl md:text-5xl font-bold mb-4 gradient-text">GET IN TOUCH</h2>
+        <p class="text-gray-600">Let's connect and discuss creative opportunities</p>
+        <div class="w-24 h-1 bg-gradient-to-r from-accent-blue to-accent-cyan mx-auto rounded-full mt-6"></div>
+      </div>
+      <div class="glass-panel rounded-2xl p-8 md:p-12">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+          <div class="space-y-8">
+            <h3 class="text-2xl font-bold text-editorial-black">CONTACT DETAILS</h3>
+            <div class="flex items-start">
+              <div class="text-accent-blue text-2xl mr-4 mt-1"><i class="fas fa-envelope"></i></div>
+              <div>
+                <h4 class="font-bold mb-1">EMAIL</h4>
+                <a href="mailto:karllexterdulce@gmail.com" class="text-gray-700 hover:text-accent-cyan">karllexterdulce@gmail.com</a>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="text-accent-cyan text-2xl mr-4 mt-1"><i class="fab fa-linkedin"></i></div>
+              <div>
+                <h4 class="font-bold mb-1">LINKEDIN</h4>
+                <a href="https://www.linkedin.com/in/karl-dulce-276a59287/" target="_blank" rel="noopener" class="text-gray-700 hover:text-accent-cyan">linkedin.com/in/karl-dulce</a>
+              </div>
+            </div>
+          </div>
+          <div>
+            <h3 class="text-2xl font-bold mb-6 text-editorial-black">AVAILABILITY</h3>
+            <div class="glass-card rounded-xl p-6">
+              <ul class="space-y-3 text-gray-700">
+                <li><i class="fas fa-check text-accent-cyan mr-2"></i>Creative Writing Projects</li>
+                <li><i class="fas fa-check text-accent-cyan mr-2"></i>Digital Art Commissions</li>
+                <li><i class="fas fa-check text-accent-cyan mr-2"></i>Design Collaborations</li>
+                <li><i class="fas fa-check text-accent-cyan mr-2"></i>Academic Research</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
- <script>
-  (function () {
-    const header = document.querySelector('.site-header');
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  <!-- Footer -->
+  <footer class="py-12 px-6 border-t border-gray-300/50 bg-editorial-light text-center">
+    <p id="copyright" class="text-gray-500 text-sm">&copy; <span id="year">2026</span> Karl Dulce. All rights reserved.</p>
+  </footer>
 
-    // Anchor scrolling: measure the header at click time (it is taller on mobile)
+  <!-- Back to Top -->
+  <a href="#top" class="fixed bottom-8 right-8 w-12 h-12 glass-card rounded-full flex items-center justify-center text-editorial-black hover:text-accent-blue transition-all duration-300 z-40">
+    <i class="fas fa-chevron-up"></i>
+  </a>
+
+  <script>
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-      anchor.addEventListener('click', e => {
-        const hash = anchor.getAttribute('href');
-        const target = hash.length > 1 && document.querySelector(hash);
-        if (!target) return;
-        e.preventDefault();
-        const offset = header ? header.offsetHeight : 0;
-        const top = target.getBoundingClientRect().top + window.scrollY - offset;
-        window.scrollTo({ top: Math.max(0, top), behavior: reduced.matches ? 'auto' : 'smooth' });
-        history.pushState(null, '', hash);
+      anchor.addEventListener('click', function (e) {
+        const targetId = this.getAttribute('href');
+        if (!targetId || targetId === '#') return;
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          e.preventDefault();
+          window.scrollTo({ top: targetElement.offsetTop - 80, behavior: 'smooth' });
+        }
       });
     });
 
-    const yearEl = document.getElementById('year');
-    if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-    // Loader: the dial stays put; only the backdrop and progress UI fade
-    const body = document.body;
-    const loader = document.getElementById('loader-screen');
-    const pctEl = document.getElementById('loader-percentage');
-    const barEl = document.getElementById('loader-progress-bar');
-    const dial = document.getElementById('rotary-dial');
-    const ui = document.querySelector('.loader-ui');
-    const SCROLL_KEYS = [' ', 'PageUp', 'PageDown', 'End', 'Home', 'ArrowUp', 'ArrowDown'];
-    const LOCK_EVENTS = ['wheel', 'touchmove', 'keydown'];
-    const blockScroll = e => { if (e.type !== 'keydown' || SCROLL_KEYS.includes(e.key)) e.preventDefault(); };
-    let progress = 0;
-    let windowLoaded = document.readyState === 'complete';
-    let revealed = false;
-    let done = false;
-    let timer = 0;
-
-    const onLoad = () => { windowLoaded = true; };
-
-    function finish() { // remove everything temporary, once
-      if (done) return;
-      done = true;
-      reveal();
-      body.classList.remove('is-booting');
-      loader.remove();
-      ui.remove();
-    }
-
-    function reveal() { // start the hero animation, once
-      if (revealed) return;
-      revealed = true;
-      clearInterval(timer);
-      window.removeEventListener('load', onLoad);
-      dial.removeEventListener('animationiteration', reveal);
-      LOCK_EVENTS.forEach(type => window.removeEventListener(type, blockScroll));
-      body.classList.add('is-loaded');
-      loader.classList.add('is-hidden');
-      setTimeout(finish, 700); // after the 0.6s fade
-    }
-
-    const deepLink = location.hash && location.hash !== '#top';
-    if (reduced.matches || deepLink || window.scrollY > 0) {
-      finish();
-    } else {
-      LOCK_EVENTS.forEach(type => window.addEventListener(type, blockScroll, { passive: false }));
-      window.addEventListener('load', onLoad);
-      setTimeout(onLoad, 8000);
-      timer = setInterval(() => {
-        if (progress < 90) {
-          progress = Math.min(90, progress + Math.floor(Math.random() * 8) + 4);
-        } else if (windowLoaded) {
-          progress = Math.min(100, progress + 10);
-        }
-        pctEl.textContent = progress + '%';
-        barEl.style.width = progress + '%';
-        if (progress < 100) return;
-        clearInterval(timer);
-        // finish the current turn so the dial is upright when the hero takes over
-        dial.addEventListener('animationiteration', reveal);
-        setTimeout(reveal, 1600);
-      }, 60);
-    }
-  })();
-</script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+    });
+  </script>
 </body>
 </html>
