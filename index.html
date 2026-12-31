@@ -19,6 +19,8 @@
             'editorial-black': '#121212',
             'editorial-gray': '#2d2d2d',
             'editorial-light': '#f8f8f8',
+            'accent-black': '#121212',
+            'accent-gray': '#525252',
             'accent-blue': '#3a86ff',
             'accent-cyan': '#00bbf9',
           },
@@ -157,7 +159,6 @@
             <div class="relative">
               <div class="absolute -inset-4 bg-gradient-to-r from-accent-black to-accent-gray rounded-2xl blur-lg opacity-30"></div>
               <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="relative w-full h-auto rounded-2xl object-cover shadow-2xl">
-              </div>
             </div>
           </div>
           <div class="lg:w-3/5 w-full">
@@ -304,7 +305,7 @@
       });
     });
 
-        document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', () => {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
