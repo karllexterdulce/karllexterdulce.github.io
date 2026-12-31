@@ -1,224 +1,570 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karl's CV</title>
-<link rel="stylesheet" href="style.css">
-<style>
-/* ===== CV Section ===== */
-.cv-container {
-  width: 100%;
-  padding: 0;
-  margin: 0;
-  text-align: center;
-}
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CV - Karl's Portfolio</title>
+  <link rel="stylesheet" href="style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cobalt-deep: #06122c;
+      --cobalt-mid: #0e2c6b;
+      --cobalt-bright: #2563eb;
+      --ice-ink: #eff6ff;
+      --grain-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      --header-grad: linear-gradient(
+        115deg,
+        rgba(6, 18, 44, 0.94) 0%,
+        rgba(20, 56, 128, 0.88) 28%,
+        rgba(88, 28, 135, 0.68) 52%,
+        rgba(14, 116, 144, 0.72) 76%,
+        rgba(6, 18, 44, 0.94) 100%
+      );
+      --shine-gradient: conic-gradient(
+        from var(--shine-angle, 0deg),
+        #60a5fa,
+        #f472b6,
+        #fde047,
+        #34d399,
+        #a78bfa,
+        #38bdf8,
+        #60a5fa
+      );
+    }
 
-.cv-title {
-  font-family: 'Times New Roman', Times, serif;
-  font-size: 28px;
-  color: #fff;
-  margin: 20px 0;
-}
+    @property --shine-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
 
-.cv-grid {
-  display: flex;
-  justify-content: center;
-  gap: 20px;
-  flex-wrap: nowrap;
-  padding: 0;
-  margin: 0;
-  overflow-x: auto;
-}
+    * { box-sizing: border-box; }
 
-.cv-page {
-  flex: 0 0 auto;
-  width: 45vw;
-  margin: 0;
-}
+    body.cv-page {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Lexend', sans-serif;
+      color: var(--ice-ink);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(59, 130, 246, 0.36), transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.24), transparent 52%),
+        linear-gradient(155deg, #050d20 0%, #0b2254 55%, #06132d 100%);
+      background-attachment: fixed;
+      overflow-x: hidden;
+    }
 
-.cv-page img {
-  width: 100%;
-  height: auto;
-  display: block;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.3);
-  transition: transform 0.3s ease, opacity 0.4s ease;
-  cursor: pointer;
-}
+    body.cv-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image: var(--grain-svg);
+      background-size: 165px 165px;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+    }
 
-.cv-page img:hover {
-  transform: scale(1.05);
-  opacity: 0.9;
-}
+    .zine-margin-note {
+      position: fixed;
+      left: 14px;
+      top: 56%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(191, 219, 254, 0.45);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
 
-/* ===== Lightbox Overlay ===== */
-.cv-lightbox {
-  display: none;
-  position: fixed;
-  inset: 0;
-  background: rgba(0,0,0,0.95);
-  justify-content: flex-start;
-  align-items: center;
-  flex-direction: column;
-  z-index: 2000;
-  overflow-y: auto;
-  padding: 40px 0;
-}
+    /* Top-left pinned back button with color-shifting arrow hover */
+    .back-button {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ice-ink);
+      background: rgba(8, 22, 56, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.38);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
 
-.cv-lightbox img {
-  max-width: 90%;
-  height: auto;
-  border-radius: 10px;
-  box-shadow: 0 8px 20px rgba(0,0,0,0.5);
-  margin: 20px 0;
-}
+    .back-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(115deg, #2563eb, #a855f7, #ec4899, #22d3ee, #fde047);
+      background-size: 260% 260%;
+      opacity: 0;
+      transform: translateX(-100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
 
-/* ===== Buttons ===== */
-.back-button,
-.cv-lightbox .close-btn {
-  position: absolute;
-  background: rgba(0,0,0,0.6);
-  color: #fff;
-  text-decoration: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  font-family: Arial, sans-serif;
-  font-size: 14px;
-  cursor: pointer;
-  transition: background 0.3s ease;
-  z-index: 2100;
-}
+    .back-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    }
 
-.back-button:hover,
-.cv-lightbox .close-btn:hover {
-  background: rgba(0,0,0,0.8);
-}
+    .back-button:hover,
+    .back-button:focus-visible {
+      transform: translateY(-2px);
+      color: #ffffff;
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 22px rgba(96, 165, 250, 0.45), 0 0 14px rgba(244, 114, 182, 0.35);
+      animation: backGradShift 2.2s linear infinite;
+      outline: none;
+    }
 
-.back-button {
-  top: 20px;
-  left: 20px;
-}
+    .back-button:hover::before,
+    .back-button:focus-visible::before {
+      opacity: 0.92;
+      transform: translateX(0);
+    }
 
-.cv-lightbox .close-btn {
-  top: 20px;
-  right: 20px;
-}
+    .back-button:hover .back-arrow,
+    .back-button:focus-visible .back-arrow {
+      transform: translateX(-4px);
+      color: #fde047;
+      text-shadow: 0 0 10px rgba(253, 224, 71, 0.85), 0 0 18px rgba(34, 211, 238, 0.75);
+    }
 
-/* ===== Lightbox Arrows ===== */
-.cv-lightbox .arrow {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: 36px;
-  font-weight: bold;
-  color: #fff;
-  background: rgba(0,0,0,0.5);
-  padding: 6px 12px;
-  border-radius: 6px;
-  cursor: pointer;
-  z-index: 2100;
-  transition: background 0.3s ease;
-}
+    @keyframes backGradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
 
-.cv-lightbox .arrow:hover {
-  background: rgba(0,0,0,0.8);
-}
+    /* Compact centered moving-gradient header */
+    header.cv-header {
+      position: relative;
+      z-index: 10;
+      height: auto;
+      min-height: 0;
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 16px 24px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      overflow: hidden;
+      background-image: none;
+      background: var(--header-grad);
+      background-size: 280% 280%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(191, 219, 254, 0.28);
+      backdrop-filter: blur(16px) saturate(130%);
+      box-shadow: 0 14px 36px rgba(3, 10, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: headerGradFlow 7.5s ease-in-out infinite alternate;
+    }
 
-.cv-lightbox .prev { left: 20px; }
-.cv-lightbox .next { right: 20px; }
-</style>
+    header.cv-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: none;
+      background-image: var(--grain-svg);
+      background-size: 140px 140px;
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+      z-index: 1;
+    }
+
+    header.cv-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 18%,
+        rgba(147, 197, 253, 0.18) 42%,
+        rgba(244, 114, 182, 0.14) 56%,
+        transparent 80%
+      );
+      background-size: 240% 240%;
+      animation: headerSheen 5s ease-in-out infinite alternate;
+      z-index: 1;
+    }
+
+    @keyframes headerGradFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes headerSheen {
+      0% { background-position: 0% 20%; }
+      100% { background-position: 100% 80%; }
+    }
+
+    .banner-text {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+    }
+
+    .banner-text h1 {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      background: linear-gradient(110deg, #eff6ff 0%, #93c5fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .banner-text h2 {
+      margin: 4px 0 0;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(219, 234, 254, 0.8);
+    }
+
+    /* CV Grid */
+    .cv-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .cv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(280px, 1fr));
+      gap: 28px;
+    }
+
+    .cv-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      padding: 3px;
+      background: rgba(191, 219, 254, 0.16);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+
+    .cv-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: var(--shine-gradient);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      animation: spinShine 3.2s linear infinite;
+      z-index: 0;
+    }
+
+    .cv-card:hover,
+    .cv-card:focus-visible {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow:
+        0 18px 42px rgba(3, 10, 28, 0.72),
+        0 0 28px rgba(96, 165, 250, 0.42),
+        0 0 46px rgba(244, 114, 182, 0.25);
+      outline: none;
+    }
+
+    .cv-card:hover::before,
+    .cv-card:focus-visible::before {
+      opacity: 1;
+    }
+
+    @keyframes spinShine {
+      to { --shine-angle: 360deg; }
+    }
+
+    .cv-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(11, 34, 84, 0.92), rgba(5, 13, 32, 0.96));
+    }
+
+    .cv-card img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.06) saturate(0.95);
+      transition: transform 0.45s ease, filter 0.35s ease;
+    }
+
+    .cv-card:hover img {
+      transform: scale(1.03);
+      filter: contrast(1.12) saturate(1.08);
+    }
+
+    .cv-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      font-size: 12px;
+      color: rgba(219, 234, 254, 0.92);
+      border-top: 1px solid rgba(191, 219, 254, 0.14);
+    }
+
+    .cv-index {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #fde68a;
+      opacity: 0.9;
+    }
+
+    /* Lightbox */
+    .cv-lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 1100;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-bg {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) saturate(1.2) brightness(0.32);
+      transform: scale(1.1);
+    }
+
+    .lightbox-content {
+      position: relative;
+      z-index: 2;
+      max-width: min(92vw, 960px);
+      max-height: 88vh;
+      padding: 3px;
+      border-radius: 18px;
+      background: var(--shine-gradient);
+      animation: spinShine 6s linear infinite;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-frame {
+      background: #061026;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .lightbox-img {
+      display: block;
+      max-width: 100%;
+      max-height: 74vh;
+      border-radius: 10px;
+      object-fit: contain;
+      margin: 0 auto;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #fde68a;
+    }
+
+    .close-btn, .arrow {
+      position: fixed;
+      z-index: 1120;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+      color: #fff;
+      background: rgba(11, 34, 84, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .close-btn { top: 22px; right: 24px; font-size: 18px; }
+    .arrow.prev { left: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+    .arrow.next { right: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+
+    .close-btn:hover { transform: scale(1.08); background: rgba(37, 99, 235, 0.88); }
+    .arrow.prev:hover, .arrow.next:hover { transform: translateY(-50%) scale(1.08); background: rgba(37, 99, 235, 0.88); }
+
+    footer {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 28px 16px 40px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(191, 219, 254, 0.65);
+      border-top: 1px solid rgba(191, 219, 254, 0.16);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header.cv-header,
+      header.cv-header::after { animation: none; }
+    }
+
+    @media (max-width: 768px) {
+      .cv-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .zine-margin-note { display: none; }
+      .back-button { position: static; margin: 14px 16px 0; }
+      header.cv-header {
+        margin: 10px 16px 0;
+        padding: 14px 18px;
+        justify-content: center;
+      }
+      .arrow.prev { left: 10px; }
+      .arrow.next { right: 10px; }
+    }
+  </style>
 </head>
-<body>
+<body class="cv-page">
+  <div class="zine-margin-note" aria-hidden="true">Karl's CV</div>
 
-<!-- Back to Home -->
-<a href="index.html" class="back-button">Back to Home</a>
+  <a href="index.html" class="back-button"><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
 
-<!-- Lightbox -->
-<div class="cv-lightbox">
-  <!-- Top-right close/back button -->
-  <span class="top-right-btn">✕</span>
-
-  <span class="arrow prev">‹</span>
-  <img src="" alt="CV Full Page" class="lightbox-img">
-  <span class="arrow next">›</span>
-</div>
-
-<div class="cv-container">
-  <h2 class="cv-title">Curriculum Vitae</h2>
-  <div class="cv-grid">
-    <!-- Page 1 -->
-    <div class="cv-page">
-      <img src="images/kcvp1" alt="CV Page 1" data-index="0">
+  <!-- Header -->
+  <header class="cv-header">
+    <div class="banner-text">
+      <h1>Curriculum Vitae</h1>
+      <h2>Academic background, teaching experience, and creative profile</h2>
     </div>
-    <!-- Page 2 -->
-    <div class="cv-page">
-      <img src="images/kcvp2" alt="CV Page 2" data-index="1">
+  </header>
+
+  <!-- CV Pages -->
+  <main class="cv-container">
+    <div class="cv-grid">
+      <button type="button" class="cv-card" data-index="0" aria-label="Open CV Page 1">
+        <div class="cv-card-inner">
+          <img src="images/kcvp1.jpg" alt="CV Page 1">
+          <div class="cv-meta"><span>CV Page 1</span><span class="cv-index">01</span></div>
+        </div>
+      </button>
+      <button type="button" class="cv-card" data-index="1" aria-label="Open CV Page 2">
+        <div class="cv-card-inner">
+          <img src="images/kcvp2.jpg" alt="CV Page 2">
+          <div class="cv-meta"><span>CV Page 2</span><span class="cv-index">02</span></div>
+        </div>
+      </button>
     </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div class="cv-lightbox" role="dialog" aria-modal="true" aria-label="CV page viewer">
+    <div class="lightbox-bg"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-frame">
+        <img src="" alt="CV Full Page" class="lightbox-img">
+        <div class="lightbox-caption"></div>
+      </div>
+    </div>
+    <button type="button" class="close-btn" aria-label="Close lightbox">&times;</button>
+    <button type="button" class="arrow prev" aria-label="Previous page">&lsaquo;</button>
+    <button type="button" class="arrow next" aria-label="Next page">&rsaquo;</button>
   </div>
-</div>
 
-<!-- Lightbox -->
-<div class="cv-lightbox">
-  <span class="close-btn">✕</span>
-  <span class="arrow prev">‹</span>
-  <img src="" alt="CV Full Page" class="lightbox-img">
-  <span class="arrow next">›</span>
-</div>
+  <!-- Footer -->
+  <footer>
+    <p>&copy; <span id="cv-year">2026</span> Karl. All rights reserved.</p>
+  </footer>
 
-<script>
-const lightbox = document.querySelector('.cv-lightbox');
-const lightboxImg = document.querySelector('.lightbox-img');
-const closeBtn = document.querySelector('.close-btn');
-const prevBtn = document.querySelector('.prev');
-const nextBtn = document.querySelector('.next');
-const cvPages = document.querySelectorAll('.cv-grid img');
-const topRightBtn = document.querySelector('.top-right-btn');
+  <script>
+    document.getElementById('cv-year').textContent = new Date().getFullYear();
 
-topRightBtn.addEventListener('click', () => {
-  lightbox.style.display = 'none';
-  document.body.style.overflow = 'auto';
-});
+    const cvCards = Array.from(document.querySelectorAll('.cv-grid .cv-card'));
+    const cvImages = cvCards.map(card => card.querySelector('img'));
+    const lightbox = document.querySelector('.cv-lightbox');
+    const lightboxImg = document.querySelector('.lightbox-img');
+    const lightboxCaption = document.querySelector('.lightbox-caption');
+    const lightboxBg = document.querySelector('.lightbox-bg');
+    const closeBtn = document.querySelector('.close-btn');
+    const prevBtn = document.querySelector('.arrow.prev');
+    const nextBtn = document.querySelector('.arrow.next');
 
-let currentIndex = 0;
+    let currentIndex = 0;
 
-// Open lightbox
-cvPages.forEach((img, index) => {
-  img.addEventListener('click', () => {
-    currentIndex = index;
-    lightboxImg.src = cvPages[currentIndex].src;
-    lightbox.style.display = 'flex';
-    document.body.style.overflow = 'hidden';
-  });
-});
+    cvCards.forEach((card, index) => {
+      card.addEventListener('click', () => openLightbox(index));
+    });
 
-// Close lightbox
-closeBtn.addEventListener('click', () => {
-  lightbox.style.display = 'none';
-  document.body.style.overflow = 'auto';
-});
+    function openLightbox(index) {
+      currentIndex = index;
+      const img = cvImages[index];
+      lightboxImg.src = img.src;
+      lightboxImg.alt = img.alt;
+      lightboxCaption.textContent = `Page ${String(index + 1).padStart(2, '0')} / ${String(cvImages.length).padStart(2, '0')} — ${img.alt}`;
+      lightboxBg.style.backgroundImage = `url("${img.src}")`;
+      lightbox.style.display = 'flex';
+      document.body.style.overflow = 'hidden';
+    }
 
-// Navigate previous
-prevBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex - 1 + cvPages.length) % cvPages.length;
-  lightboxImg.src = cvPages[currentIndex].src;
-});
+    function closeLightbox() {
+      lightbox.style.display = 'none';
+      document.body.style.overflow = '';
+    }
 
-// Navigate next
-nextBtn.addEventListener('click', () => {
-  currentIndex = (currentIndex + 1) % cvPages.length;
-  lightboxImg.src = cvPages[currentIndex].src;
-});
+    function prevPage() {
+      openLightbox((currentIndex - 1 + cvImages.length) % cvImages.length);
+    }
 
-// Keyboard navigation
-document.addEventListener('keydown', (e) => {
-  if (lightbox.style.display === 'flex') {
-    if (e.key === 'ArrowLeft') prevBtn.click();
-    if (e.key === 'ArrowRight') nextBtn.click();
-    if (e.key === 'Escape') closeBtn.click();
-  }
-});
-</script>
+    function nextPage() {
+      openLightbox((currentIndex + 1) % cvImages.length);
+    }
 
+    closeBtn.addEventListener('click', closeLightbox);
+    prevBtn.addEventListener('click', prevPage);
+    nextBtn.addEventListener('click', nextPage);
+
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target === lightboxBg) closeLightbox();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (lightbox.style.display !== 'flex') return;
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowLeft') prevPage();
+      if (e.key === 'ArrowRight') nextPage();
+    });
+  </script>
 </body>
 </html>
