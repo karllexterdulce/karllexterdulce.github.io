@@ -60,7 +60,6 @@
         rgba(196, 181, 253, 0.52) 72%,
         rgba(219, 234, 254, 0.78) 100%
       );
-      /* Coarse frosted-glass / ice-grain texture inspired by the posters */
       --frosted-noise: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='fg'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.35' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23fg)'/%3E%3C/svg%3E");
       --refraction-stripes: repeating-linear-gradient(
         90deg,
@@ -88,7 +87,6 @@
       color: #eff6ff;
     }
 
-    /* Moving cobalt & light-bleed blur wash */
     body::before {
       content: "";
       position: fixed;
@@ -102,7 +100,6 @@
       animation: cobaltBlurDrift 8.5s ease-in-out infinite alternate;
     }
 
-    /* Vertical editorial refraction strips across the page */
     body::after {
       content: "";
       position: fixed;
@@ -115,7 +112,6 @@
       mix-blend-mode: screen;
     }
 
-    /* Top frosted grain overlay for tactile poster texture */
     .frosted-grain-overlay {
       position: fixed;
       inset: 0;
@@ -128,21 +124,11 @@
     }
 
     @keyframes cobaltBlurDrift {
-      0% {
-        background-position: 0% 45%;
-        transform: translate3d(-2%, -1.5%, 0) scale(1);
-      }
-      50% {
-        background-position: 70% 30%;
-        transform: translate3d(2.5%, 1.5%, 0) scale(1.05);
-      }
-      100% {
-        background-position: 100% 70%;
-        transform: translate3d(-1.5%, 2%, 0) scale(1.02);
-      }
+      0% { background-position: 0% 45%; transform: translate3d(-2%, -1.5%, 0) scale(1); }
+      50% { background-position: 70% 30%; transform: translate3d(2.5%, 1.5%, 0) scale(1.05); }
+      100% { background-position: 100% 70%; transform: translate3d(-1.5%, 2%, 0) scale(1.02); }
     }
 
-    /* Frosted blue-blur glass panel */
     .glass-panel {
       position: relative;
       overflow: hidden;
@@ -191,7 +177,6 @@
       z-index: 0;
     }
 
-    /* Frosted glass cards */
     .glass-card {
       position: relative;
       overflow: hidden;
@@ -230,7 +215,6 @@
       100% { background-position: 100% 70%; }
     }
 
-    /* Editorial blur-bleed display text */
     .gradient-text {
       background: linear-gradient(
         112deg,
@@ -267,7 +251,6 @@
     }
     .nav-link:hover::after { width: 100%; }
 
-    /* Hero buttons: frosted cobalt + chromatic motion-blur sweep on hover */
     .frosted-btn {
       position: relative;
       overflow: hidden;
@@ -317,36 +300,157 @@
       100% { background-position: 120px 120px, 100% 50%; }
     }
 
-    /* Project cards: motion-blur & frosted cobalt sheen on hover */
-    .project-card {
-      transition: all 0.32s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* ===== Stacked 3D Flip-Deck Project Cards ===== */
+    .project-deck-card {
+      position: relative;
+      display: block;
+      text-decoration: none;
+      color: #eff6ff;
+      perspective: 1200px;
+      width: 100%;
+      max-width: 360px;
+      outline: none;
     }
 
-    .project-card::before {
-      content: "";
+    .deck-stack {
+      position: relative;
+      border-radius: 20px;
+    }
+
+    .deck-layer {
       position: absolute;
       inset: 0;
-      z-index: 0;
-      background:
-        var(--frosted-noise) repeat,
-        var(--refraction-stripes),
-        linear-gradient(125deg, rgba(59, 130, 246, 0.42), rgba(251, 191, 36, 0.16), rgba(129, 140, 248, 0.38));
-      background-size: 130px 130px, 100% 100%, 260% 260%;
-      background-blend-mode: overlay;
-      opacity: 0;
-      transition: opacity 0.32s ease;
-      animation: blurSweep 3.8s ease-in-out infinite alternate;
+      border-radius: 20px;
+      background: linear-gradient(155deg, rgba(20, 52, 118, 0.72), rgba(7, 19, 46, 0.88));
+      border: 1px solid rgba(191, 219, 254, 0.26);
+      pointer-events: none;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .project-card:hover {
-      transform: translateY(-10px) scale(1.02);
+    .deck-layer-1 { transform: translate(8px, 8px) rotate(2deg); z-index: 1; }
+    .deck-layer-2 { transform: translate(16px, 16px) rotate(4.2deg); z-index: 0; opacity: 0.72; }
+
+    .project-deck-card:hover .deck-layer-1,
+    .project-deck-card:focus-visible .deck-layer-1 {
+      transform: translate(13px, 11px) rotate(3.4deg);
+    }
+
+    .project-deck-card:hover .deck-layer-2,
+    .project-deck-card:focus-visible .deck-layer-2 {
+      transform: translate(23px, 19px) rotate(6.4deg);
+    }
+
+    .deck-flipper {
+      position: relative;
+      z-index: 2;
+      aspect-ratio: 4 / 5;
+      transform-style: preserve-3d;
+      transition: transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+      border-radius: 20px;
+    }
+
+    .project-deck-card.is-flipped .deck-flipper {
+      transform: rotateY(180deg);
+    }
+
+    .deck-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(191, 219, 254, 0.34);
+      box-shadow: 0 18px 40px rgba(3, 10, 28, 0.62);
+      transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .project-deck-card:hover .deck-face,
+    .project-deck-card:focus-visible .deck-face {
+      border-color: rgba(253, 230, 138, 0.8);
       box-shadow:
-        0 24px 48px rgba(3, 10, 28, 0.72),
-        0 0 26px rgba(96, 165, 250, 0.28);
+        0 22px 48px rgba(3, 10, 28, 0.78),
+        0 0 26px rgba(96, 165, 250, 0.45);
     }
 
-    .project-card:hover::before {
-      opacity: 0.92;
+    .deck-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.32s ease, transform 0.45s ease;
+    }
+
+    .project-deck-card:hover .deck-img {
+      transform: scale(1.03);
+    }
+
+    .deck-overlay {
+      position: absolute;
+      inset: auto 0 0;
+      padding: 36px 20px 20px;
+      background: linear-gradient(to top, rgba(5, 13, 32, 0.95), rgba(7, 19, 46, 0.68) 65%, transparent);
+    }
+
+    .deck-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 26px;
+      background:
+        radial-gradient(circle at 22% 18%, rgba(59, 130, 246, 0.42), transparent 55%),
+        radial-gradient(circle at 82% 80%, rgba(251, 191, 36, 0.16), transparent 52%),
+        linear-gradient(155deg, #071636 0%, #0e2c6b 60%, #06132d 100%);
+    }
+
+    .deck-kicker {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 6px;
+    }
+
+    .deck-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 6px;
+    }
+
+    .deck-copy {
+      margin: 0 0 12px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: rgba(219, 234, 254, 0.9);
+    }
+
+    .deck-art-title {
+      margin: 4px 0 8px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .deck-art-sub {
+      margin: 0 0 16px;
+      font-size: 12px;
+      color: rgba(191, 219, 254, 0.78);
+    }
+
+    .deck-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #fde68a;
     }
 
     .section-cobalt-a {
@@ -391,8 +495,11 @@
       .frosted-bar,
       .frosted-btn,
       .frosted-btn::before,
-      .project-card::before {
+      .deck-flipper,
+      .deck-layer,
+      .deck-img {
         animation: none !important;
+        transition: none !important;
       }
     }
   </style>
@@ -421,7 +528,6 @@
 
   <!-- HERO -->
   <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative px-4 overflow-hidden">
-    <!-- SVG Filter for Organic Jelly Displacement -->
     <svg class="hidden" aria-hidden="true">
       <defs>
         <filter id="jelly-warp-filter" x="-20%" y="-20%" width="140%" height="140%">
@@ -433,16 +539,13 @@
       </defs>
     </svg>
 
-    <!-- Side Jelly Gradient Warps -->
     <div class="jelly-edge jelly-left" aria-hidden="true"></div>
     <div class="jelly-edge jelly-right" aria-hidden="true"></div>
 
-    <!-- Shimmering & Slowly Rotating Starfield -->
     <div id="starfield-layer" class="starfield-layer" aria-hidden="true">
       <div id="starfield-orbit" class="starfield-orbit"></div>
     </div>
 
-    <!-- Wordmark + Rotary Toggle -->
     <div class="hero-wordmark relative z-10 flex items-center justify-center gap-4">
       <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
       <div id="rotary-wrap" class="rotary-wrap">
@@ -521,26 +624,54 @@
         <p class="text-blue-200/80 max-w-2xl mx-auto">Explore my creative works across different disciplines</p>
         <div class="w-24 h-1 frosted-bar mx-auto rounded-full mt-6"></div>
       </div>
-      <div class="flex flex-wrap justify-center gap-8 max-w-6xl mx-auto">
-        <a href="artworks.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-sm">
-          <div class="relative z-10">
-            <div class="text-4xl text-blue-200 mb-6"><i class="fas fa-palette"></i></div>
-            <h3 class="text-2xl font-bold text-white mb-4">ARTWORK</h3>
-            <p class="text-blue-100/85 mb-6">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
-            <div class="flex items-center text-amber-200 font-medium">
-              <span>View Gallery</span>
-              <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+
+      <div class="flex flex-wrap justify-center gap-12 max-w-5xl mx-auto">
+        <!-- Artwork Stacked Flip Deck -->
+        <a href="artworks.html" class="project-deck-card group" data-deck="artwork" aria-label="Artwork: Digital and traditional drawings showcasing artistic vision and technical skill. View Gallery">
+          <div class="deck-stack">
+            <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
+            <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
+            <div class="deck-flipper">
+              <div class="deck-face deck-front">
+                <img src="images/pearl.jpg" alt="Digital painting: Pearl" class="deck-img">
+                <div class="deck-overlay">
+                  <span class="deck-kicker"><i class="fas fa-palette mr-1.5"></i>Artwork</span>
+                  <h3 class="deck-title">ARTWORK</h3>
+                  <p class="deck-copy">Digital and traditional drawings showcasing artistic vision and technical skill.</p>
+                  <span class="deck-cta">View Gallery <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
+                </div>
+              </div>
+              <div class="deck-face deck-back">
+                <span class="deck-kicker">Featured Piece</span>
+                <h3 class="deck-art-title">Digital painting: Pearl</h3>
+                <p class="deck-art-sub">Click anywhere on the stack to open the full gallery</p>
+                <span class="deck-cta">View Gallery <i class="fas fa-arrow-right"></i></span>
+              </div>
             </div>
           </div>
         </a>
-        <a href="design.html" class="project-card glass-card rounded-2xl p-8 relative overflow-hidden group w-full md:w-[calc(50%-1rem)] lg:w-[calc(33.333%-1.34rem)] max-w-sm">
-          <div class="relative z-10">
-            <div class="text-4xl text-indigo-200 mb-6"><i class="fas fa-object-group"></i></div>
-            <h3 class="text-2xl font-bold text-white mb-4">DESIGNS</h3>
-            <p class="text-blue-100/85 mb-6">Publication materials and creative presentations demonstrating design thinking.</p>
-            <div class="flex items-center text-amber-200 font-medium">
-              <span>See Projects</span>
-              <i class="fas fa-arrow-right ml-2 group-hover:translate-x-2 transition-transform"></i>
+
+        <!-- Designs Stacked Flip Deck -->
+        <a href="design.html" class="project-deck-card group" data-deck="design" aria-label="Designs: Publication materials and creative presentations demonstrating design thinking. See Projects">
+          <div class="deck-stack">
+            <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
+            <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
+            <div class="deck-flipper">
+              <div class="deck-face deck-front">
+                <img src="images/project1-thumb.jpg" alt="Project 1: Publication &amp; Layout" class="deck-img">
+                <div class="deck-overlay">
+                  <span class="deck-kicker"><i class="fas fa-object-group mr-1.5"></i>Designs</span>
+                  <h3 class="deck-title">DESIGNS</h3>
+                  <p class="deck-copy">Publication materials and creative presentations demonstrating design thinking.</p>
+                  <span class="deck-cta">See Projects <i class="fas fa-arrow-right group-hover:translate-x-1.5 transition-transform"></i></span>
+                </div>
+              </div>
+              <div class="deck-face deck-back">
+                <span class="deck-kicker">Featured Project</span>
+                <h3 class="deck-art-title">Project 1: Publication &amp; Layout</h3>
+                <p class="deck-art-sub">Click anywhere on the stack to browse all design decks</p>
+                <span class="deck-cta">See Projects <i class="fas fa-arrow-right"></i></span>
+              </div>
             </div>
           </div>
         </a>
@@ -603,7 +734,7 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Generate 200 shimmering frosted stars with heavy outer-edge density
+      // Starfield
       const starOrbit = document.getElementById('starfield-orbit');
       if (starOrbit) {
         starOrbit.innerHTML = '';
@@ -629,32 +760,77 @@
         };
 
         for (let i = 0; i < 110; i++) {
-          const top = Math.random() * 86 + 7;
-          const left = Math.random() * 86 + 7;
-          createStar(top, left, 8, 20, i);
+          createStar(Math.random() * 86 + 7, Math.random() * 86 + 7, 8, 20, i);
         }
 
         for (let i = 0; i < 90; i++) {
           const band = i % 4;
-          let top;
-          let left;
-
-          if (band === 0) {
-            left = Math.random() * 19 + 2;
-            top = Math.random() * 92 + 4;
-          } else if (band === 1) {
-            left = Math.random() * 19 + 79;
-            top = Math.random() * 92 + 4;
-          } else if (band === 2) {
-            top = Math.random() * 17 + 3;
-            left = Math.random() * 92 + 4;
-          } else {
-            top = Math.random() * 17 + 80;
-            left = Math.random() * 92 + 4;
-          }
-
+          let top, left;
+          if (band === 0) { left = Math.random() * 19 + 2; top = Math.random() * 92 + 4; }
+          else if (band === 1) { left = Math.random() * 19 + 79; top = Math.random() * 92 + 4; }
+          else if (band === 2) { top = Math.random() * 17 + 3; left = Math.random() * 92 + 4; }
+          else { top = Math.random() * 17 + 80; left = Math.random() * 92 + 4; }
           createStar(top, left, 10, 25, i + 110);
         }
+      }
+
+      // Stacked 3D Flip-Deck Animation for Artwork & Designs
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const deckSets = {
+          artwork: [
+            { src: 'images/pearl.jpg', alt: 'Digital painting: Pearl' },
+            { src: 'images/marymagdalene.jpg', alt: 'Traditional sketch in pencil' },
+            { src: 'images/theboyismine.jpg', alt: 'Traditional watercolor piece' },
+            { src: 'images/ariana1.jpg', alt: 'Ariana for Swarovski' },
+            { src: 'images/thecreationofadam.jpg', alt: 'The Creation of Adam' }
+          ],
+          design: [
+            { src: 'images/project1-thumb.jpg', alt: 'Project 1: Publication & Layout' },
+            { src: 'images/project2-thumb.jpg', alt: 'Project 2: Editorial Deck' },
+            { src: 'images/project3-thumb.jpg', alt: 'Project 3: Campaign Posts' },
+            { src: 'images/project4-thumb.jpg', alt: 'Project 4: Multi-Page Spread' },
+            { src: 'images/project5-thumb.jpg', alt: 'Project 5: Creative Posters' }
+          ]
+        };
+
+        document.querySelectorAll('.project-deck-card').forEach((card, deckIndex) => {
+          const key = card.dataset.deck;
+          const slides = deckSets[key];
+          if (!slides || slides.length < 2) return;
+
+          const imgEl = card.querySelector('.deck-img');
+          const titleEl = card.querySelector('.deck-art-title');
+          let idx = 0;
+          let paused = false;
+
+          card.addEventListener('pointerenter', () => { paused = true; });
+          card.addEventListener('pointerleave', () => { paused = false; });
+
+          const runCycle = () => {
+            if (paused) return;
+            card.classList.add('is-flipped');
+
+            setTimeout(() => {
+              idx = (idx + 1) % slides.length;
+              const next = slides[idx];
+              imgEl.style.opacity = '0';
+              imgEl.src = next.src;
+              imgEl.alt = next.alt;
+              titleEl.textContent = next.alt;
+              imgEl.onload = () => { imgEl.style.opacity = '1'; };
+            }, 390);
+
+            setTimeout(() => {
+              card.classList.remove('is-flipped');
+            }, 2400);
+          };
+
+          // Slight stagger so the two cards don't flip in lockstep
+          setTimeout(() => {
+            runCycle();
+            setInterval(runCycle, 4800);
+          }, deckIndex * 1800);
+        });
       }
     });
   </script>
