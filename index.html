@@ -98,8 +98,28 @@
   </header>
 
   <!-- HERO -->
-  <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative px-4">
-    <div class="hero-wordmark relative flex items-center justify-center gap-4">
+  <section id="top" class="min-h-screen flex flex-col items-center justify-center pt-24 relative px-4 overflow-hidden">
+    <!-- SVG Filter for Organic Jelly Displacement -->
+    <svg class="hidden" aria-hidden="true">
+      <defs>
+        <filter id="jelly-warp-filter" x="-20%" y="-20%" width="140%" height="140%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.015 0.04" numOctaves="2" seed="3" result="noise">
+            <animate attributeName="baseFrequency" dur="3.8s" values="0.01 0.02; 0.025 0.06; 0.015 0.03; 0.005 0.01" fill="freeze" />
+          </feTurbulence>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="28" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Side Jelly Gradient Warps -->
+    <div class="jelly-edge jelly-left" aria-hidden="true"></div>
+    <div class="jelly-edge jelly-right" aria-hidden="true"></div>
+
+    <!-- Shimmering Stars Container (Triggers when KA & RL lock together) -->
+    <div id="starfield-layer" class="starfield-layer" aria-hidden="true"></div>
+
+    <!-- Wordmark + Rotary Toggle -->
+    <div class="hero-wordmark relative z-10 flex items-center justify-center gap-4">
       <h1 class="hero-ka font-bricolage text-[18vw] leading-none font-extrabold">KA</h1>
       <div id="rotary-wrap" class="rotary-wrap">
         <div class="rotary-dial" aria-hidden="true"></div>
@@ -107,7 +127,7 @@
       <h1 class="hero-rl font-bricolage text-[18vw] leading-none font-extrabold">RL</h1>
     </div>
 
-    <div class="mt-12 flex flex-col items-center gap-6">
+    <div class="relative z-10 mt-12 flex flex-col items-center gap-6">
       <p class="text-[11px] tracking-widest uppercase text-center text-editorial-gray">
         English Language Studies &bull; Creative Artist &bull; Digital Designer
       </p>
@@ -298,6 +318,34 @@
     document.addEventListener('DOMContentLoaded', () => {
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // Generate shimmering 4-point stars for the post-merge hero state
+      const starfield = document.getElementById('starfield-layer');
+      if (starfield) {
+        const starCount = 26;
+        const tints = ['#cdb4db', '#ffc8dd', '#bde0fe', '#ffdab9', '#3a86ff'];
+
+        for (let i = 0; i < starCount; i++) {
+          const star = document.createElement('span');
+          star.className = 'shimmer-star';
+
+          const top = Math.random() * 88 + 6;
+          const left = Math.random() * 92 + 4;
+          const size = Math.floor(Math.random() * 14) + 10;
+          const duration = (Math.random() * 2.2 + 2.4).toFixed(2);
+          const delay = (Math.random() * 2.0).toFixed(2);
+          const tint = tints[i % tints.length];
+
+          star.style.top = `${top}%`;
+          star.style.left = `${left}%`;
+          star.style.setProperty('--star-size', `${size}px`);
+          star.style.setProperty('--twinkle-dur', `${duration}s`);
+          star.style.setProperty('--twinkle-delay', `${delay}s`);
+          star.style.setProperty('--star-tint', tint);
+
+          starfield.appendChild(star);
+        }
+      }
     });
   </script>
 </body>
