@@ -177,8 +177,10 @@
             <div class="space-y-6">
               <p class="text-gray-700 leading-relaxed">
                 Art has always been a personal interest of mine. I work across traditional mediums, including charcoal sketching and oil painting, as well as digital art. With an appreciation for both traditional and digital approaches, I enjoy bringing ideas to life through visual expression.
+              </p>
               <p class="text-gray-700 leading-relaxed">
                 I am currently a senior pursuing a <span class="text-accent-black font-medium">Bachelor of Arts in English Language Studies</span>, where I have gained valuable knowledge and skills in writing, the arts, and particularly education. I also completed an on-campus teaching internship, during which I had the opportunity to teach and facilitate <span class="text-accent-black font-medium">introductory French language classes.</span>
+              </p>
               <p class="text-gray-700 leading-relaxed">
                 Looking ahead, I am eager to grow within the field of education and contribute to the classrooms and communities I serve. I remain committed to lifelong learning and look forward to developing my skills and experience as an educator.
               </p>
@@ -319,23 +321,19 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Generate shimmering monochrome 4-point stars inside the rotating orbit layer
+      // Generate shimmering monochrome 4-point stars with extra outer-edge density
       const starOrbit = document.getElementById('starfield-orbit');
       if (starOrbit) {
-        const starCount = 32;
         const shades = ['#121212', '#2d2d2d', '#525252', '#737373', '#a3a3a3'];
 
-        for (let i = 0; i < starCount; i++) {
+        const createStar = (top, left, sizeMin, sizeMax, index) => {
           const star = document.createElement('span');
           star.className = 'shimmer-star';
 
-          // Distribute across the square rotating canvas (10% to 90%) so corners stay smooth during 360deg rotation
-          const top = Math.random() * 80 + 10;
-          const left = Math.random() * 80 + 10;
-          const size = Math.floor(Math.random() * 14) + 10;
-          const duration = (Math.random() * 2.2 + 2.2).toFixed(2);
-          const delay = (Math.random() * 2.0).toFixed(2);
-          const shade = shades[i % shades.length];
+          const size = Math.floor(Math.random() * (sizeMax - sizeMin + 1)) + sizeMin;
+          const duration = (Math.random() * 2.2 + 2.0).toFixed(2);
+          const delay = (Math.random() * 2.4).toFixed(2);
+          const shade = shades[index % shades.length];
 
           star.style.top = `${top}%`;
           star.style.left = `${left}%`;
@@ -345,6 +343,40 @@
           star.style.setProperty('--star-shade', shade);
 
           starOrbit.appendChild(star);
+        };
+
+        // 1. General field stars across the rotating canvas
+        for (let i = 0; i < 52; i++) {
+          const top = Math.random() * 84 + 8;
+          const left = Math.random() * 84 + 8;
+          createStar(top, left, 9, 22, i);
+        }
+
+        // 2. Heavy outer-side clusters (far left, far right, top & bottom margins)
+        for (let i = 0; i < 36; i++) {
+          const band = i % 4;
+          let top;
+          let left;
+
+          if (band === 0) {
+            // Far left edge
+            left = Math.random() * 18 + 3;
+            top = Math.random() * 90 + 5;
+          } else if (band === 1) {
+            // Far right edge
+            left = Math.random() * 18 + 79;
+            top = Math.random() * 90 + 5;
+          } else if (band === 2) {
+            // Far top margin
+            top = Math.random() * 16 + 4;
+            left = Math.random() * 90 + 5;
+          } else {
+            // Far bottom margin
+            top = Math.random() * 16 + 80;
+            left = Math.random() * 90 + 5;
+          }
+
+          createStar(top, left, 11, 26, i + 52);
         }
       }
     });
