@@ -1,4 +1,6 @@
 /* ===== Base ===== */
+/* Home page: scrollbar space is reserved from the first frame and never changes */
+html.home-root { overflow-x: hidden; overflow-y: scroll; scrollbar-gutter: stable; }
 body { margin: 0; padding: 0; line-height: 1.6; }
 /* Dark theme for sub-pages only; index.html keeps its light look */
 body:where(:not(.portfolio-home)) { background-color: #161819; color: #f5f5f5; font-family: 'Segoe UI', sans-serif; }
@@ -102,50 +104,19 @@ header:not(.site-header)::before {
   100% { transform: rotate(0deg); }
 }
 
-/* KA starts tucked behind the knob's right side, dials out, then merges in */
+/* KA and RL emerge from behind the dial, overshoot outward, then settle beside it */
 @keyframes kaDialSpawnMerge {
-  0%, 18% {
-    opacity: 0;
-    transform: translateX(78px) scale(0.62);
-  }
-
-    26% {
-      opacity: 1;
-      transform: translateX(-25px) scale(0.88);
-    }
-
-    56% {
-      opacity: 1;
-      transform: translateX(-40px) scale(1);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-    }
+  0%, 18% { opacity: 0; transform: translateX(60px) scale(0.6); }
+  30% { opacity: 1; }
+  56% { opacity: 1; transform: translateX(-28px) scale(1); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
-/* RL starts tucked behind the knob's left side, dials out, then merges in */
 @keyframes rlDialSpawnMerge {
-  0%, 18% {
-    opacity: 0;
-    transform: translateX(-78px) scale(0.62);
-  }
-
-    26% {
-      opacity: 1;
-      transform: translateX(25px) scale(0.88);
-    }
-
-    56% {
-        opacity: 1;
-        transform: translateX(40px) scale(1);
-    }
-
-    100% {
-      opacity: 1;
-      transform: translateX(0) scale(1);
-    }
+  0%, 18% { opacity: 0; transform: translateX(-60px) scale(0.6); }
+  30% { opacity: 1; }
+  56% { opacity: 1; transform: translateX(28px) scale(1); }
+  100% { opacity: 1; transform: translateX(0) scale(1); }
 }
 
 .banner-text {
