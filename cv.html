@@ -257,14 +257,17 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(280px, 1fr));
       gap: 28px;
+      align-items: start;
     }
 
     .cv-card {
       position: relative;
       display: flex;
       flex-direction: column;
-      border-radius: 18px;
+      width: 100%;
       padding: 3px;
+      border: 0;
+      border-radius: 18px;
       background: rgba(191, 219, 254, 0.16);
       backdrop-filter: blur(14px);
       overflow: hidden;
@@ -285,7 +288,7 @@
 
     .cv-card:hover,
     .cv-card:focus-visible {
-      transform: translateY(-7px) scale(1.015);
+      transform: translateY(-6px) scale(1.01);
       box-shadow:
         0 18px 42px rgba(3, 10, 28, 0.72),
         0 0 28px rgba(96, 165, 250, 0.42),
@@ -307,24 +310,33 @@
       z-index: 1;
       display: flex;
       flex-direction: column;
-      height: 100%;
+      width: 100%;
       border-radius: 15px;
       overflow: hidden;
       background: linear-gradient(160deg, rgba(11, 34, 84, 0.92), rgba(5, 13, 32, 0.96));
     }
 
+    .cv-sheet {
+      background: #f8fafc;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
     .cv-card img {
       width: 100%;
-      aspect-ratio: 3 / 4;
-      object-fit: cover;
+      height: auto;
+      max-width: 100%;
+      object-fit: contain;
       display: block;
-      filter: contrast(1.06) saturate(0.95);
-      transition: transform 0.45s ease, filter 0.35s ease;
+      border-radius: 6px;
+      box-shadow: 0 4px 14px rgba(3, 10, 28, 0.16);
+      transition: transform 0.35s ease;
     }
 
     .cv-card:hover img {
-      transform: scale(1.03);
-      filter: contrast(1.12) saturate(1.08);
+      transform: scale(1.012);
     }
 
     .cv-meta {
@@ -354,10 +366,11 @@
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow-y: auto;
     }
 
     .lightbox-bg {
-      position: absolute;
+      position: fixed;
       inset: 0;
       background-size: cover;
       background-position: center;
@@ -369,7 +382,7 @@
       position: relative;
       z-index: 2;
       max-width: min(92vw, 960px);
-      max-height: 88vh;
+      max-height: 92vh;
       padding: 3px;
       border-radius: 18px;
       background: var(--shine-gradient);
@@ -380,17 +393,20 @@
     .lightbox-frame {
       background: #061026;
       border-radius: 15px;
-      overflow: hidden;
+      overflow: auto;
+      max-height: calc(92vh - 6px);
       padding: 12px;
     }
 
     .lightbox-img {
       display: block;
+      width: auto;
       max-width: 100%;
-      max-height: 74vh;
+      max-height: 78vh;
       border-radius: 10px;
       object-fit: contain;
       margin: 0 auto;
+      background: #f8fafc;
     }
 
     .lightbox-caption {
@@ -476,13 +492,17 @@
     <div class="cv-grid">
       <button type="button" class="cv-card" data-index="0" aria-label="Open CV Page 1">
         <div class="cv-card-inner">
-          <img src="images/kcvp1.jpg" alt="CV Page 1">
+          <div class="cv-sheet">
+            <img src="images/kcvp1" data-fallbacks='["images/kcvp1.jpg","images/kcvp1.png"]' alt="CV Page 1">
+          </div>
           <div class="cv-meta"><span>CV Page 1</span><span class="cv-index">01</span></div>
         </div>
       </button>
       <button type="button" class="cv-card" data-index="1" aria-label="Open CV Page 2">
         <div class="cv-card-inner">
-          <img src="images/kcvp2.jpg" alt="CV Page 2">
+          <div class="cv-sheet">
+            <img src="images/kcvp2" data-fallbacks='["images/kcvp2.jpg","images/kcvp2.png"]' alt="CV Page 2">
+          </div>
           <div class="cv-meta"><span>CV Page 2</span><span class="cv-index">02</span></div>
         </div>
       </button>
@@ -521,6 +541,16 @@
     const prevBtn = document.querySelector('.arrow.prev');
     const nextBtn = document.querySelector('.arrow.next');
 
+    cvImages.forEach((img) => {
+      const fallbacks = JSON.parse(img.dataset.fallbacks || '[]');
+      let attempt = 0;
+      img.addEventListener('error', () => {
+        if (attempt < fallbacks.length) {
+          img.src = fallbacks[attempt++];
+        }
+      });
+    });
+
     let currentIndex = 0;
 
     cvCards.forEach((card, index) => {
@@ -530,10 +560,11 @@
     function openLightbox(index) {
       currentIndex = index;
       const img = cvImages[index];
-      lightboxImg.src = img.src;
+      const src = img.currentSrc || img.src;
+      lightboxImg.src = src;
       lightboxImg.alt = img.alt;
       lightboxCaption.textContent = `Page ${String(index + 1).padStart(2, '0')} / ${String(cvImages.length).padStart(2, '0')} — ${img.alt}`;
-      lightboxBg.style.backgroundImage = `url("${img.src}")`;
+      lightboxBg.style.backgroundImage = `url("${src}")`;
       lightbox.style.display = 'flex';
       document.body.style.overflow = 'hidden';
     }
