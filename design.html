@@ -5,136 +5,492 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Designs - Karl's Portfolio</title>
   <link rel="stylesheet" href="style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
-    /* ===== BASIC STYLES ===== */
-    body {
-      background-color: #161819;
-      color: #f5f5f5;
-      font-family: 'Segoe UI', sans-serif;
+    :root {
+      --cobalt-deep: #06122c;
+      --cobalt-mid: #0e2c6b;
+      --cobalt-bright: #2563eb;
+      --ice-ink: #eff6ff;
+      --grain-svg: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.3' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+      --header-grad: linear-gradient(
+        115deg,
+        rgba(6, 18, 44, 0.94) 0%,
+        rgba(20, 56, 128, 0.88) 28%,
+        rgba(88, 28, 135, 0.68) 52%,
+        rgba(14, 116, 144, 0.72) 76%,
+        rgba(6, 18, 44, 0.94) 100%
+      );
+      --shine-gradient: conic-gradient(
+        from var(--shine-angle, 0deg),
+        #60a5fa,
+        #f472b6,
+        #fde047,
+        #34d399,
+        #a78bfa,
+        #38bdf8,
+        #60a5fa
+      );
+    }
+
+    @property --shine-angle {
+      syntax: "<angle>";
+      initial-value: 0deg;
+      inherits: false;
+    }
+
+    * { box-sizing: border-box; }
+
+    body.designs-page {
       margin: 0;
-      padding: 0;
-      line-height: 1.6;
+      min-height: 100vh;
+      font-family: 'Lexend', sans-serif;
+      color: var(--ice-ink);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(59, 130, 246, 0.36), transparent 45%),
+        radial-gradient(circle at 86% 24%, rgba(168, 85, 247, 0.22), transparent 48%),
+        radial-gradient(circle at 50% 90%, rgba(14, 165, 233, 0.24), transparent 52%),
+        linear-gradient(155deg, #050d20 0%, #0b2254 55%, #06132d 100%);
+      background-attachment: fixed;
       overflow-x: hidden;
     }
 
-    .design-header {
+    body.designs-page::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      background-image: var(--grain-svg);
+      background-size: 165px 165px;
+      opacity: 0.14;
+      mix-blend-mode: overlay;
+    }
+
+    .zine-margin-note {
+      position: fixed;
+      left: 14px;
+      top: 56%;
+      transform: translateY(-50%) rotate(-90deg);
+      transform-origin: left center;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(191, 219, 254, 0.45);
+      pointer-events: none;
+      z-index: 10;
+      white-space: nowrap;
+    }
+
+    /* Top-left pinned back button with color-shifting arrow hover */
+    .back-button {
+      position: fixed;
+      top: 16px;
+      left: 18px;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ice-ink);
+      background: rgba(8, 22, 56, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.38);
+      backdrop-filter: blur(12px);
+      overflow: hidden;
+      isolation: isolate;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+    }
+
+    .back-button::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(115deg, #2563eb, #a855f7, #ec4899, #22d3ee, #fde047);
+      background-size: 260% 260%;
+      opacity: 0;
+      transform: translateX(-100%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .back-arrow {
+      display: inline-block;
+      transition: transform 0.25s ease, color 0.25s ease, text-shadow 0.25s ease;
+    }
+
+    .back-button:hover,
+    .back-button:focus-visible {
+      transform: translateY(-2px);
+      color: #ffffff;
+      border-color: rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 22px rgba(96, 165, 250, 0.45), 0 0 14px rgba(244, 114, 182, 0.35);
+      animation: backGradShift 2.2s linear infinite;
+      outline: none;
+    }
+
+    .back-button:hover::before,
+    .back-button:focus-visible::before {
+      opacity: 0.92;
+      transform: translateX(0);
+    }
+
+    .back-button:hover .back-arrow,
+    .back-button:focus-visible .back-arrow {
+      transform: translateX(-4px);
+      color: #fde047;
+      text-shadow: 0 0 10px rgba(253, 224, 71, 0.85), 0 0 18px rgba(34, 211, 238, 0.75);
+    }
+
+    @keyframes backGradShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Compact centered moving-gradient header */
+    header.design-header {
       position: relative;
-      height: 22vh;
+      z-index: 10;
+      height: auto;
+      min-height: 0;
+      max-width: 1200px;
+      margin: 14px auto 0;
+      padding: 16px 24px;
+      border-radius: 18px;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      color: white;
-      padding: 0 20px;
+      gap: 16px;
+      overflow: hidden;
+      background-image: none;
+      background: var(--header-grad);
+      background-size: 280% 280%;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 1px solid rgba(191, 219, 254, 0.28);
+      backdrop-filter: blur(16px) saturate(130%);
+      box-shadow: 0 14px 36px rgba(3, 10, 28, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      animation: headerGradFlow 7.5s ease-in-out infinite alternate;
     }
 
-    .design-header h1 {
-      font-size: 3rem;
-      margin: 0;
-      font-weight: 700;
-    }
-
-    .design-header h2 {
-      font-size: 1.1rem;
-      font-weight: 400;
-      opacity: 0.8;
-      margin-top: 10px;
-      max-width: 600px;
-    }
-
-    /* Back button (top-right) */
-    .back-button {
+    header.design-header::before {
+      content: "";
       position: absolute;
-      top: 20px;
-      right: 25px;
-      text-decoration: none;
-      color: #f5f5f5;
-      background: rgba(255, 255, 255, 0.1);
-      padding: 8px 16px;
-      border-radius: 8px;
-      transition: background 0.3s ease;
-      width: auto;
-      display: inline-block;
+      inset: 0;
+      pointer-events: none;
+      background: none;
+      background-image: var(--grain-svg);
+      background-size: 140px 140px;
+      opacity: 0.16;
+      mix-blend-mode: overlay;
+      z-index: 1;
     }
 
-    .back-button:hover {
-      background: rgba(255, 255, 255, 0.25);
+    header.design-header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        105deg,
+        transparent 18%,
+        rgba(147, 197, 253, 0.18) 42%,
+        rgba(244, 114, 182, 0.14) 56%,
+        transparent 80%
+      );
+      background-size: 240% 240%;
+      animation: headerSheen 5s ease-in-out infinite alternate;
+      z-index: 1;
     }
 
-    /* ===== PROJECT THUMBNAILS ===== */
-    .project {
+    @keyframes headerGradFlow {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    @keyframes headerSheen {
+      0% { background-position: 0% 20%; }
+      100% { background-position: 100% 80%; }
+    }
+
+    .banner-text {
+      position: relative;
+      z-index: 2;
       text-align: center;
-      margin: 60px 0;
+    }
+
+    .banner-text h1 {
+      margin: 0;
+      font-family: 'Bricolage Grotesque', sans-serif;
+      font-size: clamp(1.55rem, 3vw, 2.35rem);
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      background: linear-gradient(110deg, #eff6ff 0%, #93c5fd 48%, #fde68a 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .banner-text h2 {
+      margin: 4px 0 0;
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(219, 234, 254, 0.8);
+    }
+
+    /* Projects Grid */
+    .projects-container {
+      position: relative;
+      z-index: 10;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      border-radius: 18px;
+      padding: 3px;
+      background: rgba(191, 219, 254, 0.16);
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.32s ease;
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: -40%;
+      background: var(--shine-gradient);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      animation: spinShine 3.2s linear infinite;
+      z-index: 0;
+    }
+
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-7px) scale(1.015);
+      box-shadow:
+        0 18px 42px rgba(3, 10, 28, 0.72),
+        0 0 28px rgba(96, 165, 250, 0.42),
+        0 0 46px rgba(244, 114, 182, 0.25);
+    }
+
+    .project-card:hover::before,
+    .project-card:focus-within::before {
+      opacity: 1;
+    }
+
+    @keyframes spinShine {
+      to { --shine-angle: 360deg; }
+    }
+
+    .project-card-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      border-radius: 15px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(11, 34, 84, 0.92), rgba(5, 13, 32, 0.96));
     }
 
     .project-thumb {
-      width: 320px;
-      border-radius: 12px;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
       cursor: pointer;
-      transition: transform 0.3s ease;
+      filter: contrast(1.08) saturate(0.92);
+      transition: transform 0.45s ease, filter 0.35s ease;
     }
 
-    .project-thumb:hover {
-      transform: scale(1.05);
+    .project-card:hover .project-thumb {
+      transform: scale(1.04);
+      filter: contrast(1.14) saturate(1.12);
     }
 
-    /* ===== PROJECT LIGHTBOX ===== */
+    .project-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-top: 1px solid rgba(191, 219, 254, 0.14);
+    }
+
+    .project-meta h3 {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 500;
+      color: rgba(219, 234, 254, 0.95);
+    }
+
+    .project-badge {
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      color: #fde68a;
+      opacity: 0.9;
+      white-space: nowrap;
+    }
+
+    /* Project Lightbox */
     .project-lightbox {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.95);
       z-index: 1100;
       align-items: center;
       justify-content: center;
       flex-direction: column;
+      padding: 24px;
     }
 
-    .project-lightbox img {
-      max-width: 90%;
-      max-height: 80%;
-      border-radius: 12px;
-      transition: opacity 0.3s ease;
-    }
-
-    .arrow {
+    .lightbox-bg {
       position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      font-size: 2rem;
-      color: #fff;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      filter: blur(28px) saturate(1.2) brightness(0.32);
+      transform: scale(1.1);
+    }
+
+    .lightbox-content {
+      position: relative;
+      z-index: 2;
+      max-width: min(92vw, 960px);
+      max-height: 86vh;
+      padding: 3px;
+      border-radius: 18px;
+      background: var(--shine-gradient);
+      animation: spinShine 6s linear infinite;
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+
+    .lightbox-frame {
+      background: #061026;
+      border-radius: 15px;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .project-image {
+      display: block;
+      max-width: 100%;
+      max-height: 68vh;
+      border-radius: 10px;
+      object-fit: contain;
+      margin: 0 auto;
+      transition: opacity 0.25s ease;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      text-align: center;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: #fde68a;
+    }
+
+    .project-links {
+      position: relative;
+      z-index: 2;
+      margin-top: 12px;
+      text-align: center;
+      font-size: 13px;
+      color: var(--ice-ink);
+    }
+
+    .project-links a {
+      color: #fde68a;
+      font-weight: 600;
+      text-decoration: none;
+      margin: 0 6px;
+      border-bottom: 1px solid rgba(253, 224, 71, 0.45);
+    }
+
+    .project-links a:hover {
+      color: #ffffff;
+      border-bottom-color: #ffffff;
+    }
+
+    .project-close, .arrow {
+      position: fixed;
+      z-index: 1120;
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
       cursor: pointer;
       user-select: none;
-      font-weight: bold;
-    }
-
-    .arrow.prev { left: 40px; }
-    .arrow.next { right: 40px; }
-
-    .project-close {
-      position: absolute;
-      top: 25px;
-      right: 30px;
-      font-size: 1.8rem;
-      cursor: pointer;
       color: #fff;
+      background: rgba(11, 34, 84, 0.78);
+      border: 1px solid rgba(191, 219, 254, 0.45);
+      backdrop-filter: blur(10px);
+      transition: transform 0.2s ease, background 0.2s ease;
     }
 
-    /* ===== FOOTER ===== */
+    .project-close { top: 22px; right: 24px; font-size: 18px; }
+    .arrow.prev { left: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+    .arrow.next { right: 22px; top: 50%; transform: translateY(-50%); font-size: 22px; }
+
+    .project-close:hover { transform: scale(1.08); background: rgba(37, 99, 235, 0.88); }
+    .arrow.prev:hover, .arrow.next:hover { transform: translateY(-50%) scale(1.08); background: rgba(37, 99, 235, 0.88); }
+
     footer {
+      position: relative;
+      z-index: 10;
       text-align: center;
-      padding: 30px;
-      font-size: 0.9rem;
-      opacity: 0.6;
+      padding: 28px 16px 40px;
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      color: rgba(191, 219, 254, 0.65);
+      border-top: 1px solid rgba(191, 219, 254, 0.16);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      header.design-header,
+      header.design-header::after { animation: none; }
+    }
+
+    @media (max-width: 640px) {
+      .zine-margin-note { display: none; }
+      .back-button { position: static; margin: 14px 16px 0; }
+      header.design-header {
+        margin: 10px 16px 0;
+        padding: 14px 18px;
+        justify-content: center;
+      }
+      .arrow.prev { left: 10px; }
+      .arrow.next { right: 10px; }
     }
   </style>
 </head>
 
-<body>
+<body class="designs-page">
+  <div class="zine-margin-note" aria-hidden="true">Karl's Designs</div>
+
+  <a href="index.html" class="back-button"><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
+
   <!-- Header -->
   <header class="design-header">
-    <a href="index.html" class="back-button">Back</a>
     <div class="banner-text">
       <h1>Designs</h1>
       <h2>My sample works: publication materials, PowerPoints, and creative posters.</h2>
@@ -142,84 +498,121 @@
   </header>
 
   <!-- Project Section -->
-  <section class="project">
-  <!-- Project 1 -->
-<div class="project-item">
-  <img src="images/project1-thumb.jpg" alt="Project 1" class="project-thumb"
-       data-pages='["images/project1-page1.jpg","images/project1-page2.jpg","images/project1-page3.jpg","images/project1-page4.jpg","images/project1-page5.jpg","images/project1-page6.jpg","images/project1-page7.jpg","images/project1-page8.jpg","images/project1-page9.jpg"]'>
-  <h3>Project 1</h3>
-</div>
+  <main class="projects-container">
+    <section class="project-grid" aria-label="Design projects">
+      <!-- Project 1 -->
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="images/project1-thumb.jpg" alt="Project 1" class="project-thumb"
+               data-pages='["images/project1-page1.jpg","images/project1-page2.jpg","images/project1-page3.jpg","images/project1-page4.jpg","images/project1-page5.jpg","images/project1-page6.jpg","images/project1-page7.jpg","images/project1-page8.jpg","images/project1-page9.jpg"]'>
+          <div class="project-meta"><h3>Project 1</h3><span class="project-badge">9P</span></div>
+        </div>
+      </div>
 
-<!-- Project 2 -->
-<div class="project-item">
-  <img src="images/project2-thumb.jpg" alt="Project 2" class="project-thumb"
-       data-pages='["images/project2-page1.jpg"]'>
-  <h3>Project 2</h3>
-</div>
+      <!-- Project 2 -->
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="images/project2-thumb.jpg" alt="Project 2" class="project-thumb"
+               data-pages='["images/project2-page1.jpg"]'>
+          <div class="project-meta"><h3>Project 2</h3><span class="project-badge">1P</span></div>
+        </div>
+      </div>
 
-  <!-- Project 3 -->
-  <div class="project-item">
-    <img src="images/project3-thumb.jpg" alt="Project 3" class="project-thumb"
-      data-pages='["images/project3-page1.jpg","images/project3-page2.jpg"]'
-      data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/19gdqPvj3M/"},
-                   {"text":"Post 2","url":"https://www.facebook.com/share/p/1GFZhAdZwL/"}]'>
-    <h3>Project 3</h3>
+      <!-- Project 3 -->
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="images/project3-thumb.jpg" alt="Project 3" class="project-thumb"
+            data-pages='["images/project3-page1.jpg","images/project3-page2.jpg"]'
+            data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/19gdqPvj3M/"},
+                         {"text":"Post 2","url":"https://www.facebook.com/share/p/1GFZhAdZwL/"}]'>
+          <div class="project-meta"><h3>Project 3</h3><span class="project-badge">2P</span></div>
+        </div>
+      </div>
+
+      <!-- Project 4 -->
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="images/project4-thumb.jpg" alt="Project 4" class="project-thumb"
+            data-pages='["images/project4-page1.jpg","images/project4-page2.jpg","images/project4-page3.jpg","images/project4-page4.jpg","images/project4-page5.jpg","images/project4-page6.jpg","images/project4-page7.jpg","images/project4-page8.jpg","images/project4-page9.jpg","images/project4-page10.jpg"]'
+            data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/1JPdnHtrNp/"},
+                         {"text":"Post 2 (Video)","url":"https://www.facebook.com/share/v/17846ZizW9/"},
+                         {"text":"Post 3 (Compilation)","url":"https://www.facebook.com/share/p/1F91NinAdm/"}]'>
+          <div class="project-meta"><h3>Project 4</h3><span class="project-badge">10P</span></div>
+        </div>
+      </div>
+
+      <!-- Project 5 -->
+      <div class="project-card">
+        <div class="project-card-inner">
+          <img src="images/project5-thumb.jpg" alt="Project 5" class="project-thumb"
+            data-pages='["images/project5-page1.jpg","images/project5-page2.jpg"]'
+            data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/16wfWTffFS/"},
+                         {"text":"Post 2","url":"https://www.facebook.com/share/p/17BL3PQykN/"}]'>
+          <div class="project-meta"><h3>Project 5</h3><span class="project-badge">2P</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Project Lightbox -->
+  <div class="project-lightbox" role="dialog" aria-modal="true" aria-label="Design project viewer">
+    <div class="lightbox-bg"></div>
+    <div class="lightbox-content">
+      <div class="lightbox-frame">
+        <img src="" alt="Project Page" class="project-image">
+        <div class="lightbox-caption"></div>
+      </div>
+    </div>
+    <div class="project-links"></div>
+    <button type="button" class="project-close" aria-label="Close lightbox">&times;</button>
+    <button type="button" class="arrow prev" aria-label="Previous page">&lsaquo;</button>
+    <button type="button" class="arrow next" aria-label="Next page">&rsaquo;</button>
   </div>
-
-  <!-- Project 4 -->
-  <div class="project-item">
-    <img src="images/project4-thumb.jpg" alt="Project 4" class="project-thumb"
-      data-pages='["images/project4-page1.jpg","images/project4-page2.jpg","images/project4-page3.jpg","images/project4-page4.jpg","images/project4-page5.jpg","images/project4-page6.jpg","images/project4-page7.jpg","images/project4-page8.jpg","images/project4-page9.jpg","images/project4-page10.jpg"]'
-      data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/1JPdnHtrNp/"},
-                   {"text":"Post 2 (Video)","url":"https://www.facebook.com/share/v/17846ZizW9/"},
-                   {"text":"Post 3 (Compilation)","url":"https://www.facebook.com/share/p/1F91NinAdm/"}]'>
-    <h3>Project 4</h3>
-  </div>
-
-  <!-- Project 5 -->
-  <div class="project-item">
-    <img src="images/project5-thumb.jpg" alt="Project 5" class="project-thumb"
-      data-pages='["images/project5-page1.jpg","images/project5-page2.jpg"]'
-      data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/16wfWTffFS/"},
-                   {"text":"Post 2","url":"https://www.facebook.com/share/p/17BL3PQykN/"}]'>
-    <h3>Project 5</h3>
-  </div>
-</section>
-
-  <!-- ===== PROJECT LIGHTBOX ===== -->
-<div class="project-lightbox">
-  <span class="project-close">✕</span>
-  <img src="" alt="Project Page" class="project-image">
-  <div class="project-links"></div> <!-- NEW: links appear here -->
-  <span class="arrow prev">‹</span>
-  <span class="arrow next">›</span>
-</div>
 
   <!-- Footer -->
   <footer>
-    <p>© 2025 Karl. All rights reserved.</p>
+    <p>&copy; <span id="design-year">2026</span> Karl. All rights reserved.</p>
   </footer>
 
   <script>
-    /* ===== PROJECT LIGHTBOX ===== */
+    document.getElementById('design-year').textContent = new Date().getFullYear();
+
     const projectLightbox = document.querySelector('.project-lightbox');
     const projectImage = document.querySelector('.project-image');
+    const lightboxCaption = document.querySelector('.lightbox-caption');
+    const lightboxBg = document.querySelector('.lightbox-bg');
+    const projectLinksContainer = document.querySelector('.project-links');
     const projectCloseBtn = document.querySelector('.project-close');
     const projectPrev = document.querySelector('.arrow.prev');
     const projectNext = document.querySelector('.arrow.next');
 
+    let currentProjectTitle = '';
     let currentProjectImages = [];
     let currentProjectIndex = 0;
 
     document.querySelectorAll('.project-thumb').forEach((thumb) => {
       thumb.addEventListener('click', () => {
-        currentProjectImages = JSON.parse(thumb.dataset.pages);
+        currentProjectTitle = thumb.alt || 'Project';
+        currentProjectImages = JSON.parse(thumb.dataset.pages || '[]');
         currentProjectIndex = 0;
+
+        const links = JSON.parse(thumb.dataset.links || '[]');
+        projectLinksContainer.innerHTML = '';
+
+        if (links.length > 0) {
+          const linkParagraph = document.createElement('p');
+          linkParagraph.style.margin = '0';
+          linkParagraph.innerHTML = 'Learn more: ' +
+            links.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer">${link.text}</a>`).join(' | ');
+          projectLinksContainer.appendChild(linkParagraph);
+        }
+
         openProjectLightbox();
       });
     });
 
     function openProjectLightbox() {
+      if (!currentProjectImages.length) return;
       projectLightbox.style.display = 'flex';
       document.body.style.overflow = 'hidden';
       updateProjectImage();
@@ -227,15 +620,18 @@
 
     function closeProjectLightbox() {
       projectLightbox.style.display = 'none';
-      document.body.style.overflow = 'auto';
+      document.body.style.overflow = '';
     }
 
     function updateProjectImage() {
+      const src = currentProjectImages[currentProjectIndex];
       projectImage.style.opacity = 0;
+      lightboxBg.style.backgroundImage = `url("${src}")`;
+      lightboxCaption.textContent = `${currentProjectTitle} — Page ${String(currentProjectIndex + 1).padStart(2, '0')} / ${String(currentProjectImages.length).padStart(2, '0')}`;
       setTimeout(() => {
-        projectImage.src = currentProjectImages[currentProjectIndex];
+        projectImage.src = src;
         projectImage.onload = () => (projectImage.style.opacity = 1);
-      }, 150);
+      }, 120);
     }
 
     projectPrev.addEventListener('click', () => {
@@ -250,36 +646,16 @@
 
     projectCloseBtn.addEventListener('click', closeProjectLightbox);
 
+    projectLightbox.addEventListener('click', (e) => {
+      if (e.target === projectLightbox || e.target === lightboxBg) closeProjectLightbox();
+    });
+
     document.addEventListener('keydown', (e) => {
+      if (projectLightbox.style.display !== 'flex') return;
       if (e.key === 'Escape') closeProjectLightbox();
       if (e.key === 'ArrowRight') projectNext.click();
       if (e.key === 'ArrowLeft') projectPrev.click();
     });
-    const projectLinksContainer = document.querySelector('.project-links');
-
-document.querySelectorAll('.project-thumb').forEach((thumb) => {
-  thumb.addEventListener('click', () => {
-    currentProjectImages = JSON.parse(thumb.dataset.pages);
-    currentProjectIndex = 0;
-    
-    // Get links for this project
-    const links = JSON.parse(thumb.dataset.links || '[]');
-    projectLinksContainer.innerHTML = ''; // clear previous links
-
-    if (links.length > 0) {
-      const linkParagraph = document.createElement('p');
-      linkParagraph.style.marginTop = '15px';
-      linkParagraph.style.fontSize = '1rem';
-      linkParagraph.style.color = '#fff';
-      linkParagraph.innerHTML = 'Learn more about this project: ' + 
-        links.map(link => `<a href="${link.url}" target="_blank" rel="noopener noreferrer" style="color:#00bfff; font-weight:bold; text-decoration:none; margin-left:5px; margin-right:5px;">${link.text}</a>`).join('|');
-      
-      projectLinksContainer.appendChild(linkParagraph);
-    }
-
-    openProjectLightbox();
-  });
-});
   </script>
 </body>
 </html>
