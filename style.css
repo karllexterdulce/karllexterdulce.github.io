@@ -52,8 +52,6 @@ header:not(.site-header)::before {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: clamp(76px, 12vw, 132px);
-  flex-shrink: 0;
   overflow: visible;
 }
 
@@ -98,30 +96,10 @@ header:not(.site-header)::before {
   pointer-events: none;
 }
 
-/* 0-18%: appear still (0deg)
-   18-56%: rotate counterclockwise (-165deg) to "dial out" KA & RL
-   56-100%: rotate clockwise (+140deg) while shrinking & fading */
-@keyframes dialAppearCCWThenCW {
-  0% { opacity: 0; transform: scale(0.88) rotate(0deg); }
-  18% { opacity: 1; transform: scale(1) rotate(0deg); }
-  56% { opacity: 1; transform: scale(1.04) rotate(-165deg); }
-  84% { opacity: 0.45; transform: scale(0.38) rotate(65deg); }
-  100% { opacity: 0; transform: scale(0) rotate(140deg); }
-}
-
-@keyframes rotaryCollapseSync {
- 0%, 56% {
-   width: clamp(76px, 12vw, 132px);
-   margin-left: 0;
-   margin-right: 0;
-   opacity: 1;
- }
-    100% {
-      width: 0px;
-      margin-left: -18px;
-      margin-right: -18px;
-      opacity: 0;
-    }
+@keyframes dialOutAndSettle {
+  0% { transform: rotate(0deg); }
+  56% { transform: rotate(-165deg); }
+  100% { transform: rotate(0deg); }
 }
 
 /* KA starts tucked behind the knob's right side, dials out, then merges in */
@@ -988,24 +966,33 @@ header:not(.site-header)::before {
   color:#f5f5f5;
 }
 
-.loader-screen .loader-dial { width: 68px; height: 68px; flex-shrink: 0; }
+/* ===== One dial: loader slot, flight, hero ===== */
+.rotary-wrap,
+.loader-dial-slot {
+  width: clamp(76px, 12vw, 132px);
+  aspect-ratio: 1 / 1;
+  flex-shrink: 0;
+}
 
-/* ===== Motion: hero runs only after the loader is gone ===== */
-.rotary-wrap .rotary-dial { opacity: 0; }
+.rotary-dial.is-flying {
+  position: fixed;
+  z-index: 100000;
+  margin: 0;
+  pointer-events: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth; }
-  .loader-screen .loader-dial { animation: loaderSpin 1.4s linear infinite; }
+  .loader-dial-slot .rotary-dial { animation: loaderSpin 1.4s linear infinite; }
   body.is-loaded .hero-wordmark .hero-ka { animation: kaDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
   body.is-loaded .hero-wordmark .hero-rl { animation: rlDialSpawnMerge 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  body.is-loaded .hero-wordmark .rotary-wrap { animation: rotaryCollapseSync 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-  body.is-loaded .rotary-wrap .rotary-dial { animation: dialAppearCCWThenCW 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+  body.is-loaded .rotary-wrap .rotary-dial { animation: dialOutAndSettle 3.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-wordmark .hero-ka,
   .hero-wordmark .hero-rl { opacity: 1; }
-  .hero-wordmark .rotary-wrap { display: none; }
+  .loader-screen { display: none; }
   .portfolio-home .project-card,
   .portfolio-home .project-card:hover { transform: none; transition: none; }
   .portfolio-home .animate-pulse-subtle { animation: none; }
