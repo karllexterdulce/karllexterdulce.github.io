@@ -82,7 +82,6 @@
       white-space: nowrap;
     }
 
-    /* Top-left pinned back button with color-shifting arrow hover */
     .back-button {
       position: fixed;
       top: 16px;
@@ -152,7 +151,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Compact centered moving-gradient header */
     header.cv-header {
       position: relative;
       z-index: 10;
@@ -244,7 +242,6 @@
       color: rgba(219, 234, 254, 0.8);
     }
 
-    /* CV Grid */
     .cv-container {
       position: relative;
       z-index: 10;
@@ -357,7 +354,6 @@
       opacity: 0.9;
     }
 
-    /* Lightbox */
     .cv-lightbox {
       display: none;
       position: fixed;
@@ -477,9 +473,8 @@
 <body class="cv-page">
   <div class="zine-margin-note" aria-hidden="true">Karl's CV</div>
 
-  <a href="index.html" class="back-button"><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
+  <a href="index.html" class="back-button" data-replace-nav><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
 
-  <!-- Header -->
   <header class="cv-header">
     <div class="banner-text">
       <h1>Curriculum Vitae</h1>
@@ -487,7 +482,6 @@
     </div>
   </header>
 
-  <!-- CV Pages -->
   <main class="cv-container">
     <div class="cv-grid">
       <button type="button" class="cv-card" data-index="0" aria-label="Open CV Page 1">
@@ -509,7 +503,6 @@
     </div>
   </main>
 
-  <!-- Lightbox -->
   <div class="cv-lightbox" role="dialog" aria-modal="true" aria-label="CV page viewer">
     <div class="lightbox-bg"></div>
     <div class="lightbox-content">
@@ -523,13 +516,21 @@
     <button type="button" class="arrow next" aria-label="Next page">&rsaquo;</button>
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>&copy; <span id="cv-year">2026</span> Karl. All rights reserved.</p>
   </footer>
 
   <script>
     document.getElementById('cv-year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[data-replace-nav]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        window.location.replace(href);
+      });
+    });
 
     const cvCards = Array.from(document.querySelectorAll('.cv-grid .cv-card'));
     const cvImages = cvCards.map(card => card.querySelector('img'));
