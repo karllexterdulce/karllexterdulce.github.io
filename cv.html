@@ -473,7 +473,7 @@
 <body class="cv-page">
   <div class="zine-margin-note" aria-hidden="true">Karl's CV</div>
 
-  <a href="https://karllexterdulce.github.io/" class="back-button"><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
+  <a href="https://karllexterdulce.github.io/" class="back-button" data-home-back><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
 
   <header class="cv-header">
     <div class="banner-text">
@@ -522,6 +522,20 @@
 
   <script>
     document.getElementById('cv-year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[data-home-back]').forEach(link => {
+      link.addEventListener('click', (e) => {
+        const homeUrl = new URL(link.href, window.location.href);
+        const cameFromHome = document.referrer && new URL(document.referrer).origin === homeUrl.origin;
+
+        e.preventDefault();
+        if (cameFromHome && window.history.length > 1) {
+          window.history.back();
+        } else {
+          window.location.replace(homeUrl.href);
+        }
+      });
+    });
 
     const cvCards = Array.from(document.querySelectorAll('.cv-grid .cv-card'));
     const cvImages = cvCards.map(card => card.querySelector('img'));
