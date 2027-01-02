@@ -466,6 +466,35 @@
       header.design-header::after { animation: none; }
     }
 
+    @media (max-width: 768px) {
+      body.designs-page {
+        background-attachment: scroll;
+      }
+
+      body.designs-page::before,
+      header.design-header::before,
+      header.design-header::after,
+      .project-card::before {
+        display: none;
+        animation: none;
+      }
+
+      .back-button,
+      header.design-header,
+      .project-card,
+      .lightbox-content,
+      .project-close,
+      .arrow {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        animation: none;
+      }
+
+      .lightbox-bg {
+        filter: blur(10px) saturate(1.05) brightness(0.35);
+      }
+    }
+
     @media (max-width: 640px) {
       .zine-margin-note { display: none; }
       .back-button { position: static; margin: 14px 16px 0; }
@@ -496,7 +525,7 @@
     <section class="project-grid" aria-label="Design projects">
       <div class="project-card">
         <div class="project-card-inner">
-          <img src="images/project1-thumb.jpg" alt="Project 1" class="project-thumb"
+          <img src="images/project1-thumb.jpg" alt="Project 1" decoding="async" class="project-thumb"
                data-pages='["images/project1-page1.jpg","images/project1-page2.jpg","images/project1-page3.jpg","images/project1-page4.jpg","images/project1-page5.jpg","images/project1-page6.jpg","images/project1-page7.jpg","images/project1-page8.jpg","images/project1-page9.jpg"]'>
           <div class="project-meta"><h3>Project 1</h3><span class="project-badge">9 pages</span></div>
         </div>
@@ -504,7 +533,7 @@
 
       <div class="project-card">
         <div class="project-card-inner">
-          <img src="images/project2-thumb.jpg" alt="Project 2" class="project-thumb"
+          <img src="images/project2-thumb.jpg" alt="Project 2" loading="lazy" decoding="async" class="project-thumb"
                data-pages='["images/project2-page1.jpg"]'>
           <div class="project-meta"><h3>Project 2</h3><span class="project-badge">1 page</span></div>
         </div>
@@ -512,7 +541,7 @@
 
       <div class="project-card">
         <div class="project-card-inner">
-          <img src="images/project3-thumb.jpg" alt="Project 3" class="project-thumb"
+          <img src="images/project3-thumb.jpg" alt="Project 3" loading="lazy" decoding="async" class="project-thumb"
             data-pages='["images/project3-page1.jpg","images/project3-page2.jpg"]'
             data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/19gdqPvj3M/"},
                          {"text":"Post 2","url":"https://www.facebook.com/share/p/1GFZhAdZwL/"}]'>
@@ -522,7 +551,7 @@
 
       <div class="project-card">
         <div class="project-card-inner">
-          <img src="images/project4-thumb.jpg" alt="Project 4" class="project-thumb"
+          <img src="images/project4-thumb.jpg" alt="Project 4" loading="lazy" decoding="async" class="project-thumb"
             data-pages='["images/project4-page1.jpg","images/project4-page2.jpg","images/project4-page3.jpg","images/project4-page4.jpg","images/project4-page5.jpg","images/project4-page6.jpg","images/project4-page7.jpg","images/project4-page8.jpg","images/project4-page9.jpg","images/project4-page10.jpg"]'
             data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/1JPdnHtrNp/"},
                          {"text":"Post 2 (Video)","url":"https://www.facebook.com/share/v/17846ZizW9/"},
@@ -533,7 +562,7 @@
 
       <div class="project-card">
         <div class="project-card-inner">
-          <img src="images/project5-thumb.jpg" alt="Project 5" class="project-thumb"
+          <img src="images/project5-thumb.jpg" alt="Project 5" loading="lazy" decoding="async" class="project-thumb"
             data-pages='["images/project5-page1.jpg","images/project5-page2.jpg"]'
             data-links='[{"text":"Post 1","url":"https://www.facebook.com/share/p/16wfWTffFS/"},
                          {"text":"Post 2","url":"https://www.facebook.com/share/p/17BL3PQykN/"}]'>
