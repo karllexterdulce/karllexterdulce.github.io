@@ -424,4 +424,75 @@ header:not(.site-header)::before {
   height: 22vh;
   display: flex;
   flex-direction: column;
-  align-items:
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== Mobile-Only Performance Overrides ===== */
+@media (max-width: 768px) {
+  body,
+  body.artworks-page,
+  body.designs-page,
+  body.cv-page {
+    background-attachment: scroll !important;
+  }
+
+  body::before,
+  body::after,
+  body.artworks-page::before,
+  body.designs-page::before,
+  body.cv-page::before,
+  .frosted-grain-overlay,
+  .jelly-edge,
+  .glass-panel::before,
+  .glass-panel::after,
+  .glass-card::after,
+  header.artworks-header::before,
+  header.artworks-header::after,
+  header.design-header::before,
+  header.design-header::after,
+  header.cv-header::before,
+  header.cv-header::after,
+  .art-card::before,
+  .project-card::before,
+  .cv-card::before {
+    display: none !important;
+    filter: none !important;
+    animation: none !important;
+  }
+
+  .glass-panel,
+  .glass-card,
+  .frosted-btn,
+  .section-cobalt-a,
+  .section-cobalt-b,
+  .back-button,
+  header.artworks-header,
+  header.design-header,
+  header.cv-header,
+  .art-card,
+  .project-card,
+  .cv-card,
+  .lightbox-content,
+  .close-btn,
+  .prev-btn,
+  .next-btn,
+  .project-close,
+  .arrow {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    animation: none !important;
+  }
+
+  .starfield-orbit {
+    animation-duration: 110s;
+  }
+
+  .shimmer-star::before {
+    filter: none;
+  }
+
+  .lightbox-bg {
+    filter: blur(10px) saturate(1.05) brightness(0.35) !important;
+  }
+}
