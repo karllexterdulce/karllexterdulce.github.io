@@ -454,6 +454,33 @@
     }
 
     @media (max-width: 768px) {
+      body.cv-page {
+        background-attachment: scroll;
+      }
+
+      body.cv-page::before,
+      header.cv-header::before,
+      header.cv-header::after,
+      .cv-card::before {
+        display: none;
+        animation: none;
+      }
+
+      .back-button,
+      header.cv-header,
+      .cv-card,
+      .lightbox-content,
+      .close-btn,
+      .arrow {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        animation: none;
+      }
+
+      .lightbox-bg {
+        filter: blur(10px) saturate(1.05) brightness(0.35);
+      }
+
       .cv-grid { grid-template-columns: 1fr; }
     }
 
@@ -487,7 +514,7 @@
       <button type="button" class="cv-card" data-index="0" aria-label="Open CV Page 1">
         <div class="cv-card-inner">
           <div class="cv-sheet">
-            <img src="images/kcvp1" data-fallbacks='["images/kcvp1.jpg","images/kcvp1.png"]' alt="CV Page 1">
+            <img src="images/kcvp1" data-fallbacks='["images/kcvp1.jpg","images/kcvp1.png"]' alt="CV Page 1" decoding="async">
           </div>
           <div class="cv-meta"><span>CV Page 1</span><span class="cv-index">01</span></div>
         </div>
@@ -495,7 +522,7 @@
       <button type="button" class="cv-card" data-index="1" aria-label="Open CV Page 2">
         <div class="cv-card-inner">
           <div class="cv-sheet">
-            <img src="images/kcvp2" data-fallbacks='["images/kcvp2.jpg","images/kcvp2.png"]' alt="CV Page 2">
+            <img src="images/kcvp2" data-fallbacks='["images/kcvp2.jpg","images/kcvp2.png"]' alt="CV Page 2" decoding="async">
           </div>
           <div class="cv-meta"><span>CV Page 2</span><span class="cv-index">02</span></div>
         </div>
