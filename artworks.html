@@ -151,7 +151,6 @@
       100% { background-position: 0% 50%; }
     }
 
-    /* Compact centered moving-gradient header (no image, no slime) */
     header.artworks-header {
       position: relative;
       z-index: 10;
@@ -465,9 +464,8 @@
 <body class="artworks-page">
   <div class="zine-margin-note" aria-hidden="true">Karl's Artworks</div>
 
-  <a href="index.html" class="back-button"><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
+  <a href="index.html" class="back-button" data-replace-nav><span class="back-arrow" aria-hidden="true">&larr;</span> Back</a>
 
-  <!-- Gradient Banner -->
   <header class="artworks-header">
     <div class="banner-text">
       <h1>Artwork</h1>
@@ -475,7 +473,6 @@
     </div>
   </header>
 
-  <!-- Gallery -->
   <main class="gallery-container">
     <div class="gallery-grid">
       <a href="#" class="art-card" data-index="0">
@@ -553,7 +550,6 @@
     </div>
   </main>
 
-  <!-- Lightbox -->
   <div class="art-lightbox" role="dialog" aria-modal="true" aria-label="Artwork viewer">
     <div class="lightbox-bg"></div>
     <div class="lightbox-content">
@@ -567,13 +563,21 @@
     <button type="button" class="next-btn" aria-label="Next artwork">&rarr;</button>
   </div>
 
-  <!-- Footer -->
   <footer>
     <p>&copy; <span id="art-year">2026</span> Karl. All rights reserved.</p>
   </footer>
 
   <script>
     document.getElementById('art-year').textContent = new Date().getFullYear();
+
+    document.querySelectorAll('a[data-replace-nav]').forEach(link => {
+      link.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (!href) return;
+        e.preventDefault();
+        window.location.replace(href);
+      });
+    });
 
     const galleryCards = Array.from(document.querySelectorAll('.gallery-grid .art-card'));
     const galleryImages = galleryCards.map(card => card.querySelector('img'));
