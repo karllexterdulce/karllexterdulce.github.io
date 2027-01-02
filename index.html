@@ -300,7 +300,6 @@
       100% { background-position: 120px 120px, 100% 50%; }
     }
 
-    /* ===== Stacked Fade-Deck Project Cards (No Flip) ===== */
     .project-deck-card {
       position: relative;
       display: block;
@@ -468,6 +467,33 @@
         transition: none !important;
       }
     }
+
+    @media (max-width: 768px) {
+      body {
+        background-attachment: scroll;
+      }
+
+      body::before,
+      body::after,
+      .frosted-grain-overlay,
+      .jelly-edge,
+      .glass-panel::before,
+      .glass-panel::after,
+      .glass-card::after {
+        display: none;
+        animation: none;
+      }
+
+      .glass-panel,
+      .glass-card,
+      .frosted-btn,
+      .section-cobalt-a,
+      .section-cobalt-b {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        animation: none;
+      }
+    }
   </style>
 </head>
 <body class="min-h-screen font-lexend overflow-x-hidden">
@@ -547,7 +573,7 @@
           <div class="lg:w-2/5 w-full">
             <div class="relative">
               <div class="absolute -inset-4 frosted-bar rounded-2xl blur-xl opacity-40"></div>
-              <img src="images/karl-photo.jpg" alt="Portrait of Karl" class="portrait-frosted relative w-full h-auto rounded-2xl object-cover shadow-2xl">
+              <img src="images/karl-photo.jpg" alt="Portrait of Karl" loading="lazy" decoding="async" class="portrait-frosted relative w-full h-auto rounded-2xl object-cover shadow-2xl">
             </div>
           </div>
           <div class="lg:w-3/5 w-full">
@@ -598,11 +624,11 @@
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
             <div class="deck-frame">
-              <img src="images/pearl.jpg" alt="Digital painting: Pearl" class="deck-img is-active">
-              <img src="images/marymagdalene.jpg" alt="Traditional sketch in pencil" class="deck-img">
-              <img src="images/theboyismine.jpg" alt="Traditional watercolor piece" class="deck-img">
-              <img src="images/ariana1.jpg" alt="Ariana for Swarovski" class="deck-img">
-              <img src="images/thecreationofadam.jpg" alt="The Creation of Adam" class="deck-img">
+              <img src="images/pearl.jpg" alt="Digital painting: Pearl" decoding="async" class="deck-img is-active">
+              <img src="images/marymagdalene.jpg" alt="Traditional sketch in pencil" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/theboyismine.jpg" alt="Traditional watercolor piece" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/ariana1.jpg" alt="Ariana for Swarovski" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/thecreationofadam.jpg" alt="The Creation of Adam" loading="lazy" decoding="async" class="deck-img">
               <div class="deck-overlay">
                 <span class="deck-kicker"><i class="fas fa-palette mr-1.5"></i>Featured Preview</span>
                 <h3 class="deck-title">ARTWORK</h3>
@@ -619,11 +645,11 @@
             <span class="deck-layer deck-layer-2" aria-hidden="true"></span>
             <span class="deck-layer deck-layer-1" aria-hidden="true"></span>
             <div class="deck-frame">
-              <img src="images/project1-thumb.jpg" alt="Project 1: Publication &amp; Layout" class="deck-img is-active">
-              <img src="images/project2-thumb.jpg" alt="Project 2: Editorial Deck" class="deck-img">
-              <img src="images/project3-thumb.jpg" alt="Project 3: Campaign Posts" class="deck-img">
-              <img src="images/project4-thumb.jpg" alt="Project 4: Multi-Page Spread" class="deck-img">
-              <img src="images/project5-thumb.jpg" alt="Project 5: Creative Posters" class="deck-img">
+              <img src="images/project1-thumb.jpg" alt="Project 1: Publication &amp; Layout" decoding="async" class="deck-img is-active">
+              <img src="images/project2-thumb.jpg" alt="Project 2: Editorial Deck" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/project3-thumb.jpg" alt="Project 3: Campaign Posts" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/project4-thumb.jpg" alt="Project 4: Multi-Page Spread" loading="lazy" decoding="async" class="deck-img">
+              <img src="images/project5-thumb.jpg" alt="Project 5: Creative Posters" loading="lazy" decoding="async" class="deck-img">
               <div class="deck-overlay">
                 <span class="deck-kicker"><i class="fas fa-object-group mr-1.5"></i>Featured Preview</span>
                 <h3 class="deck-title">DESIGNS</h3>
@@ -695,11 +721,15 @@
       const yearEl = document.getElementById('year');
       if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-      // Starfield
+      const isMobileView = window.matchMedia('(max-width: 768px)').matches;
+
+      // Starfield (lighter on mobile)
       const starOrbit = document.getElementById('starfield-orbit');
       if (starOrbit) {
         starOrbit.innerHTML = '';
         const shades = ['#eff6ff', '#bfdbfe', '#93c5fd', '#fde68a', '#c4b5fd'];
+        const innerCount = isMobileView ? 20 : 110;
+        const outerCount = isMobileView ? 16 : 90;
 
         const createStar = (top, left, sizeMin, sizeMax, index) => {
           const star = document.createElement('span');
@@ -720,23 +750,28 @@
           starOrbit.appendChild(star);
         };
 
-        for (let i = 0; i < 110; i++) {
+        for (let i = 0; i < innerCount; i++) {
           createStar(Math.random() * 86 + 7, Math.random() * 86 + 7, 8, 20, i);
         }
 
-        for (let i = 0; i < 90; i++) {
+        for (let i = 0; i < outerCount; i++) {
           const band = i % 4;
           let top, left;
           if (band === 0) { left = Math.random() * 19 + 2; top = Math.random() * 92 + 4; }
           else if (band === 1) { left = Math.random() * 19 + 79; top = Math.random() * 92 + 4; }
           else if (band === 2) { top = Math.random() * 17 + 3; left = Math.random() * 92 + 4; }
           else { top = Math.random() * 17 + 80; left = Math.random() * 92 + 4; }
-          createStar(top, left, 10, 25, i + 110);
+          createStar(top, left, 10, 25, i + innerCount);
         }
       }
 
-      // Cross-Fade Slide Cycler for Artwork & Designs Decks
+      // Cross-Fade Slide Cycler (pauses when tab is hidden)
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        let tabHidden = document.hidden;
+        document.addEventListener('visibilitychange', () => {
+          tabHidden = document.hidden;
+        });
+
         document.querySelectorAll('.project-deck-card').forEach((card, deckIndex) => {
           const imgs = Array.from(card.querySelectorAll('.deck-img'));
           if (imgs.length < 2) return;
@@ -748,14 +783,14 @@
           card.addEventListener('pointerleave', () => { paused = false; });
 
           const stepFade = () => {
-            if (paused) return;
+            if (paused || tabHidden) return;
             imgs[idx].classList.remove('is-active');
             idx = (idx + 1) % imgs.length;
             imgs[idx].classList.add('is-active');
           };
 
           setTimeout(() => {
-            setInterval(stepFade, 3600);
+            setInterval(stepFade, isMobileView ? 5200 : 3600);
           }, deckIndex * 1600);
         });
       }
